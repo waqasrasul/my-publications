@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waqas Rasul — My Publications</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1e293b; }
+    h1, h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.15rem 1.35rem; margin-bottom: 1.25rem; background: #f8fafc; }
+    .card h3 { margin: 0 0 0.35rem 0; font-size: 1.08rem; }
+    .card a { font-weight: 600; color: #1d4ed8; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .meta { font-size: 0.9rem; color: #475569; margin-bottom: 0.65rem; }
+    .preview { max-width: 100%; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>My Publications</h1>
+  <p>Applied mathematics research papers, reproducible numerical code, and technical briefings. Companion simulation modules: <a href="https://waqasrasul.github.io/fluid-research/">fluid-research</a>.</p>
+
+  <h2>Applied Mathematics &amp; Computational Modelling</h2>
+
+  <div class="card">
+    <h3>01. Linear Stability Analysis of Rotating Double-Diffusive Convection</h3>
+    <div class="meta">Stationary &amp; oscillatory onset, Taylor/Rayleigh/salinity Rayleigh stability boundaries. &middot; <a href="papers/01-rotating-double-diffusive-convection/code/stability_curves.py">Python Code</a></div>
+    <img class="preview" src="papers/01-rotating-double-diffusive-convection/figures/stability_boundaries.png" alt="Stability Boundaries" />
+  </div>
+
+  <div class="card">
+    <h3>02. Theory and Numerical Ray-Tracing of Internal Wave Attractors in Confined Stratified Basins</h3>
+    <div class="meta">Poincar&eacute; billiard map, Lyapunov exponents, and subcritical/supercritical wall reflections. &middot; <a href="papers/02-internal-wave-attractors/code/wave_attractor_raytrace.py">Python Code</a></div>
+    <img class="preview" src="papers/02-internal-wave-attractors/figures/wave_attractor.png" alt="Internal Wave Attractor" />
+  </div>
+
+  <div class="card">
+    <h3>03. Numerical Modelling of the Thermohaline Circulation</h3>
+    <div class="meta">Stommel two-box hysteresis and 2D zonally averaged Boussinesq overturning solver. &middot; <a href="papers/03-thermohaline-circulation/code/stommel_hysteresis.py">Python Code</a></div>
+    <img class="preview" src="papers/03-thermohaline-circulation/figures/stommel_hysteresis.png" alt="Stommel Hysteresis" />
+  </div>
+
+  <div class="card">
+    <h3>04. Quantum Computing and Quantum Cryptography</h3>
+    <div class="meta">RSA, Shor's factoring algorithm, BB84/B92 QKD, and NIST PQC context. &middot; <a href="papers/04-quantum-cryptography/code/shor_bb84_plots.py">Python Code</a></div>
+    <img class="preview" src="papers/04-quantum-cryptography/figures/shor_bb84_analysis.png" alt="Shor and BB84 Analysis" />
+  </div>
+
+  <h2>Technical &amp; Regulatory Briefings</h2>
+  <div class="card">
+    <h3>05. Distribution Transformer Reliability, Diagnostics, and Sizing in the Kashmir Grid</h3>
+    <div class="meta">IEC 60076 / IEEE C57.91 failure diagnostics, feeder protection, and kVA sizing. &middot; <a href="briefings/kashmir-transformer-reliability/">Folder</a></div>
+  </div>
+  <div class="card">
+    <h3>06. UK Corporate Entities, Cross-Border Withholding Tax Forms, and Complex Financial Instruments</h3>
+    <div class="meta">Companies House ROE, IRS W-8BEN / CRA NR301, and complex instrument mechanics. &middot; <a href="briefings/uk-corporate-tax-and-instruments/">Folder</a></div>
+  </div>
+</body>
+</html>
