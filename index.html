@@ -3,87 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waqas Rasul — My Publications</title>
+  <title>My Publications — Waqas Rasul</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 920px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1e293b; }
-    h1, h2 { border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem; }
-    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.15rem 1.35rem; margin-bottom: 1.25rem; background: #f8fafc; }
-    .card h3 { margin: 0 0 0.35rem 0; font-size: 1.08rem; }
-    .card a { font-weight: 600; color: #1d4ed8; text-decoration: none; }
-    .card a:hover { text-decoration: underline; }
-    .meta { font-size: 0.9rem; color: #475569; margin-bottom: 0.4rem; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 2.25rem 1.25rem 4.5rem; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 2rem; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); font-size: 1rem; }
+    header a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    h2.section-title {
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; line-height: 1.35; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.25rem; }
+    .btn-link {
+      display: inline-block;
+      padding: 0.42rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-read { background: var(--accent); color: #fff; }
+    .btn-dl { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
+    .btn-sub { background: #f1f5f9; color: #334155; }
   </style>
 </head>
 <body>
-  <h1>My Publications</h1>
-  <p>Research papers, numerical code, and technical briefings. Companion simulation modules: <a href="https://waqasrasul.github.io/fluid-research/">fluid-research</a>.</p>
+  <div class="container">
+    <header>
+      <h1>My Publications</h1>
+      <p>Research papers, numerical modelling, legal &amp; policy notes, and technical briefings. Companion simulation modules: <a href="https://waqasrasul.github.io/fluid-research/" target="_blank" rel="noopener">fluid-research</a>.</p>
+    </header>
 
-  <h2>Applied Mathematics &amp; Computational Modelling</h2>
+    <h2 class="section-title">Applied Mathematics &amp; Computational Modelling</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>01. Linear Stability Analysis of Rotating Double-Diffusive Convection</h3>
+          <div class="meta">Stationary &amp; oscillatory onset, Taylor/Rayleigh/salinity Rayleigh stability boundaries.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=masters_Final.md&amp;orig=masters_Final.pdf&amp;title=01.%20Rotating%20Double-Diffusive%20Convection">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/masters_Final.pdf" download>Download PDF</a>
+          <a class="btn-link btn-sub" href="papers/01-rotating-double-diffusive-convection/">Module</a>
+        </div>
+      </div>
 
-  <div class="card">
-    <h3>01. Linear Stability Analysis of Rotating Double-Diffusive Convection</h3>
-    <div class="meta">Stationary &amp; oscillatory onset, Taylor/Rayleigh/salinity Rayleigh stability boundaries.</div>
-    <a href="papers/01-rotating-double-diffusive-convection/index.html">Open Document</a> &middot;
-    <a href="papers/01-rotating-double-diffusive-convection/code/stability_curves.py">Python Code</a>
+      <div class="card">
+        <div>
+          <h3>02a. Theory &amp; Ray-Tracing of Internal Wave Attractors</h3>
+          <div class="meta">Poincar&eacute; billiard map, Lyapunov exponents, and confined stratified basin reflections.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=geophysical_fluids.md&amp;orig=geophysical_fluids.pdf&amp;title=02a.%20Internal%20Wave%20Attractors">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/geophysical_fluids.pdf" download>Download PDF</a>
+          <a class="btn-link btn-sub" href="papers/02-internal-wave-attractors/">Module</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>02b. Modelling Internal Wave Attractors Using MATLAB</h3>
+          <div class="meta">Numerical modelling notes and simulation methodology for internal wave attractors.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=Environmental_modelling.md&amp;orig=Environmental_modelling.pdf&amp;title=02b.%20MATLAB%20Wave%20Attractors">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/Environmental_modelling.pdf" download>Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>03. Numerical Modelling of the Thermohaline Circulation</h3>
+          <div class="meta">Stommel two-box hysteresis and meridional overturning circulation modelling.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=Thermohaline.md&amp;orig=Thermohaline.pdf&amp;title=03.%20Thermohaline%20Circulation">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/Thermohaline.pdf" download>Download PDF</a>
+          <a class="btn-link btn-sub" href="papers/03-thermohaline-circulation/">Module</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>04. Quantum Computation and Cryptography</h3>
+          <div class="meta">Quantum computing foundations, cryptography principles, and security analysis.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=Quantum_Cryptography.md&amp;orig=Quantum_Cryptography.pdf&amp;title=04.%20Quantum%20Cryptography">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/Quantum_Cryptography.pdf" download>Download PDF</a>
+          <a class="btn-link btn-sub" href="papers/04-quantum-cryptography/">Module</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>05. Navier-Stokes Existence and Smoothness</h3>
+          <div class="meta">Clay Institute Millennium Prize problem analysis, proof methodology, and summary.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=navier-stokes-existence-and-smoothness.md&amp;orig=Existence%20and%20Smoothness%20of%20the%20Navier-Stokes%20Equations%20-%20Clay%20Institute%20Millenium%20Prize%20Problem%20Solution%20-%2020%20February.docx&amp;title=05.%20Navier-Stokes%20Existence%20and%20Smoothness">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/Existence%20and%20Smoothness%20of%20the%20Navier-Stokes%20Equations%20-%20Clay%20Institute%20Millenium%20Prize%20Problem%20Solution%20-%2020%20February.docx" download>Download DOCX</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Technical, Legal &amp; Policy Briefings</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>06. Power Infrastructure: Electricity Transformers in Kashmir</h3>
+          <div class="meta">Grid reliability, transformer failure modes, maintenance, and power stability.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=power-infrastructure-transformers-kashmir.md&amp;orig=1796508177630.pdf&amp;title=06.%20Electricity%20Transformers%20in%20Kashmir">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/1796508177630.pdf" download>Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>07. Overseas Entities vs. UK Limited Companies</h3>
+          <div class="meta">Key legal and regulatory distinctions between overseas entities and UK limited companies.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=overseas-entities-vs-uk-limited-companies.md&amp;orig=1796508113631.pdf&amp;title=07.%20Overseas%20Entities%20vs.%20UK%20Limited%20Companies">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/1796508113631.pdf" download>Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>08. Strategic Finance &amp; &pound;15m Contract Agreement</h3>
+          <div class="meta">Corporate groups, public sector risk mitigation, venture debt, acquisition finance, and banking.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=strategic-finance-15m-contract-agreement.md&amp;orig=1796508197027.pdf&amp;title=08.%20Strategic%20Finance%20%26%20%C2%A315m%20Contract">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/1796508197027.pdf" download>Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>09. Strengthening Laws of Protection &amp; UK Aid Match (ODA)</h3>
+          <div class="meta">Legal protection frameworks and ODA-funded UK civil society poverty reduction grants.</div>
+        </div>
+        <div class="actions">
+          <a class="btn-link btn-read" href="papers/reader.html?md=uk-aid-match-oda-protection-laws.md&amp;orig=1796508246166.pdf&amp;title=09.%20Protection%20Laws%20%26%20UK%20Aid%20Match">Read Embedded</a>
+          <a class="btn-link btn-dl" href="papers/originals/1796508246166.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <div class="card">
-    <h3>02. Theory and Numerical Ray-Tracing of Internal Wave Attractors in Confined Stratified Basins</h3>
-    <div class="meta">Poincar&eacute; billiard map, Lyapunov exponents, and subcritical/supercritical wall reflections.</div>
-    <a href="papers/02-internal-wave-attractors/index.html">Open Document</a> &middot;
-    <a href="papers/02-internal-wave-attractors/code/wave_attractor_raytrace.py">Python Code</a>
-  </div>
-
-  <div class="card">
-    <h3>03. Numerical Modelling of the Thermohaline Circulation</h3>
-    <div class="meta">Stommel two-box hysteresis and 2D zonally averaged Boussinesq overturning solver.</div>
-    <a href="papers/03-thermohaline-circulation/index.html">Open Document</a> &middot;
-    <a href="papers/03-thermohaline-circulation/code/stommel_hysteresis.py">Python Code</a>
-  </div>
-
-  <div class="card">
-    <h3>04. Quantum Computing and Quantum Cryptography</h3>
-    <div class="meta">RSA, Shor's factoring algorithm, BB84/B92 QKD, and NIST PQC context.</div>
-    <a href="papers/04-quantum-cryptography/index.html">Open Document</a> &middot;
-    <a href="papers/04-quantum-cryptography/code/shor_bb84_plots.py">Python Code</a>
-  </div>
-
-  <h2>Technical &amp; Regulatory Briefings</h2>
-
-  <div class="card">
-    <h3>05. Distribution Transformer Reliability, Diagnostics, and Sizing in the Kashmir Grid</h3>
-    <div class="meta">IEC 60076 / IEEE C57.91 failure diagnostics, feeder protection, and kVA sizing.</div>
-    <a href="briefings/kashmir-transformer-reliability/index.html">Open Briefing</a>
-  </div>
-
-  <div class="card">
-    <h3>06. UK Corporate Entities, Cross-Border Withholding Tax Forms, and Complex Financial Instruments</h3>
-    <div class="meta">Companies House ROE, IRS W-8BEN / CRA NR301, and complex instrument mechanics.</div>
-    <a href="briefings/uk-corporate-tax-and-instruments/index.html">Open Guide</a>
-  </div>
-
-<h2>Additional Publications &amp; Working Drafts</h2>
-<div class="card">
-  <h3>07. Navier-Stokes Existence and Smoothness (Clay Millennium Problem)</h3>
-  <div class="meta">Analysis of Fefferman's problem statement, proof methodology, and summary.</div>
-  <a href="papers/reader.html?md=navier-stokes-existence-and-smoothness.md&amp;orig=Existence%20and%20Smoothness%20of%20the%20Navier-Stokes%20Equations%20-%20Clay%20Institute%20Millenium%20Prize%20Problem%20Solution%20-%2020%20February.docx">Read on Web Page</a>
-  &middot;
-  <a href="papers/originals/Existence%20and%20Smoothness%20of%20the%20Navier-Stokes%20Equations%20-%20Clay%20Institute%20Millenium%20Prize%20Problem%20Solution%20-%2020%20February.docx" download>Download Original (.docx)</a>
-</div>
-<div class="card">
-  <h3>08. Strategic Finance &amp; £15m Contract Agreement</h3>
-  <div class="meta">Corporate groups, public sector risk mitigation, venture debt, acquisition finance, and banking.</div>
-  <a href="papers/reader.html?md=strategic-finance-15m-contract-agreement.md&amp;orig=1796508197027.pdf">Read on Web Page</a>
-  &middot;
-  <a href="papers/originals/1796508197027.pdf" download>Download Full PDF</a>
-</div>
-<div class="card">
-  <h3>09. Strengthening Laws of Protection &amp; UK Aid Match (ODA)</h3>
-  <div class="meta">Legal protection frameworks and ODA-funded UK civil society poverty reduction grants.</div>
-  <a href="papers/reader.html?md=uk-aid-match-oda-protection-laws.md&amp;orig=1796508246166.pdf">Read on Web Page</a>
-  &middot;
-  <a href="papers/originals/1796508246166.pdf" download>Download Full PDF</a>
-</div>
-
 </body>
 </html>
