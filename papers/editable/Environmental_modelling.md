@@ -12,8 +12,6 @@ One of the most widely known experiments of internal wave attractors was carried
 
 In the context of environmental modelling, the geophysical application of wave attractors must be appreciated in order to understand its relevance, and why such a topic has been chosen as the basis of this project. The Earth contains a liquid outer core with constant density which can be modelled as a homogeneous fluid in a spherical shell [3]. In this geometry, we can understand wave attractors which support inertial waves. The boundaries in this setting also allow for focusing to dominate over defocusing, and the occurrence of focusing in mixing processes in the Ocean is thought to drive eastward zonal currents. Wave attractors have also been observed in small lakes [1] as well as confirmed in experiments, see Figure 8.
 
-SOEE5821M
-
 ## Mathematical background
 
 In this section a brief overview of the most useful equations will be outlined with a clear explanation of their meanings. For more information about the derivation of these equations, see [4].
@@ -44,8 +42,6 @@ x ∈ (xs, d(1 + µ) − µ), x ∈ (d(1 + µ) − µ, 1)
 
 (6)
 
-SOEE5821M
-
 ## and xs = 1 − 2µ(1 − d)
 
 (7)
@@ -72,8 +68,6 @@ The program takes in six inputs from a user for which two plots are generated, t
 
 Once the user has entered a value for all inputs, the Poincaré, and Lyapunov diagrams are produced using the function files in Appendix A.2 and A.3. When produced, the menu bar will be suppressed so no settings can be altered. In the lower left corner, the user has the option to save the figure and is then prompted to name the file for which it saves in the working directory. This makes use of the function file in Appendix A.4. An example of code which suppresses the menu bar and provides the option to save a figure is given below.
 
-SOEE5821M
-
 1 2 3
 
 % Set title and label axis with latex interpreter. title('Bifurcation diagram') xlabel('$ \mu $', 'interpreter', 'latex') ylabel('$ x $', 'interpreter', 'latex')
@@ -88,19 +82,13 @@ In order to use the program, rigorous testing was carried out to make sure it wo
 
 Figure 1: Bifurcation diagram for the bucket shaped basin. Here, we used the initial condition x0 = 0.15, with 1 ≤ µ ≤ 5 and 300 linearly spaced points between them. Also, we take d = 0.8 and start the iteration for initially rightward moving characteristics, s0 = +1. Its bifurcation plot resembles Figure 7 in Appendix B.1, and confirms the analysis produced by [4].
 
-SOEE5821M
-
 Figure 2: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 1. Over the range of µ, the Lyapunov exponents almost exactly replicate the behaviour of the low and high period regions seen in Figure 1. In regions of low-period attractors, the Lyapunov exponents strongly diverge in the negative direction and for the high-period windows, the exponents converge toward zero.
 
 Figure 3: Bifurcation diagram for the bucket shaped basin. Same input values used as Figure 1 but with d = 0.9 and 500 linearly spaced points between 1 ≤ µ ≤ 10. We have chosen d to be close to one and, in line with the conclusions of [4], it resembles the same behaviour of a rectangular topography.
 
-SOEE5821M
-
 Figure 4: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 3. Again, the Lyapunov exponents match their respected Poincaré plots in regions of low and high periods.
 
 Figure 5: Bifurcation diagram for the bucket shaped basin. Same input values used as Figure 1 but with d = 0.5. Because of the upper bound on µ, this leads to 1 ≤ µ ≤ 2. Here, the explosive highperiod windows have vanished and we have period-two orbits for all frequencies. This behaviour will remain for all d ≤ 0.5, and also confirms the deductions of [4].
-
-SOEE5821M
 
 Figure 6: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 5. The Lyapunov exponents begin very small and negative, and slowly increase following a logarithmic-type behaviour.
 
@@ -114,9 +102,7 @@ Some of the limitations of this program is in its numerical and computational st
 
 In section 1.2 the idea of inertial waves was vaguely discussed. Now, for the purposes of this report, we aimed to characterise wave attractors by their surface intersections in a closed, relatively simple, domain. We also limited the supercritical topography for waves to reflect off the basin at most twice. This was done by placing an upper bound of µ = 1/(1 − d). For complex situations, closer to real world phenomenon like the Earth’s core, one can consider the study of inertial wave attractors. Such a geometry could support periodic orbits of inertial waves [3]. It also provides greater insight into the nature of wave attractors.
 
-SOEE5821M
-
-References [1] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [2] Stephen Lynch. Dynamical systems with applications using MATLAB. Boston: Birkhäuser, 2004. ISBN 3764343214 (alk. paper). Includes bibliographical references (p. [429]-441) and index. [3] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [4] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [5] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL http://dx.doi.org/10.1038/41509.
+References [1] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [2] Stephen Lynch. Dynamical systems with applications using MATLAB. Boston: Birkhäuser, 2004. ISBN 3764343214 (alk. paper). Includes bibliographical references (p. [429]-441) and index. [3] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [4] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [5] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL [dx.doi.org](http://dx.doi.org/10.1038/41509).
 
 A
 
@@ -137,8 +123,6 @@ clear; % Leave some space for visual clarity. disp(' '); % ------------------ De
 30 31 32 33
 
 % --------------------- Begin getting user inputs. ---------------------- % % Get initial condition. x = input('Choose an initial condition: '); % Force correct format for initial condition if not a real number.
-
-SOEE5821M
 
 35 36 37
 
@@ -187,8 +171,6 @@ while (isnan(x) | | x < -1 | | x > 1) disp('Real numbers between -1 and 1 please
 94 95 96 97
 
 % Set title and label axis with latex interpreter. title('Bifurcation diagram') xlabel('$ \mu $', 'interpreter', 'latex') ylabel('$ x $', 'interpreter', 'latex')
-
-SOEE5821M
 
 100 101 102 103 104
 
@@ -239,8 +221,6 @@ Bifurcation function
 19 20
 
 % Range of mu values we want to cover. mu = linspace(mu1, mu2, muStep);
-
-SOEE5821M
 
 22
 
@@ -306,8 +286,6 @@ elseif (s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) <... -xs(k)) % See 1.
 
 85
 
-SOEE5821M
-
 mu(k)) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d)... - 2*mu(k)/(1 + mu(k));
 
 87 88 89 90
@@ -361,8 +339,6 @@ if (s == 1 && -1 <= xn(n) && xn(n) <= xs(k)) % See 1. xn(n + 1) = xn(n) + 2*mu(k
 43
 
 % Calculate the sum if this step is satisfied.
-
-SOEE5821M
 
 ## sum = sum + log(abs(1));
 
@@ -430,8 +406,6 @@ elseif (s == -1 && -1 < xn(n) && xn(n) < -d*(1 + mu(k)) +... mu(k)) % See 1. xn(
 
 % Sign change for s. s = 1; end end % Calculate the Lyapunov exponent after the first step. LE(k) = sum/nIterations;
 
-SOEE5821M
-
 110 111
 
 end end % ------------------------ End of function file. ------------------------ %
@@ -453,8 +427,6 @@ B.1
 Poincaré plot
 
 Figure 7: This figure was produced for the MATH5458M project and serves as a visual comparison to the Poincaré plot in Figure 1. This plot uses 1600 τ values with s0 = +1. Also, 1100 iterations used, and we plot the last 200 points with x0 = 0.123456789
-
-SOEE5821M
 
 B.2
 

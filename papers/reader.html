@@ -68,6 +68,26 @@
       .paper-card { padding: 1.25rem 1.1rem; border-radius: 12px; }
       #content h1 { font-size: 1.45rem; }
     }
+  
+    .cup-abstract-box {
+      background: #f8f9fa;
+      border-left: 3px solid #1a365d;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0 2rem 0;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+    .cup-abstract-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1a365d;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
   </style>
 </head>
 <body>
@@ -132,5 +152,26 @@
         });
     }
   </script>
+<script>
+    (function enhanceAbstractBox() {
+      const target = document.getElementById("content") || document.querySelector(".paper-body") || document.querySelector("article") || document.body;
+      if (!target) return;
+      const headings = target.querySelectorAll("h1, h2, h3, p, strong");
+      for (const el of headings) {
+        if (/^abstract$/i.test(el.textContent.trim())) {
+          const next = el.tagName === "STRONG" ? el.parentElement.nextElementSibling : el.nextElementSibling;
+          const host = el.tagName === "STRONG" ? el.parentElement : el;
+          if (next && next.tagName === "P") {
+            const box = document.createElement("div");
+            box.className = "cup-abstract-box";
+            box.innerHTML = "<span class=\"cup-abstract-label\">Abstract</span>" + next.innerHTML;
+            host.replaceWith(box);
+            next.remove();
+            break;
+          }
+        }
+      }
+    })();
+    </script>
 </body>
 </html>
