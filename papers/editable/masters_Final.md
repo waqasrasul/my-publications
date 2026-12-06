@@ -522,7 +522,6 @@ T aez × u.
 
 We have now introduced a new dimensionless term in the presence of rotation in the momentum equations, known as the Taylor number. It is defined as
 
-
 $$\mathrm{Ta} = 4d4 Ω2 , ν2$$
 
 (4.4)
