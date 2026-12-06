@@ -56,7 +56,7 @@ Furthermore, since each component of in and pressure, , must be dependent on all
 
 over .
 
-the energy in the system will be bounded by IFF in and since cannot be negative then as then  .
+the energy in the system will be bounded by IFF in and since cannot be negative then as then .
 
 For a given region in between and then 6.b) gives where .
 

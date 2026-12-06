@@ -14,7 +14,7 @@ In the context of environmental modelling, the geophysical application of wave a
 
 SOEE5821M
 
-## 201079768 Mathematical background
+## Mathematical background
 
 In this section a brief overview of the most useful equations will be outlined with a clear explanation of their meanings. For more information about the derivation of these equations, see [4].
 
@@ -46,7 +46,7 @@ x ∈ (xs , d(1 + µ) − µ) , x ∈ (d(1 + µ) − µ, 1)
 
 SOEE5821M
 
-## 201079768 and xs = 1 − 2µ(1 − d)
+## and xs = 1 − 2µ(1 − d)
 
 (7)
 
@@ -76,8 +76,6 @@ SOEE5821M
 
 1 2 3
 
-201079768
-
 % Set title and label axis with latex interpreter. title('Bifurcation diagram') xlabel('$ \mu $', 'interpreter', 'latex') ylabel('$ x $', 'interpreter', 'latex')
 
 5 6 7 8 9 10
@@ -92,23 +90,17 @@ Figure 1: Bifurcation diagram for the bucket shaped basin. Here, we used the ini
 
 SOEE5821M
 
-201079768
-
 Figure 2: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 1. Over the range of µ, the Lyapunov exponents almost exactly replicate the behaviour of the low and high period regions seen in Figure 1. In regions of low-period attractors, the Lyapunov exponents strongly diverge in the negative direction and for the high-period windows, the exponents converge toward zero.
 
 Figure 3: Bifurcation diagram for the bucket shaped basin. Same input values used as Figure 1 but with d = 0.9 and 500 linearly spaced points between 1 ≤ µ ≤ 10. We have chosen d to be close to one and, in line with the conclusions of [4], it resembles the same behaviour of a rectangular topography.
 
 SOEE5821M
 
-201079768
-
 Figure 4: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 3. Again, the Lyapunov exponents match their respected Poincaré plots in regions of low and high periods.
 
 Figure 5: Bifurcation diagram for the bucket shaped basin. Same input values used as Figure 1 but with d = 0.5. Because of the upper bound on µ, this leads to 1 ≤ µ ≤ 2. Here, the explosive highperiod windows have vanished and we have period-two orbits for all frequencies. This behaviour will remain for all d ≤ 0.5, and also confirms the deductions of [4].
 
 SOEE5821M
-
-201079768
 
 Figure 6: Lyapunov plot for the bucket shaped basin. The same input values used for Figure 5. The Lyapunov exponents begin very small and negative, and slowly increase following a logarithmic-type behaviour.
 
@@ -123,8 +115,6 @@ Some of the limitations of this program is in its numerical and computational st
 In section 1.2 the idea of inertial waves was vaguely discussed. Now, for the purposes of this report, we aimed to characterise wave attractors by their surface intersections in a closed, relatively simple, domain. We also limited the supercritical topography for waves to reflect off the basin at most twice. This was done by placing an upper bound of µ = 1/(1 − d). For complex situations, closer to real world phenomenon like the Earth’s core, one can consider the study of inertial wave attractors. Such a geometry could support periodic orbits of inertial waves [3]. It also provides greater insight into the nature of wave attractors.
 
 SOEE5821M
-
-201079768
 
 References [1] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [2] Stephen Lynch. Dynamical systems with applications using MATLAB. Boston : Birkhäuser, 2004. ISBN 3764343214 (alk. paper). Includes bibliographical references (p. [429]-441) and index. [3] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [4] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [5] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL http://dx.doi.org/10.1038/41509.
 
@@ -151,8 +141,6 @@ clear; % Leave some space for visual clarity. disp(' '); % ------------------ De
 SOEE5821M
 
 35 36 37
-
-201079768
 
 while ( isnan(x) | | x < -1 | | x > 1 ) disp( 'Real numbers between -1 and 1 please' ); x = input('Initial condition: '); end
 
@@ -203,8 +191,6 @@ while ( isnan(x) | | x < -1 | | x > 1 ) disp( 'Real numbers between -1 and 1 ple
 SOEE5821M
 
 100 101 102 103 104
-
-201079768
 
 % Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton', ... 'string', 'Save', 'CallBack', @SaveFigure);
 
@@ -258,7 +244,7 @@ SOEE5821M
 
 22
 
-## 201079768 % Calculate the length of this vector. nPoints = length(mu);
+## % Calculate the length of this vector. nPoints = length(mu);
 
 24 25 26 27
 
@@ -322,8 +308,6 @@ elseif ( s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) < ... -xs(k) ) % See
 
 SOEE5821M
 
-201079768
-
 mu(k) ) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d) ... - 2*mu(k)/(1 + mu(k));
 
 87 88 89 90
@@ -380,7 +364,7 @@ if ( s == 1 && -1 <= xn(n) && xn(n) <= xs(k) ) % See 1. xn(n + 1) = xn(n) + 2*mu
 
 SOEE5821M
 
-## 201079768 sum = sum + log(abs( 1 ));
+## sum = sum + log(abs( 1 ));
 
 46 47
 
@@ -454,7 +438,7 @@ end end % ------------------------ End of function file. -----------------------
 
 A.4 1 2 3 4 5 6 7 8 9 10 11 12
 
-## 201079768 Save figure function
+## Save figure function
 
 % This function will allow the user to save a figure in the programs UI in % the figure window. % ----------------------------------------------------------------------- % function SaveFigure(~, ~) % Promt user to name the figure. FigNameInput = input('Enter filename to save: ', 's'); % Format the name into string. name = sprintf('%s.png', FigNameInput); % ... and save it as a png. saveas(gcf, name, 'png') % Inform user that the figure has been saved and start new line. fprintf('Figure saved in working directory\n') end
 
@@ -474,6 +458,6 @@ SOEE5821M
 
 B.2
 
-## 201079768 A wave attractor experiment
+## A wave attractor experiment
 
 Figure 8: An image of a wave attractor in a tank with one sloping boundary. The dye lines make visible the closed rectangular loop which forms the wave attractor. Figure taken from [5].

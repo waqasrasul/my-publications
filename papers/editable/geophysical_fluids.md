@@ -10,8 +10,6 @@ Internal gravity waves propagating in a tank with one sloping side wall filled w
 
 MATH5458M
 
-201079768
-
 approximately 300 oscillation periods, the wave motion resulted in closed localised motion, known as the internal-wave attractor. This was made visible by the dye-lines, as can be seen in Figure 1.
 
 Figure 1: A side view of a trapezoidal tank showing the displacement of dye lines from the initial position. The closed rectangular loop which forms the wave attractor is made visible by the dye lines. This loop is the closed orbit formed by the reflection of internal wave rays off the boundary of the domain. This Figure is taken from [12].
@@ -25,8 +23,6 @@ Internal gravity waves
 In many geophysical fluid flows, variations in density will change according to the vertical scale height. Such flows can be defined as stratified in the direction of gravity. In the ocean, for example, fluctuations in both heat and salt levels directly affect density. Since saltier and cooler fluids are denser, the flux of both saline and fresh water create momentum as the denser fluid sinks below the less dense fluid. When speaking about stratification in density, we can also think of the Earth’s angular momentum field as stratified since, due to the rotation of the Earth, even in the absence of density stratification, oceanic flows would still have momentum. This report we will read into linearised, inviscid solutions where we can derive analytical and numerical results, in symmetric domains such as the parabolic basin. When modelling the real ocean, it would not be a good approximation to solve a 2-dimensional model analytically because we would need to account for gravitational and Coriolis mechanisms so, we could only approximate the 3-dimensional problem. The inability to solve this analytically is largely due to nonlinear effects that arise in the model equations. The aim here is to try and gain
 
 MATH5458M
-
-201079768
 
 an understanding in a simplified set-up before considering, or drawing any comparisons to the real oceanic case.
 
@@ -63,8 +59,6 @@ Next, we aim to derive, from the Boussinesq equations (1)–(3), a linearised se
 (7) (8) (9) (10)
 
 MATH5458M
-
-201079768
 
 where primes have been dropped for convenience and b = −gρ/ρ̄. Because of the constraint (9), we can introduce the streamfunction u=−
 
@@ -112,8 +106,6 @@ which is governed purely in terms of its spatial structure. The above is solved 
 
 MATH5458M
 
-201079768
-
 h(X) represents the shape of the domain after non-dimensionalisation, with −1 ≤ X ≤ 1. At the ends of the basin h(±1) = 0, for a symmetric domain like the rectangle and parabolic basin discussed in Section 2.2 and 3.2. The depth, τ is defined as the scaled aspect aspect ratio which we define by taking the basin’s deepest point, H0 , over the non-dimensional depth given as √ N 2 − ω2 H0 = . (19) L ω When including Earth’s rotating effects, the Coriolis frequency, f , generalises (19) to become [10] s H0 N 2 − ω2 . (20) = L ω2 − f 2 The depth changes for different values of frequency, ω. Equation (17) is different to the familiar form of the wave equation whose future behaviour is dependent on time. But, in the present situation, (17) determines the streamfunction’s spatial structure, i.e. in terms of X, Y , which we solve in some domain of choosing. In the next section we will see this solved in a rectangular domain.
 
 ### 2.2 Explicit solution in rectangle
@@ -134,7 +126,7 @@ Figure 2: Streamfunction: n = 3, m = 1 and τ = 2/3. Contour plot generated in m
 
 MATH5458M
 
-## 201079768 Solutions in an arbitrary domain
+## Solutions in an arbitrary domain
 
 ### 3.1 Characteristics
 
@@ -202,15 +194,11 @@ The critical points are used to calculate the fundamental intervals [9]. For (35
 
 MATH5458M
 
-201079768
-
 leftward mode. Likewise, for an initial leftward map, reflection results in switching to the rightward map. The two parameter map for a supercritical topography is defined as  (Xr (x), s), if s = +1, −1 ≤ x ≤ xs    (Y (x), −s), if s = +1, xs ≤ x ≤ 1 T(x, s) = . (37) (−X (−x), s), if s = −1, −xs ≤ x ≤ 1  r   (−Y (−x), −s), if s = −1, −1 ≤ x ≤ −xs By iterating this map in both forward (n > 0) and backward (n < 0) directions we are able to produce the bifurcation and Lyapunov diagrams. We can start the iteration in a forward (backward) direction, where n > 0 (n < 0) corresponds to the initial direction s0 = +1 (−1). If we start in an initial rightward mode, s0 = +1, we continue in the rightward mode until an x ∈ [xs , 1) has been obtained, upon which we shift to the leftward mode. To shift back, an x ∈ (−1, −xs ] must be obtained. The rightward modes refer to the two upper curves in Figure 4, where sign changes occur between xs ≤ x ≤ 1. Likewise, the leftward mode is shown as the two lower curves, where sign changes occur for −xs ≤ x ≤ 1.
 
 Figure 3: Map of successive surface intersections for the subcritical case, τ < 0.5. x0 = 0.8 for the upper curve Xr (x) and −Xr (−x). It is said to be subcritical since the topography makes an angle with the horizontal which is less than 45°. This is in contrast to the supercritical case where the waves do not approach the corners, instead bouncing around the basin, and, in certain cases, approach a limit cycle. Here, the corners x = ±1 act as fixed points where the rightward moving characteristics (above curve) and leftward moving (below curve) are attracted to +1 (−1). In other words, the fixed points are attractors.
 
 MATH5458M
-
-201079768
 
 Figure 4: Bi-modal map (37) showing a series of successive surface reflections. The map stays in the rightward mode (upper curves) until x ∈ [xs , 1) where it shifts to the leftward mode (lower curves). Here, τ = 0.7, x0 = −0.99 for n ∈ {0, 1, 2, 3}. The code in Appendix B.2 can be ammended to obtain this, where we only plot for an initially rightward moving characteristic.
 
@@ -221,8 +209,6 @@ The set of successive surface intersection S(x0 ) = {..., x−2 , x−1 , x0 , x
 Figure 5: Example of a web in a parabolic basin constructed through iteration of the map, where the characteristics contract onto a limit cycle as produced by [10]. Solid (dashed) lines indicate initially rightward (leftward) moving characteristics. An initial value of x0 = 0.15 is used with τ = 0.9. The arrows indicate which direction the attactor is moving.
 
 MATH5458M
-
-201079768
 
 Figure 6: A direct iteration of the map depicting the approach toward the limit cycle for a sequence of successive surface intersections. This is defined as a 2-cycle and is constructed for τ = 0.9, x0 = 0.15, corresponding to Figure 5. It shows that, regardless of initial direction, both characteristics approach the same limit cycle. Dashed (solid) lines indicate initial rightward (leftward) moving characteristics, likewise for Figure 7.
 
@@ -240,8 +226,6 @@ Figure 8: A Poincaré plot with 1600 τ values used for an initial rightward mo
 
 MATH5458M
 
-201079768
-
 Figure 9: Another Poincaré plot, but this time using 1200 τ values to cover the range 2/3 ≤ τ ≤ √ 5 − 3/2. The code used 800 iterations, and plotted the last 200 iterations with inital condition x0 = 0.123456789
 
 ### 3.5 Lyapunov exponent
@@ -258,8 +242,6 @@ where T1 (xn , sn ) defines iteration of the map (37) for the nth iterates, and 
 
 MATH5458M
 
-201079768
-
 self-similarity of the Lyapunov exponents, which brings the idea that complicated wave attractors of indefinite period exists within the non-chaotic windows seen in Section 3.4.
 
 Figure 10: Lyapunov exponent for x0 = 0.12345. Here, 5000 iterations are used and τ is incremented by 1/100000. The code used to generate the Lyapunov exponents can be found in Appendix B.4.
@@ -272,15 +254,13 @@ Figure 11: Enlargement of 10 between 2/3 ≤ τ ≤ self similar nature of the L
 
 MATH5458M
 
-## 201079768 Conclusion
+## Conclusion
 
 The main emphasis of this report was to investigate the limiting behaviour of characteristics through Poincaré sections (bifurcation diagrams) and computing the Lyapunov exponents. However, it is noted in [10] that these methods may not be the best when trying to gain information about entire webs of characteristics. Firstly, Poincaré sections, like that of Figures 8 and 9 only give information about the asymptotic part of the limit cycle. Second, the Lyapunov exponents are computed for one initial value. Although the case studied here, the computed exponents were the same regardless of the initial condition used, we should still take this into account when considering more general cases. A method suggested to gain more information for the whole x0 –τ plane is to use integral measures, in the form of the sum of iterates. Stationary, internal waves can be considered similar to oscillating, surface-gravity waves in an enclosed basin where we can describe them in terms of resonance [13]. In the context of ray tracing, resonance is a situation where, given a point along an interval, a wave ray would return to its initial point after following the wave ray along the basin. The wave attractor arises by following waves, described by their ray path whose mathematical description is understood through means of characteristics. When following the wave rays as they reflect off the boundaries by iterating the bi-modal map (37), the limiting orbits constitute the wave attractor. Where the attractor occurs in a closed system is largely dependent on the parameter τ , introduced in Section 2.1, and, in two dimensions, occurs for waves of any frequency [9]. When observing the Lyapunov exponents of the bi-modal map, the outcome indicates non-chaotic behaviour since the values are less than zero, and its self-similarity compared with the Poincaré plots, indicate wave attractors at a much smaller scale. Finally, the existence of other solutions for which wave attractors exist, in non-symmetrical domains as well as three-dimensional spherical geometries have been studied. For example, [8] conducted an experiment in a parabloidal tank and concluded ray tracing as being a useful tool in the prediction of wave patterns. In a separate experiment, these patterns were found to focus into a wave attractor. The study of wave attractors is not only an interesting research topic into its geometrical insights but is also observed in nature, and has a wide range of applications including understanding oscillations in the Eart’s liquid core and the stability of a spinning spacecraft filled with fluid [12].
 
 References [1] Victor Barcilon. Axi-symmetric inertial oscillations of a rotating ring of fluid. Mathematika, 15 (1):93–102, 1968. doi: 10.1112/S0025579300002436. [2] D. Bourgin and R. Duffin. The Dirichlet problem for the vibrating string equation. 45:851–859, 10 1939. [3] Sybren Drijfhout and Leo R. M. Maas. Impact of channel geometry and rotation on the trapping of internal tides. Journal of Physical Oceanography, 37(11):2740–2763, 2007. doi: 10.1175/2007JPO3586.1. URL https://doi.org/10.1175/2007JPO3586.1. [4] Joel N Franklin. Axisymmetric inertial oscillations of a rotating fluid. Journal of Mathematical Analysis and Applications, 39(3):742 – 760, 1972. ISSN 0022-247X. doi: https://doi.org/ 10.1016/0022-247X(72)90195-3. URL http://www.sciencedirect.com/science/article/pii/ 0022247X72901953. [5] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [6] Ulbricht H. Paterson, a. r., a first course in fluid dynamics. cambridge et al., cambridge university press 1983. vii, 528 s., £ 30.00 b h/c. us $ 59.50 (isbn 0 521 254167); £ 12.50 a p/b. us $ 24.95
 
 MATH5458M
-
-201079768
 
 (isbn 0 521 2734249). ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik, 65(1):48–48. doi: 10.1002/zamm.19850650119. URL https://onlinelibrary.wiley.com/doi/abs/10.1002/zamm.19850650119. [7] Jeroen Hazewinkel, Nicolas Grisouard, and Stuart B. Dalziel. Comparison of laboratory and numerically observed scalar fields of an internal wave attractor. European Journal of Mechanics B/Fluids, 30(1):51 – 56, 2011. ISSN 0997-7546. doi: https://doi.org/10.1016/j.euromechflu.2010. 06.007. URL http://www.sciencedirect.com/science/article/pii/S0997754610000749. [8] Jeroen Hazewinkel, Leo R. M. Maas, and Stuart B. Dalziel. Tomographic reconstruction of internal wave patterns in a paraboloid. Experiments in Fluids, 50(2):247–258, Feb 2011. ISSN 1432-1114. doi: 10.1007/s00348-010-0909-x. URL https://doi.org/10.1007/s00348-010-0909-x. [9] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [10] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [11] Leo R. M. Maas. Wave focusing and ensuing mean flow due to symmetry breaking in rotating fluids. Journal of Fluid Mechanics, 437:13–28, 2001. doi: 10.1017/S0022112001004074. [12] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL http://dx.doi.org/10.1038/41509. [13] Matthias Münnich. On the influence of bottom topography on the vertical structure of internal seiches. PhD thesis, ETH Zurich, 1993. Diss. Naturwiss. ETH Zürich, Nr. 10434, 1993. Ref.: D. M. Imboden ; Korref.: H. C. Davies. [14] G. I. Ogilvie and D. N. C. Lin. Tidal dissipation in rotating giant planets. The Astrophysical Journal, 610(1):477, 2004. URL http://stacks.iop.org/0004-637X/610/i=1/a=477. [15] K. Stewartson. On trapped oscillations of a rotating fluid in a thin spherical shell. Tellus, 23(6): 506–510. doi: 10.1111/j.2153-3490.1971.tb00598.x. URL https://onlinelibrary.wiley.com/ doi/abs/10.1111/j.2153-3490.1971.tb00598.x. [16] Arno Swart. Internal waves and the Poincare equation. PhD thesis, 01 2007.
 
@@ -302,7 +282,7 @@ B.1
 
 Code used for Figure
 
-## 201079768 % Script which plots the streamfuction in a rectangluar domain
+## % Script which plots the streamfuction in a rectangluar domain
 
 2 3
 
@@ -364,7 +344,7 @@ clear; nmax = 200; halfm = nmax/2;
 
 MATH5458M
 
-## 201079768 yn(1) = xn(1);
+## yn(1) = xn(1);
 
 23
 
@@ -397,8 +377,6 @@ end
 MATH5458M
 
 87 88 89 90
-
-201079768
 
 xn2(1) = 0; xn2(2) = (xn(2)); yn2(1) = 0; yn2(2) = (yn(2)); for j = 2:halfm xn2(2*j - 1) = xn(j); xn2(2*j) = xn(j+1);
 
@@ -452,7 +430,7 @@ MATH5458M
 
 rValues nPoints
 
-## 201079768 = linspace(2/3, sqrt(5)-3/2, 1200); = length(rValues);
+## = linspace(2/3, sqrt(5)-3/2, 1200); = length(rValues);
 
 17 18 19
 
@@ -510,8 +488,6 @@ MATH5458M
 
 9 10
 
-201079768
-
 % plot( rStart:rStep:rEnd, LE, 'k-' ); axis tight; % xlabel(['$ \tau $'],'interpreter','latex') % ylabel(['$ \lambda + $'],'interpreter','latex')
 
 12
@@ -558,4 +534,4 @@ end
 
 MATH5458M
 
-## 201079768 end
+## end

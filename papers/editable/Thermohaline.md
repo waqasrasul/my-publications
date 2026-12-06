@@ -14,8 +14,6 @@ School of Mathematics University of Leeds United Kingdom December 5, 2026
 
 9 9 11 12 13
 
-4 Salt forcing and temperature restoring 4.1 Salt forcing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.2 Temperature restoring and the effects of stress . . . . . . . . . . . . . . . . 4.3 Delay in salinity forcing
-
 19 19 21
 
 ## 5 Summary
@@ -25,8 +23,6 @@ Bibliography
 A Python Code A.1 Input files used to find bifurcations . . . . . . . . . . . . . . . . . . . . . . . A.1.1 Bifurcation code for pure thermal driving type 1 convection . . . . . A.1.2 Bifurcation code for pure thermal driving type 3 convection . . . . . A.1.3 Bifurcation code for pure thermal driven flow with stress . . . . . . A.1.4 Bifurcation code for salinity driven flow . . . . . . . . . . . . . . . . A.1.5 Bifurcation code for salinity with temperature restoring . . . . . . . A.2 RK4 for type 1 and type 3 convection under purely thermal driving . . . . . A.3 Rung-Kutta scheme used for salinity and temperature restoring
 
 29 29 32 32 33 34 36 37
-
-B Second-order dynamical systems 43 B.1 Fixed-point analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43 B.2 Bifurcations
 
 Chapter
 
