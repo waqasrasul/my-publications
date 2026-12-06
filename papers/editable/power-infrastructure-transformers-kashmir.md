@@ -1,4 +1,4 @@
-For informational purposes only.
+# For informational purposes only
 
 Power Infrastructure: A Look at Electricity Transformers in Kashmir A power transformer is a robust and critical component of an electrical grid, but like any complex piece of equipment, it is susceptible to various failures. Understanding these weak points is key to maintenance, repair, and ensuring a stable power supply. The electricity distribution network in Kashmir is facing significant challenges, with transformers frequently in the spotlight as a critical point of failure. The region's power infrastructure is grappling multiple issues including weather-related damage, chronic overloading, and aging equipment, leading to frequent outages and significant financial losses.
 

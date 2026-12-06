@@ -73,13 +73,22 @@
     .btn-read { background: var(--accent); color: #fff; }
     .btn-dl { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
     .btn-sub { background: #f1f5f9; color: #334155; }
+  
+    header { overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .container { padding: 1.1rem 0.85rem 3rem; }
+      header { padding: 1.15rem 1.1rem; border-radius: 14px; margin-bottom: 1.4rem; }
+      header h1 { font-size: 1.5rem; }
+      .grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .card { padding: 1rem; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>My Publications</h1>
-      <p>Research papers, numerical modelling, legal &amp; policy notes, and technical briefings. Companion simulation modules: <a href="https://waqasrasul.github.io/fluid-research/" target="_blank" rel="noopener">fluid-research</a>.</p>
+      <p>Research papers, numerical modelling, legal &amp; policy notes, and technical briefings. Companion simulation models <a href="https://waqasrasul.github.io/fluid-research/" target="_blank" rel="noopener">fluid-research</a>.</p>
     </header>
 
     <h2 class="section-title">Applied Mathematics &amp; Computational Modelling</h2>
@@ -92,7 +101,6 @@
         <div class="actions">
           <a class="btn-link btn-read" href="papers/reader.html?md=masters_Final.md&amp;orig=masters_Final.pdf&amp;title=01.%20Rotating%20Double-Diffusive%20Convection">Read Embedded</a>
           <a class="btn-link btn-dl" href="papers/originals/masters_Final.pdf" download>Download PDF</a>
-          <a class="btn-link btn-sub" href="papers/01-rotating-double-diffusive-convection/">Module</a>
         </div>
       </div>
 
@@ -104,7 +112,6 @@
         <div class="actions">
           <a class="btn-link btn-read" href="papers/reader.html?md=geophysical_fluids.md&amp;orig=geophysical_fluids.pdf&amp;title=02a.%20Internal%20Wave%20Attractors">Read Embedded</a>
           <a class="btn-link btn-dl" href="papers/originals/geophysical_fluids.pdf" download>Download PDF</a>
-          <a class="btn-link btn-sub" href="papers/02-internal-wave-attractors/">Module</a>
         </div>
       </div>
 
@@ -127,7 +134,6 @@
         <div class="actions">
           <a class="btn-link btn-read" href="papers/reader.html?md=Thermohaline.md&amp;orig=Thermohaline.pdf&amp;title=03.%20Thermohaline%20Circulation">Read Embedded</a>
           <a class="btn-link btn-dl" href="papers/originals/Thermohaline.pdf" download>Download PDF</a>
-          <a class="btn-link btn-sub" href="papers/03-thermohaline-circulation/">Module</a>
         </div>
       </div>
 
@@ -139,7 +145,6 @@
         <div class="actions">
           <a class="btn-link btn-read" href="papers/reader.html?md=Quantum_Cryptography.md&amp;orig=Quantum_Cryptography.pdf&amp;title=04.%20Quantum%20Cryptography">Read Embedded</a>
           <a class="btn-link btn-dl" href="papers/originals/Quantum_Cryptography.pdf" download>Download PDF</a>
-          <a class="btn-link btn-sub" href="papers/04-quantum-cryptography/">Module</a>
         </div>
       </div>
 
