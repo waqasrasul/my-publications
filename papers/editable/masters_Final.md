@@ -1,10 +1,10 @@
-# Linear Stability Analysis on Rotating Double-Diffusive Convection By Waqas Rasul Supervised by Professor David Hughes
+# Linear Stability Analysis on Rotating Double-Diffusive Convection By Supervised by
 
 A dissertation submitted in partial fulfilment of the requirements of the University of Leeds for the degree of M.Sc. Atmosphere-Ocean Dynamics School of Mathematics University of Leeds United Kingdom December 5, 2026
 
 Abstract Double-diffusive systems are natural phenomenon which arise within a fluid containing two or more properties which have opposite effects to the vertical density gradient and have different rates of diffusion. An example of such a system is the thermohaline circulation of the Earth’s ocean which is driven by density gradients of heat and freshwater fluxes. Although the linear stability properties of double-diffusive systems have been investigated previously, there is little work done on the effects rotation has on such a system. The addition of rotation is an interesting case to consider in double-diffusion since it could allow us to better understand the growth rate of finger formation in large planets. Some of the more recent works for which rotation is included in the equations for momentum have been carried out by Moll and Garaud (2016) and Sengupta and Garaud (2018), for example. However, a full stability analysis is yet to be carried out. This paper considers some of the effects rotation has on the dynamics on rotating double-diffusive convection and its role at the onset of instability to various non-dimensional parameters.
 
-Acknowledgements I would like to extend my thanks toward professor David Hughes whose guidance, insight and patience was paramount to the completion of this work. To my wonderful girlfriend Sarah, for all of your support throughout the project. And to my family, who provided all the distractions I needed.
+Acknowledgements I would like to extend my thanks toward professor whose guidance, insight and patience was paramount to the completion of this work. To my wonderful girlfriend Sarah, for all of your support throughout the project. And to my family, who provided all the distractions I needed.
 
 Declaration I understand the nature of plagiarism, and I am aware of the University’s policy on this. I confirm sole authorship of this work except where appropriate credit has been given by referencing the work of others.
 
@@ -56,9 +56,9 @@ is numerically computed to assess the behaviour of these roots and how stabiliti
 
 Chapter 2
 
-Mathematical background In this chapter we formulate the most useful equations in the study of DDC. In the case of analysing the stability of a system, we aim to first consider how it responds to small perturbations from an initial state of rest. The question here is, once the system has been disturbed about its rest state, will it return to equilibrium, or grow in amplitude to never return? In any hydrodynamical system, the condition of stability remains only if there exists no mode for which it could be unstable, and the condition for instability remains, even if there is one mode for which it is unstable (Chandrasekhar, 1961). The point at which the states of stability and instability meet is known as the marginal state which is the position of neutral stability. This is the point at which a system goes from being completely unstable to stable. The opposite is also true. If a system is governed by the parameters X1 , . . . , Xn say, then the locus of marginal states is given as
+Mathematical background In this chapter we formulate the most useful equations in the study of DDC. In the case of analysing the stability of a system, we aim to first consider how it responds to small perturbations from an initial state of rest. The question here is, once the system has been disturbed about its rest state, will it return to equilibrium, or grow in amplitude to never return? In any hydrodynamical system, the condition of stability remains only if there exists no mode for which it could be unstable, and the condition for instability remains, even if there is one mode for which it is unstable (Chandrasekhar, 1961). The point at which the states of stability and instability meet is known as the marginal state which is the position of neutral stability. This is the point at which a system goes from being completely unstable to stable. The opposite is also true. If a system is governed by the parameters X1,..., Xn say, then the locus of marginal states is given as
 
-f (X1 , . . . , Xn ) = 0,
+f (X1,..., Xn) = 0,
 
 (2.1)
 
@@ -88,7 +88,7 @@ where Dρ/Dt is the material derivative. We are interested in DDC within the oce
 
 since water, although slightly compressible in average conditions, is considered incompressible (Dijkstra, 2007). In fact, (2.4) puts a constraint on the velocity field which can be exploited. Namely, incompressible flows follow a solenoidal velocity flow field. Next, we can also assume a linear equation of state for density
 
-ρ = ρ0 (1 − αT + βS) ,
+ρ = ρ0 (1 − αT + βS),
 
 (2.5)
 
@@ -100,13 +100,13 @@ where ρ0 is the mean density at some arbitrary height. Also, α and β are coef
 
 
 
-1 , β= ρ S, p
+1, β= ρ S, p
 
 
 
 ∂ρ ∂S
 
- .
+.
 
 (2.6)
 
@@ -122,7 +122,7 @@ Since momentum must also be conserved, we can introduce the simplificaion of the
 
 (2.7)
 
-where p is pressure acting in the opposite direction to the flow, and µ is molecular dynamic viscosity, which is the measure of internal resistance of a fluid (Gill, 1982). The sum of external body forces is referred to by F. In the context the ocean we will take F = −gez , where g is the acceleration due to gravity acting in the negative vertical direction. For µ = 0, equations (2.4) and (2.7) are the most notable Euler equations. It is fair to note that, in the present situation, there are no rotational effects included. This will be taken into consideration in the next chapter.
+where p is pressure acting in the opposite direction to the flow, and µ is molecular dynamic viscosity, which is the measure of internal resistance of a fluid (Gill, 1982). The sum of external body forces is referred to by F. In the context the ocean we will take F = −gez, where g is the acceleration due to gravity acting in the negative vertical direction. For µ = 0, equations (2.4) and (2.7) are the most notable Euler equations. It is fair to note that, in the present situation, there are no rotational effects included. This will be taken into consideration in the next chapter.
 
 #### 2.1.3 Energy conservation
 
@@ -130,11 +130,11 @@ The process of convection makes up half of ‘diffusive-convection’ and two pr
 
 (2.8) (2.9)
 
-Here, κT , κS represent the thermal and salt rates of diffusivity where κT κS since salt diffuses much more slower than heat (Huppert and Turner, 1981). Typical values of these diffusive rates are κT = 1.4 × 10− 7 m2 /s, κS = 1.4 × 10− 9 m2 /s. This idea is quite intuitive as heat can diffuse through solid boundaries, whereas salt cannot. The temperature and salinity fields, T and S, can be separated into linear stratifications, T̄ (z), S̄(z) and perturbations about this mean state denoted as T 0 , S 0 . The temperature and salinity profiles are functions of the vertical.
+Here, κT, κS represent the thermal and salt rates of diffusivity where κT κS since salt diffuses much more slower than heat (Huppert and Turner, 1981). Typical values of these diffusive rates are κT = 1.4 × 10− 7 m2 /s, κS = 1.4 × 10− 9 m2 /s. This idea is quite intuitive as heat can diffuse through solid boundaries, whereas salt cannot. The temperature and salinity fields, T and S, can be separated into linear stratifications, T̄ (z), S̄(z) and perturbations about this mean state denoted as T 0, S 0. The temperature and salinity profiles are functions of the vertical.
 
 ### 2.2 Boussinesq approximation
 
-Starting with (2.7), we take F = −gez acting in the negative vertical, and molecular viscosity µ assumed constant. We aim to perturb pressure by p = p0 + p0 , and density by ρ = ρ0 + ρ0 , where p0 and ρ0 denote average values, and primes indicate perturbations. Substituting these into (2.7) we obtain
+Starting with (2.7), we take F = −gez acting in the negative vertical, and molecular viscosity µ assumed constant. We aim to perturb pressure by p = p0 + p0, and density by ρ = ρ0 + ρ0, where p0 and ρ0 denote average values, and primes indicate perturbations. Substituting these into (2.7) we obtain
 
 ρ0 + ρ
 
@@ -150,7 +150,7 @@ Starting with (2.7), we take F = −gez acting in the negative vertical, and mol
 
 (2.10)
 
-and using the hydrostatic approximation, ∇p0 = −ρ0 gez , this reduces to
+and using the hydrostatic approximation, ∇p0 = −ρ0 gez, this reduces to
 
 ρ0 + ρ0
 
@@ -158,7 +158,7 @@ and using the hydrostatic approximation, ∇p0 = −ρ0 gez , this reduces to
 
 (2.11)
 
-If we divide by ρ0 , we see the that the density variation, ρ0 /ρ0 , appears both in intertia and that which is multiplied by gravity (buoyancy term). The Boussinseq approximation suggests to neglect the density ratio in the inertial terms but retaining the buoyancy combination. Using this approximation, we can obtain the momentum equation in the Boussinesq approximation for an incompressible fluid Du 1 ρ0 = − ∇p0 − gez + ν$\nabla^2$ u. Dt ρ0 ρ0
+If we divide by ρ0, we see the that the density variation, ρ0 /ρ0, appears both in intertia and that which is multiplied by gravity (buoyancy term). The Boussinseq approximation suggests to neglect the density ratio in the inertial terms but retaining the buoyancy combination. Using this approximation, we can obtain the momentum equation in the Boussinesq approximation for an incompressible fluid Du 1 ρ0 = − ∇p0 − gez + ν$\nabla^2$ u. Dt ρ0 ρ0
 
 (2.12)
 
@@ -170,7 +170,7 @@ Perturbation equations
 
 The equations for heat and salt are governed by (2.8) and (2.9). Let’s consider first a motionless, horizontal layer of fluid, with temperature and salinity as functions of the vertical; and maintain a steady temperature gradient. So, we take
 
-u ≡ 0 and T ≡ T (z) .
+u ≡ 0 and T ≡ T (z).
 
 (2.13)
 
@@ -182,7 +182,7 @@ $\nabla^2$ T = 0, =⇒
 
 (2.14)
 
-since T is a function of the vertical. This has solution T = Az + T0 , where A is a constant, and is negative for an adverse temperature gradient, and T (0) = T0 . We aim to now perturb this by some fluctuating temperature θ(x, z, t) as
+since T is a function of the vertical. This has solution T = Az + T0, where A is a constant, and is negative for an adverse temperature gradient, and T (0) = T0. We aim to now perturb this by some fluctuating temperature θ(x, z, t) as
 
 T = Az + T0 + θ (x, z, t) = T̄ + θ.
 
@@ -202,7 +202,7 @@ that temperature is a destabilising process and salt stabilising, then they are 
 
 ### 2.4 Scale analysis
 
-We now aim to introduce the scaling arguments which lead to the choices for nondimensionalisation in the next section. Length scales are denoted using hLi, while the velocity and time scales are hti, hui. Heat, salt, pressure and density have scales hθi, hΣi, hpi, and hρi. An important part of the scaling here is the thermal diffusivity rate κT , which is used to scale both time and velocity. The appearance of this allows the thermal diffusive rate to occur in both the non-dimensional Rayleigh numbers for temperature and salinity concentration, (2.25), and the diffusivity ratio τ in (2.27). Molecular dissipation is critical to double-diffusive convection, and we expect that the magnitude of the diffusive terms for temperature scales comparably with differences in temperature (Radko, 2013). The same arguments can be used for salinity. So, we expect these to scale according to
+We now aim to introduce the scaling arguments which lead to the choices for nondimensionalisation in the next section. Length scales are denoted using hLi, while the velocity and time scales are hti, hui. Heat, salt, pressure and density have scales hθi, hΣi, hpi, and hρi. An important part of the scaling here is the thermal diffusivity rate κT, which is used to scale both time and velocity. The appearance of this allows the thermal diffusive rate to occur in both the non-dimensional Rayleigh numbers for temperature and salinity concentration, (2.25), and the diffusivity ratio τ in (2.27). Molecular dissipation is critical to double-diffusive convection, and we expect that the magnitude of the diffusive terms for temperature scales comparably with differences in temperature (Radko, 2013). The same arguments can be used for salinity. So, we expect these to scale according to
 
 hθi ∼ hLi∆θ, hΣi ∼ hLi∆Σ.
 
@@ -212,11 +212,11 @@ In (2.5) we should expect that temperature and salinity changes should affect th
 
 (2.19)
 
-In (2.12), we expect each term on the right hand side to be of the same order; so the pressure gradient term 1/ρ0 ∇p, the buoyancy term ρ/ρ0 g, and viscous dissipation ν$\nabla^2$ u, should be expected to scale as hpi hρi hui ∼g ∼ν . ρ0 hLi ρ0 hLi2
+In (2.12), we expect each term on the right hand side to be of the same order; so the pressure gradient term 1/ρ0 ∇p, the buoyancy term ρ/ρ0 g, and viscous dissipation ν$\nabla^2$ u, should be expected to scale as hpi hρi hui ∼g ∼ν. ρ0 hLi ρ0 hLi2
 
 (2.20)
 
-Finally, we will use the thermal diffusivity to scale time, and velocities. So, in the nonlinear terms we can expect scaling of the form 1 hui κT ∼ ∼ , hti hLi hLi2
+Finally, we will use the thermal diffusivity to scale time, and velocities. So, in the nonlinear terms we can expect scaling of the form 1 hui κT ∼ ∼, hti hLi hLi2
 
 (2.21)
 
@@ -224,7 +224,7 @@ and the use of the thermal diffusive rate in this scale stops the introduction o
 
 ### 2.5 Non-dimensionalisation
 
-The governing equations are fairly lengthy and so it would be useful to reduce the amount of parameters within the equations in the form of a few non-dimensional parameters. This can be done by defining the following non-dimensional variables  (x, z) u t x0 , z 0 = , u0 = , t0 = 2 , d κT /d d /κT Σ p θ , Σ0 = , p0 = . θ0 = ∆θ ∆Σ κT ρ0 /d2
+The governing equations are fairly lengthy and so it would be useful to reduce the amount of parameters within the equations in the form of a few non-dimensional parameters. This can be done by defining the following non-dimensional variables  (x, z) u t x0, z 0 =, u0 =, t0 = 2, d κT /d d /κT Σ p θ, Σ0 =, p0 =. θ0 = ∆θ ∆Σ κT ρ0 /d2
 
 (2.22)
 
@@ -246,11 +246,11 @@ The non-dimensional thermal and salinity Rayleigh numbers are defined as
 
 Ra =
 
-gα∆θd3 gβ∆Σd3 , Rs = , κT ν κT ν
+gα∆θd3 gβ∆Σd3, Rs =, κT ν κT ν
 
 (2.25)
 
-and the Prandtl number P r = ν/κT , which is the ratio of momentum diffusivity to thermal diffusivity. Typically, this value is 7.2 for seawater at approximately 20 ◦C. For colder water, this value is about 10 (Baines and Gill, 1969). Similarly, we obtain the non-
+and the Prandtl number P r = ν/κT, which is the ratio of momentum diffusivity to thermal diffusivity. Typically, this value is 7.2 for seawater at approximately 20 ◦C. For colder water, this value is about 10 (Baines and Gill, 1969). Similarly, we obtain the non-
 
 dimensional equations for temperature and salt, ∂θ + u · ∇θ − $\nabla^2$ θ = −w, ∂t ∂Σ + u · ∇Σ − τ $\nabla^2$ Σ = −w. ∂t
 
@@ -268,7 +268,7 @@ Linear stability analysis essentially consists of three parts. Here, we further 
 
 u=−
 
-∂ψ ∂ψ , and w = . ∂z ∂x
+∂ψ ∂ψ, and w =. ∂z ∂x
 
 ∂ ∂ By taking ∂x (vertical)− ∂z (horizontal) in the momentum equations (2.24), we can express
 
@@ -276,25 +276,25 @@ in terms of the streamfunction. After some cancellations, this can be given as 1
 
 
 
- ∂ 2 ∂θ ∂Σ ∇ ψ + J (ψ, $\nabla^2$ ψ) − ∇4 ψ = −Ra + Rs , ∂t ∂x ∂x
+ ∂ 2 ∂θ ∂Σ ∇ ψ + J (ψ, $\nabla^2$ ψ) − ∇4 ψ = −Ra + Rs, ∂t ∂x ∂x
 
 (3.1)
 
 where J (f, g) = [(∂f /∂x)(∂g/∂z) − (∂f /∂z)(∂g/∂x)]. Also, the nonlinear equations for temperature and salt can be expressed as 
 
- ∂ ∂ψ 2 − ∇ θ + J (ψ, θ) = − , ∂t ∂x 13
+ ∂ ∂ψ 2 − ∇ θ + J (ψ, θ) = −, ∂t ∂x 13
 
 (3.2)
 
 
 
- ∂ ∂ψ − τ $\nabla^2$ Σ + J (ψ, Σ) = − . ∂t ∂x
+ ∂ ∂ψ − τ $\nabla^2$ Σ + J (ψ, Σ) = −. ∂t ∂x
 
 (3.3)
 
 By rearranging and neglecting nonlinear terms, we obtain the following linear set of equations for (3.1)–(3.3) 
 
- ∂θ 1 ∂ ∂Σ 2 − ∇ $\nabla^2$ ψ = −Ra + Rs , P r ∂t ∂x ∂x   ∂ ∂ψ 2 −∇ θ =− , ∂t ∂x   ∂ψ ∂ − τ $\nabla^2$ Σ = − . ∂t ∂x
+ ∂θ 1 ∂ ∂Σ 2 − ∇ $\nabla^2$ ψ = −Ra + Rs, P r ∂t ∂x ∂x   ∂ ∂ψ 2 −∇ θ =−, ∂t ∂x   ∂ψ ∂ − τ $\nabla^2$ Σ = −. ∂t ∂x
 
 (3.4) (3.5) (3.6)
 
@@ -312,7 +312,7 @@ Solutions to equations (3.4)–(3.6) can be sought through a Fourier representat
 
 h
 
-i  ψ̂, θ̂, Σ̂ ei(kx+mz)+pt .
+i  ψ̂, θ̂, Σ̂ ei(kx+mz)+pt.
 
 (3.8)
 
@@ -326,7 +326,7 @@ The horizontal and vertical wavenumbers are given by k and m, where the real par
 
 (3.9) (3.10) (3.11)
 
-The above linear system, (3.9)–(3.11), can be written as Ac = 0, where A is a 3 × 3 matrix and c = (ψ̂, θ̂, Σ̂)T . It has non-trivial solutions if and only if det(A) = 0, since, if this does not equal zero, then the inverse exists and so c = A−1 0 = 0. The characteristic equation
+The above linear system, (3.9)–(3.11), can be written as Ac = 0, where A is a 3 × 3 matrix and c = (ψ̂, θ̂, Σ̂)T. It has non-trivial solutions if and only if det(A) = 0, since, if this does not equal zero, then the inverse exists and so c = A−1 0 = 0. The characteristic equation
 
 ## is found through determining 2 −kH 4 P r p − kH
 
@@ -346,29 +346,29 @@ det A =
 
 (3.12)  2
 
-2 4 = p3 + kH (1 + P r + τ )p2 + (P r + τ P r + τ )kH + (Rs − Ra)k 2 P r/kH p
+2 4 = p3 + kH (1 + P r + τ)p2 + (P r + τ P r + τ)kH + (Rs − Ra)k 2 P r/kH p
 
 
 
 6 +τ kH P r + (Rs − τ Ra) k 2 P r = 0,
 
-2 = k 2 + m2 . and kH
+2 = k 2 + m2. and kH
 
-The horizontal boundary conditions given by (3.7), are dynamically free which and are conducting of both heat and salt (Turner, 1973, Baines and Gill, 1969). For this reason, the solution into normal modes can be expressed as the products of an exponential and sine function. Following from this, we can substitute k = πa, and m = πn for our horizontal and vertical wavenumbers respectively, where n must be an integer. So, the cubic polynomial in (3.12) is slightly altered with k 2 = π 2 a2 . It should be noted that, under the conditions of free boundaries, it is only reasonable to appreciate its theoretical importance, since it does not possess a great deal of physical interest (Chandrasekhar, 1961). Equation (3.12) indicates that we are now at a characteristic eigenvalue problem. This is subject to given values of the parameters within this cubic equation: P r, τ , kH , Ra, Rs and k and the sign of p determines whether the state of the system is either stable, unstable, or in a marginal state.
+The horizontal boundary conditions given by (3.7), are dynamically free which and are conducting of both heat and salt (Turner, 1973, Baines and Gill, 1969). For this reason, the solution into normal modes can be expressed as the products of an exponential and sine function. Following from this, we can substitute k = πa, and m = πn for our horizontal and vertical wavenumbers respectively, where n must be an integer. So, the cubic polynomial in (3.12) is slightly altered with k 2 = π 2 a2. It should be noted that, under the conditions of free boundaries, it is only reasonable to appreciate its theoretical importance, since it does not possess a great deal of physical interest (Chandrasekhar, 1961). Equation (3.12) indicates that we are now at a characteristic eigenvalue problem. This is subject to given values of the parameters within this cubic equation: P r, τ, kH, Ra, Rs and k and the sign of p determines whether the state of the system is either stable, unstable, or in a marginal state.
 
 #### 3.1.2 Analysis of the characteristic value problem
 
-The stability of the system depends on the sign of p which has the general form p = pr +ipi and the transition from stability to instability occurs through a stationary state in which there is a transition of stability. For any given a2 , we need to determine the critical Rayleigh number, which is found as the minimum with respect to a2 of the characteristic values. It is at this point where instability (or instability) will show. Finally, for pi 6= 0 (= 0), the system will display oscillatory behaviour. We can now begin analysis of the cubic in (3.12) by setting pr = 0 in order to determine the critical Rayleigh number. This is the point at which there is neutral stability (the marginal state) and the system transitions from unstable to stable and vice versa. 15
+The stability of the system depends on the sign of p which has the general form p = pr +ipi and the transition from stability to instability occurs through a stationary state in which there is a transition of stability. For any given a2, we need to determine the critical Rayleigh number, which is found as the minimum with respect to a2 of the characteristic values. It is at this point where instability (or instability) will show. Finally, for pi 6= 0 (= 0), the system will display oscillatory behaviour. We can now begin analysis of the cubic in (3.12) by setting pr = 0 in order to determine the critical Rayleigh number. This is the point at which there is neutral stability (the marginal state) and the system transitions from unstable to stable and vice versa. 15
 
 ## Applying this to (3.12), and rearranging for Ra we obtain
 
 Ra =
 
-π 2 (a2 + n2 )3 Rs + , a2 τ
+π 2 (a2 + n2)3 Rs +, a2 τ
 
 (3.13)
 
-which needs to be minimised, according to the principle of exchange of stabilities, and the lowest value occurs when n = 1. So, for Rayleigh numbers existing below (3.13), then disturbances of mode a will be stable. For Rayleigh values greater than this, the same modes of disturbance will exhibit instability. Neutral stability will be displayed at values equating this Rayleigh number. The crtical Rayleigh value will occur as the minimum Ra with respect to a2 . Therefore, one can write ∂Ra 2π 4 (a2 + 1)3 6π 4 (a2 + 1)2 = − + = 0, ∂a2 a3 a 1 =⇒ 3a2 = a2 + 1, a2 = , 2
+which needs to be minimised, according to the principle of exchange of stabilities, and the lowest value occurs when n = 1. So, for Rayleigh numbers existing below (3.13), then disturbances of mode a will be stable. For Rayleigh values greater than this, the same modes of disturbance will exhibit instability. Neutral stability will be displayed at values equating this Rayleigh number. The crtical Rayleigh value will occur as the minimum Ra with respect to a2. Therefore, one can write ∂Ra 2π 4 (a2 + 1)3 6π 4 (a2 + 1)2 = − + = 0, ∂a2 a3 a 1 =⇒ 3a2 = a2 + 1, a2 =, 2
 
 (3.14)
 
@@ -376,7 +376,7 @@ which we substitute back into (3.13) to find the critical Rayleigh number
 
 Rac =
 
-27π 4 Rs + . 4 τ
+27π 4 Rs +. 4 τ
 
 (3.15)
 
@@ -388,15 +388,15 @@ p3 + a2 p2 + a1 p + a0 = 0,
 
 where
 
-2 a2 = (P r + τ + 1)kH ,
+2 a2 = (P r + τ + 1)kH,
 
 (3.17)
 
-4 2 a1 = (P r + τ P r + τ )kH − (Ra − Rs)P rπ 2 a2 /kH ,
+4 2 a1 = (P r + τ P r + τ)kH − (Ra − Rs)P rπ 2 a2 /kH,
 
 (3.18)
 
-6 a0 = τ P rkH + (Rs − τ Ra)P rπ 2 a2 ,
+6 a0 = τ P rkH + (Rs − τ Ra)P rπ 2 a2,
 
 (3.19)
 
@@ -404,31 +404,31 @@ we will determine the nature of the other two roots along the marginal stability
 
 unstable roots. The latter case is prohibited since it suggests a2 = 0. By writing the roots of (3.16) as
 
-p(p + p1 )(p + p2 ) = 0,
+p(p + p1)(p + p2) = 0,
 
 (3.20)
 
 where p1 and p2 are positive real values, we find that both roots are stable for a1 positive. This transitions to one root being stable when a1 is negative. When pr = 0 and pi 6= 0, then the third root cannot be unstable. If we write
 
-(p2 + ip2i )(p − p1 ) = 0,
+(p2 + ip2i)(p − p1) = 0,
 
 (3.21)
 
 where p1 is positive, then this implies a1 is negative. So, the only other case is that the third root be stable which can be shown as follows. If we now write
 
-(p2 + ip2i )(p + p1 ) = 0,
+(p2 + ip2i)(p + p1) = 0,
 
 (3.22)
 
-p1 = a1 ,
+p1 = a1,
 
 (3.23)
 
-p2i = a2 ,
+p2i = a2,
 
 (3.24)
 
-p2i p1 = a3 .
+p2i p1 = a3.
 
 (3.25)
 
@@ -436,7 +436,7 @@ the roots can then be written as
 
 So, one of the roots of the cubic is always stable. The other two can change depending on how a2 and a3 vary. By combining (3.23)–(3.25) we find that
 
-a1 a2 = a3 .
+a1 a2 = a3.
 
 (3.26)
 
@@ -444,7 +444,7 @@ By using the definitions given in (3.17)–(3.19), we can rearrange the relation
 
 Ra =
 
-6 6 (P r + τ )(P r + τ P r + τ )kH (P r + τ )kH Pr + τ + + Rs . 2 2 2 2 (P r + 1)π a P r P r(P r + 1)π a (P r + 1)
+6 6 (P r + τ)(P r + τ P r + τ)kH (P r + τ)kH Pr + τ + + Rs. 2 2 2 2 (P r + 1)π a P r P r(P r + 1)π a (P r + 1)
 
 (3.27)
 
@@ -452,37 +452,37 @@ The minimum Ra with respect to which oscillatory convection takes place occurs f
 
 Rac =
 
- Pr + τ τ  27π 4 Rs + (1 + τ ) 1 + . Pr + 1 Pr 4
+ Pr + τ τ  27π 4 Rs + (1 + τ) 1 +. Pr + 1 Pr 4
 
 (3.28)
 
-Observing (3.23)–(3.25) we can clearly see that one root, p = −a1 , is always stable. The other two roots can be determined by observing changes in a2 and a3 . Considering the case where we have three real roots, then a3 must be negative and it is negative when a2 is also negative. This case is governed by the condition
+Observing (3.23)–(3.25) we can clearly see that one root, p = −a1, is always stable. The other two roots can be determined by observing changes in a2 and a3. Considering the case where we have three real roots, then a3 must be negative and it is negative when a2 is also negative. This case is governed by the condition
 
 Ra >
 
-27π 4 Rs + , 4 τ
+27π 4 Rs +, 4 τ
 
 (3.29)
 
 for which two roots are stable and one is unstable. The roots are given given as
 
-p1 = −a1 , √ p 2 = a2 , √ p 3 = − a2 .
+p1 = −a1, √ p 2 = a2, √ p 3 = − a2.
 
 (3.30) (3.31) (3.32)
 
 When a2 > 0 then we have a pair of complex conjugate roots given by
 
-p1 = −a1 , √ p2 = i a2 , √ p3 = −i a2 .
+p1 = −a1, √ p2 = i a2, √ p3 = −i a2.
 
 (3.33) (3.34) (3.35)
 
 At the point in the stability boundary where the marginal lines are equal, we can see that a2 = 0. This is due to the fact that at this point a3 = 0, and using (3.26), then a2 = 0 since a1 cannot be zero. This allows us to write
 
-p2 (p + a1 ) = 0.
+p2 (p + a1) = 0.
 
 (3.36)
 
-So, at the point where the marginal lines meet we have two zero roots, with one stable root; this is given as p = −a1 .
+So, at the point where the marginal lines meet we have two zero roots, with one stable root; this is given as p = −a1.
 
 Figure 3.1: Plot of the stability boundary for the solutions of (3.15) and (3.28). Here, P r = 7 and τ = 0.1. The black line indicates the part of the stability boundary where there is zero growth rate and the system is stable. The red line is where there is zero growth rate but the system is unstable. The blue line indicates that all roots are real, and is drawn to show the exchange in stability as the lines cross. It is not part of the stability boundary. By covering a large range of Rs values for (3.15) and (3.28) in (3.16) and solving, we can determine how the solutions behave numerically. Figure 3.1 was obtained in this way and the colour coordination is explained therein. The plot was produced using the code which can be found in Appendix A.1. For large negative values the line which is blue has solutions which confirm with the analytical theory suggested. Namely, on this line, one of the roots is given by (3.30) and we have an equal and opposite pair given by (3.31) and (3.32). When the blue and black lines cross there is a change in behaviour for both sets of solutions. The initially blue line transitions to a marginal stability line whose real root is given by (3.33). The stationary line (steeper line) is initially stable but, upon intersecting with the oscillatory line, becomes unstable.
 
@@ -522,11 +522,11 @@ T aez × u.
 
 We have now introduced a new dimensionless term in the presence of rotation in the momentum equations, known as the Taylor number. It is defined as
 
-$$\mathrm{Ta} = 4d4 Ω2 , ν2$$
+$$\mathrm{Ta} = 4d4 Ω2, ν2$$
 
 (4.4)
 
-which is a measure of inertial forces due to rotation, to viscous forces. A large Taylor number will indicate that rotation is dominant relative to viscous forces. The addition of rotation to our system does not affect the equations for continuity, heat conduction, and salt. By linearising and taking the curl (∇×) of equation (4.3) we obtain √ ∂u 1 ∂ω = Ra∇ × θez − Rs∇ × Σez + $\nabla^2$ ω + T a . P r ∂t ∂z
+which is a measure of inertial forces due to rotation, to viscous forces. A large Taylor number will indicate that rotation is dominant relative to viscous forces. The addition of rotation to our system does not affect the equations for continuity, heat conduction, and salt. By linearising and taking the curl (∇×) of equation (4.3) we obtain √ ∂u 1 ∂ω = Ra∇ × θez − Rs∇ × Σez + $\nabla^2$ ω + T a. P r ∂t ∂z
 
 (4.5)
 
@@ -536,11 +536,11 @@ h   i h   i 1 ∂ 2 ∇ u = −Ra ∇ ∇ · θez − $\nabla^2$ θez + Rs �
 
 √ Ta
 
-∂ω . (4.6) ∂z
+∂ω. (4.6) ∂z
 
 By multiplying (4.5) and (4.6) in the unit vertical we obtain the vertical vorticity and
 
-momentum equations: √ ∂w 1 ∂ζ = $\nabla^2$ ζ + T a , P r∂t ∂z    2 √ ∂ζ 1 ∂ 2 ∂2 ∂2 ∂2 ∂ + θ − Rs + Σ + ∇4 w − T a , ∇ w = Ra 2 2 2 2 P r ∂t ∂x ∂y ∂x ∂y ∂z
+momentum equations: √ ∂w 1 ∂ζ = $\nabla^2$ ζ + T a, P r∂t ∂z    2 √ ∂ζ 1 ∂ 2 ∂2 ∂2 ∂2 ∂ + θ − Rs + Σ + ∇4 w − T a, ∇ w = Ra 2 2 2 2 P r ∂t ∂x ∂y ∂x ∂y ∂z
 
 (4.7) (4.8)
 
@@ -552,7 +552,7 @@ Analysis into normal modes
 
 We analyse arbitrary disturbances into a set of normal modes in terms of two-dimensional periodic waves. The perturbations for w, ζ, θ and Σ are presumed to take the following forms
 
-h ih i (w, ζ, θ, Σ) = W (z), Z(z), Θ(z), S(z) ei(kx x+ky y)+pt .
+h ih i (w, ζ, θ, Σ) = W (z), Z(z), Θ(z), S(z) ei(kx x+ky y)+pt.
 
 (4.11)
 
@@ -564,7 +564,7 @@ p Pr
 
 (4.12) (4.13) (4.14) (4.15)
 
-The horizontal wavenumber component is defined as kH . The boundary conditions are such that we can substitute in directly a solution which satisfies the differential equations.
+The horizontal wavenumber component is defined as kH. The boundary conditions are such that we can substitute in directly a solution which satisfies the differential equations.
 
 ## We assume the following relations
 
@@ -580,7 +580,7 @@ Z ∼ ept cos πz,
 
 (4.18)
 
-This yields  2 p 2 2 2 2 kH + π 2 Ŵ − RakH Θ̂ + RskH Ŝ + kH + π 2 Ŵ Pr √ +π T aẐ = 0,  p  √ 2 + kH + π 2 Ẑ − π T aŴ = 0, Pr  2 p + kH + π 2 Θ̂ − Ŵ = 0,   2 p + τ (kH + π 2 ) Ŝ − Ŵ = 0,
+This yields  2 p 2 2 2 2 kH + π 2 Ŵ − RakH Θ̂ + RskH Ŝ + kH + π 2 Ŵ Pr √ +π T aẐ = 0,  p  √ 2 + kH + π 2 Ẑ − π T aŴ = 0, Pr  2 p + kH + π 2 Θ̂ − Ŵ = 0,   2 p + τ (kH + π 2) Ŝ − Ŵ = 0,
 
 (4.19) (4.20) (4.21) (4.22)
 
@@ -596,25 +596,25 @@ a3 = (2P r + τ + 1)K,
 
 (4.24)
 
-  k2 π2 a2 = K 2 P r2 + 2P r + τ (2P r + 1) + H (Rs − Ra)P r + P r2 T a, K K  2  3 2 2 2 2 a1 = K P r + τ (P r + 2P r) + kH (Rs − Ra)P r + kH (Rs − τ Ra)P r + π 2 (1 + τ )P r2 T a,  2  a0 = K k H (Rs − τ Ra)P r2 + π 2 P r2 τ T a + K 3 P r2 τ ,
+  k2 π2 a2 = K 2 P r2 + 2P r + τ (2P r + 1) + H (Rs − Ra)P r + P r2 T a, K K  2  3 2 2 2 2 a1 = K P r + τ (P r + 2P r) + kH (Rs − Ra)P r + kH (Rs − τ Ra)P r + π 2 (1 + τ)P r2 T a,  2  a0 = K k H (Rs − τ Ra)P r2 + π 2 P r2 τ T a + K 3 P r2 τ,
 
 (4.25)
 
 (4.26) (4.27)
 
-## 2 + π 2 . At the onset of stationary convection, p = 0. Substituting this in, we and K = kH
+## 2 + π 2. At the onset of stationary convection, p = 0. Substituting this in, we and K = kH
 
 then obtain
 
 Ra =
 
- Rs 1  2 (kH + π 2 )3 + π 2 T a + 2 τ kH
+ Rs 1  2 (kH + π 2)3 + π 2 T a + 2 τ kH
 
 (4.28)
 
 2 = π 2 x, (4.28) can be reduced which reduces to (3.13) upon setting T a = 0. By defining kH
 
-to   Rs Ta π4 3 (1 + x) + 4 + . Ra = x π τ
+to   Rs Ta π4 3 (1 + x) + 4 +. Ra = x π τ
 
 (4.29)
 
@@ -622,7 +622,7 @@ The minimum Ra with respect to x occurs as the roots of
 
 2x3 + 3x2 = 1 +
 
-Ta , π4
+Ta, π4
 
 (4.30)
 
@@ -632,11 +632,11 @@ which will give the critical Rayleigh number for onset of steady convection. For
 
 (4.31)
 
-Therefore, x = 0.5 defines the critical wavenumber, which agrees with (3.14) and, in approximate agreement, with the results in Tables 4.1 and 4.2 for T a = 0. A useful technique in analysing the roots of (4.30) would be to analyse the asymptotic behaviour in the limit of T a → ∞ and the use of O notation. Writing the left hand side as f (x), the leading order term follows O(x3 ). As T a becomes very large 2x3 ∼ T a/π 4 which gives  xc =
+Therefore, x = 0.5 defines the critical wavenumber, which agrees with (3.14) and, in approximate agreement, with the results in Tables 4.1 and 4.2 for T a = 0. A useful technique in analysing the roots of (4.30) would be to analyse the asymptotic behaviour in the limit of T a → ∞ and the use of O notation. Writing the left hand side as f (x), the leading order term follows O(x3). As T a becomes very large 2x3 ∼ T a/π 4 which gives  xc =
 
 Ta 2π 4
 
-1/3 , as T a → ∞.
+1/3, as T a → ∞.
 
 (4.32)
 
@@ -650,7 +650,7 @@ Ta 2π 4
 
 2/3 (4.33)
 
-2 , the lowest characteristic value is and using the definition of kH
+2, the lowest characteristic value is and using the definition of kH
 
 2 kH = c
 
@@ -658,39 +658,39 @@ Ta 2π 4
 
 π2T a 2
 
-1/3 .
+1/3.
 
 (4.34)
 
-2 − d )(p + Where no salt is present in our system, multiplying (4.12) by ( Ppr + kH dz 2 2
+2 − d)(p + Where no salt is present in our system, multiplying (4.12) by (Ppr + kH dz 2 2
 
-2 − d ), we can obtain a single equation for W . The solutions to this which satisfy the kH dz 2
+2 − d), we can obtain a single equation for W. The solutions to this which satisfy the kH dz 2
 
-boundary condition in (4.9) follow A sin πz where A is a constant. Thus, we obtain    2  p  p 2 2 (p + a) a + a + T aπ = RakH +a . Pr Pr
+boundary condition in (4.9) follow A sin πz where A is a constant. Thus, we obtain    2  p  p 2 2 (p + a) a + a + T aπ = RakH +a. Pr Pr
 
 (4.35)
 
 By letting x=
 
-2 kH p Ra Ta , iσ = 2 , R = 4 , T = 4 , π2 π π π
+2 kH p Ra Ta, iσ = 2, R = 4, T = 4, π2 π π π
 
 (4.36)
 
-where σ is real, then (4.35) can be rewritten as     1 iσ P rT R = (1 + x) (1 + x) +1+x + . x Pr iσ + P r(1 + x)
+where σ is real, then (4.35) can be rewritten as     1 iσ P rT R = (1 + x) (1 + x) +1+x +. x Pr iσ + P r(1 + x)
 
 (4.37)
 
-After collecting real and imaginary parts we obtain ( 1+x P rT P r(1 + x)2 + σ 2 σ2 R= (1 + x)2 − + x P r (1 + x) σ 2 + P r2 (1 + x)2  ) P r (1 − P r) 1 + iσ (1 + x) (P r + 1) − T 2 . (4.38) Pr σ + P r2 (1 + x)2
+After collecting real and imaginary parts we obtain (1+x P rT P r(1 + x)2 + σ 2 σ2 R= (1 + x)2 − + x P r (1 + x) σ 2 + P r2 (1 + x)2  ) P r (1 − P r) 1 + iσ (1 + x) (P r + 1) − T 2. (4.38) Pr σ + P r2 (1 + x)2
 
-By definition, R must be real and so the relations between the real and imaginary parts suggest that both vanish separately. This gives us   1+x P rT P r(1 + x)2 + σ 2 σ2 2 R= (1 + x) − + , x P r (1 + x) σ 2 + P r2 (1 + x)2
+By definition, R must be real and so the relations between the real and imaginary parts suggest that both vanish separately. This gives us   1+x P rT P r(1 + x)2 + σ 2 σ2 2 R= (1 + x) − +, x P r (1 + x) σ 2 + P r2 (1 + x)2
 
 (4.39)
 
-  1 (1 − P r) (1 + x) 1 + = P rT 2 . Pr σ + P r2 (1 + x)2
+  1 (1 − P r) (1 + x) 1 + = P rT 2. Pr σ + P r2 (1 + x)2
 
 (4.40)
 
-Equation (4.39) can be reduced to    2 1 1 σ 3 R= (1 + x) + T − (1 + x) 2 + , x Pr Pr
+Equation (4.39) can be reduced to    2 1 1 σ 3 R= (1 + x) + T − (1 + x) 2 +, x Pr Pr
 
 (4.41)
 
@@ -698,11 +698,11 @@ and from (4.40), we can obtain
 
 σ2 =
 
-P r2 T (1 − P r) − P r2 (1 + x)2 . (1 + x) P r + 1
+P r2 T (1 − P r) − P r2 (1 + x)2. (1 + x) P r + 1
 
 (4.42)
 
-At the onset of oscillatory convection, we can, upon using (4.42) in (4.41), obtain   2(P r + 1) P r2 3 R= (1 + x) + T . x (P r + 1)2
+At the onset of oscillatory convection, we can, upon using (4.42) in (4.41), obtain   2(P r + 1) P r2 3 R= (1 + x) + T. x (P r + 1)2
 
 (4.43)
 
@@ -714,33 +714,33 @@ For P r > 1, (4.44) implies that σ is imaginary, therefore, the onset of statio
 
 T >
 
-1 + Pr (1 + x)3 , 1 − Pr
+1 + Pr (1 + x)3, 1 − Pr
 
 (4.45)
 
 therefore, oscillatory solutions are only possible for x < x∗ where
 
-(1 + x∗ )3 = T
+(1 + x∗)3 = T
 
-1 − Pr . 1 + Pr
+1 − Pr. 1 + Pr
 
 (4.46)
 
-When x = x∗ then σ 2 = 0 and (4.41) reduces to (4.29) – the onset of stationary convection corresponding to a wavenumber x∗ . Equation (4.29) defines a locus of states for stationary convection to occur. From this,
+When x = x∗ then σ 2 = 0 and (4.41) reduces to (4.29) – the onset of stationary convection corresponding to a wavenumber x∗. Equation (4.29) defines a locus of states for stationary convection to occur. From this,
 
-oscillatory solutions will branch off at the point x∗ , and for x < x∗ , oscillatory solutions can be written as
+oscillatory solutions will branch off at the point x∗, and for x < x∗, oscillatory solutions can be written as
 
 Ro = Rc − σ 2 (1 + 2P r)
 
-1+x , x
+1+x, x
 
 (4.47)
 
-where Rc is defined by (4.29) and Ro defines the solutions given by (4.43). From (4.47), Ro is always less than Rc , and the branch point of Ro from Rc can either occur before or after the value of critical xc which corresponds to the minimum of Rc . If x∗ > xc , then for all x < x∗ , then the onset of instability will be as oscillatory convection Chandrasekhar (1961). For x∗ < xc , then we must investigate the parameter P r to determine the state at which instability will manifest. To determine whether instability will manifest itself as stationary or oscillatory convection, we must determine the curve of Ro , given a P r, for which the minimal of the two curves Rc and Ro are equal. If the branch point x∗ occurs for a value of x less than this curve we can disregard oscillatory instability, and if the branch point occurs for an x greater than the curve we can disregard stationary convection as the onset of instability. By returning to our full equations, then, in addition to the asymptotic behaviour given by (4.33), the asymptotic behaviour for oscillatory convection is given as
+where Rc is defined by (4.29) and Ro defines the solutions given by (4.43). From (4.47), Ro is always less than Rc, and the branch point of Ro from Rc can either occur before or after the value of critical xc which corresponds to the minimum of Rc. If x∗ > xc, then for all x < x∗, then the onset of instability will be as oscillatory convection Chandrasekhar (1961). For x∗ < xc, then we must investigate the parameter P r to determine the state at which instability will manifest. To determine whether instability will manifest itself as stationary or oscillatory convection, we must determine the curve of Ro, given a P r, for which the minimal of the two curves Rc and Ro are equal. If the branch point x∗ occurs for a value of x less than this curve we can disregard oscillatory instability, and if the branch point occurs for an x greater than the curve we can disregard stationary convection as the onset of instability. By returning to our full equations, then, in addition to the asymptotic behaviour given by (4.33), the asymptotic behaviour for oscillatory convection is given as
 
 P r2 Ta Rao = 6(P r + 1) 2(P r + 1)2 π 4 
 
- 32 ,
+ 32,
 
 (4.48)
 
@@ -756,39 +756,39 @@ We will explore some the consequences of the theory discussed here further in Se
 
 Equation (4.23) can permit multiple solution types. In general, we can have four real roots, two real roots and a pair of complex conjugate roots, or two pairs of complex conjugate roots. The onset of stationary convection is determined as the part of the solution within 27
 
-which the real and imaginary part of the growth rate vanishes (p = 0). By writing the rest of the solutions of (4.23) as three real roots: p1 , p2 and p3 , we can see that the system cannot permit three unstable roots since
+which the real and imaginary part of the growth rate vanishes (p = 0). By writing the rest of the solutions of (4.23) as three real roots: p1, p2 and p3, we can see that the system cannot permit three unstable roots since
 
-p(p − p1 )(p − p2 )(p − p3 ) = 0,
+p(p − p1)(p − p2)(p − p3) = 0,
 
 (4.50)
 
 implies that the coefficient a3 < 0, but this is not true. Similarly, we cannot have an unstable root accompanied by a pair of purely imaginary roots as this also suggests a3 < 0. Now, consider the case where one root is stable and two unstable. If we write
 
-p(p + p1 )(p − p2 )(p − p3 ) = 0,
+p(p + p1)(p − p2)(p − p3) = 0,
 
 (4.51)
 
 then
 
-a3 = p1 − p2 − p3 ,
+a3 = p1 − p2 − p3,
 
 (4.52)
 
-a2 = p 2 p 3 − p 1 p 2 − p 1 p 3 ,
+a2 = p 2 p 3 − p 1 p 2 − p 1 p 3,
 
 (4.53)
 
-a1 = p1 p2 p3 ,
+a1 = p1 p2 p3,
 
 (4.54)
 
 provided that p1 > p2 + p3 then this suggests a2 < 0 and a1 > 0. At the point where a1 = 0 then either p2 or p3 can be zero and by setting the latter to be zero we reduce the roots to a pair of zero roots, while the other two are stable and unstable and a2 < 0. When a2 > 0, we move from two unstable and one stable, to three stable roots where each of the coefficients
 
-a3 = p1 + p2 + p3 ,
+a3 = p1 + p2 + p3,
 
 (4.55)
 
-a2 = p2 p3 + p1 p2 + p1 p3 ,
+a2 = p2 p3 + p1 p2 + p1 p3,
 
 (4.56)
 
@@ -796,43 +796,43 @@ a1 = p1 p2 p3
 
 (4.57)
 
-are positive. At the point when a3 is zero then two cases are possible: either one of the roots p1 , p2 , p3 are zero or two are zero. When one of the roots is zero then there are three zero roots and one non-zero root which stable. If two of the roots are zero then we have 3 zero roots and one stable. When the solutions permit two stable and one unstable root 28
+are positive. At the point when a3 is zero then two cases are possible: either one of the roots p1, p2, p3 are zero or two are zero. When one of the roots is zero then there are three zero roots and one non-zero root which stable. If two of the roots are zero then we have 3 zero roots and one stable. When the solutions permit two stable and one unstable root 28
 
 ## then we can write
 
-a3 = p1 + p2 − p3 ,
+a3 = p1 + p2 − p3,
 
 (4.58)
 
-a2 = p1 p2 − p2 p3 − p1 p3 ,
+a2 = p1 p2 − p2 p3 − p1 p3,
 
 (4.59)
 
-a1 = −p1 p2 p3 ,
+a1 = −p1 p2 p3,
 
 (4.60)
 
-where a1 is negative and p3 < p1 + p2 . From (4.59),
+where a1 is negative and p3 < p1 + p2. From (4.59),
 
-p1 p2 − p3 (p1 + p2 ) < 0
+p1 p2 − p3 (p1 + p2) < 0
 
 (4.61)
 
 when a2 is negative. In the case where one root is stable and we have a pair of complex conjugate solutions, we can write
 
-p(p + p1 )(p2 + p2i ) = 0
+p(p + p1)(p2 + p2i) = 0
 
 (4.62)
 
-p 1 = a3 ,
+p 1 = a3,
 
 (4.63)
 
-p2i = a2 ,
+p2i = a2,
 
 (4.64)
 
-p1 p2i = a1 .
+p1 p2i = a1.
 
 (4.65)
 
@@ -842,7 +842,7 @@ Combining these implies a3 a2 = a1 and rearranging for Ra gives
 
 Ra =
 
-h i Pr + τ 2K 3 (2 + 2τ + P r)P r + (1 + τ )(1 + τ + τ /2P r) + Rs 2 (P r + 1) Pr + 1 kH +
+h i Pr + τ 2K 3 (2 + 2τ + P r)P r + (1 + τ)(1 + τ + τ /2P r) + Rs 2 (P r + 1) Pr + 1 kH +
 
 2P r2 π 2 2 (P r + 1) T a. (4.66) kH
 
@@ -858,7 +858,7 @@ a1 σ − a3 σ 3 = 0.
 
 (4.68)
 
-From (4.68), we obtain σ 2 = a1 /a3 . Since a3 is positive and σ is real then a1 must also be positive for this relation to hold. Substituting this into (4.67) we obtain
+From (4.68), we obtain σ 2 = a1 /a3. Since a3 is positive and σ is real then a1 must also be positive for this relation to hold. Substituting this into (4.67) we obtain
 
 a21 − a3 a2 a1 + a23 a0 = 0.
 
@@ -872,7 +872,7 @@ r2 Ra2 − r1 Ra + r0 = 0,
 
 where
 
-4 r2 = P r2 kH (P r + τ )(P r + 1) (4.71) n h i 2 2 r1 = P rkH (2P r + τ + 1) K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs o + P r2 π 2 (τ + 1)T a n h i o 2 2 − 2P rkH (P r + τ ) K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs + P r2 π 2 (τ + 1)T a 2 2 − P r2 K 3 kH τ (2P r + τ + 1)2 + P rkH (P r + τ ) n h i o 2 × K 3 2P r + P r2 + τ (2P r + 1) + P rkH Rs + P r2 π 2 T a (2P r + τ + 1) n h i o2 2 r0 = − K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs + P r2 π 2 (τ + 1)T a
+4 r2 = P r2 kH (P r + τ)(P r + 1) (4.71) n h i 2 2 r1 = P rkH (2P r + τ + 1) K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs o + P r2 π 2 (τ + 1)T a n h i o 2 2 − 2P rkH (P r + τ) K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs + P r2 π 2 (τ + 1)T a 2 2 − P r2 K 3 kH τ (2P r + τ + 1)2 + P rkH (P r + τ) n h i o 2 × K 3 2P r + P r2 + τ (2P r + 1) + P rkH Rs + P r2 π 2 T a (2P r + τ + 1) n h i o2 2 r0 = − K 3 τ (P r2 + 2P r) + P r2 + P rkH (P r + 1)Rs + P r2 π 2 (τ + 1)T a
 
  2 − τ P r2 K 6 + P r2 K 3 kH Rs + τ π 2 P r2 K 3 T a (2P r + τ + 1)2
 
@@ -882,49 +882,49 @@ n h i o 2 + (2P r + τ + 1) K 3 2P r + P r2 + τ (2P r + 1) + P rkH Rs + P r2 π
 
 which we will analyse in Section 4.4. It is also worth noting that solutions to (4.23) cannot allow for two pairs of complex conjugate roots,
 
-(p2 + p2i )(p2 + σ 2 ) = 0,
+(p2 + p2i)(p2 + σ 2) = 0,
 
 (4.74)
 
 where pi and σ are real, since this would mean a3 = 0. Also, a3 cannot be negative, so it is impossible to have two unstable roots when we have a pair of complex conjugate. However, we can have two stable roots with a pair of complex roots where
 
-(p2 + σ 2 )(p + p1 )(p + p2 ) = 0,
+(p2 + σ 2)(p + p1)(p + p2) = 0,
 
 (4.75)
 
 and so
 
-a3 = p1 + p2 ,
+a3 = p1 + p2,
 
 (4.76)
 
-a2 = p1 p2 + σ 2 ,
+a2 = p1 p2 + σ 2,
 
 (4.77)
 
-a1 = σ 2 (p1 + p2 ),
+a1 = σ 2 (p1 + p2),
 
 (4.78)
 
-a0 = p1 p2 σ 2 ,
+a0 = p1 p2 σ 2,
 
 (4.79)
 
 where all coefficients are strictly positive. This changes to a stable and unstable pair when a0 is negative and we can see this when
 
-a3 = p1 − p2 ,
+a3 = p1 − p2,
 
 (4.80)
 
-a2 = σ 2 − p1 p2 ,
+a2 = σ 2 − p1 p2,
 
 (4.81)
 
-a1 = σ 2 (p1 − p2 ),
+a1 = σ 2 (p1 − p2),
 
 (4.82)
 
-a0 = −σ 2 (p1 p2 ).
+a0 = −σ 2 (p1 p2).
 
 (4.83)
 
@@ -936,7 +936,7 @@ We begin by rescaling our non-dimensional variables by defining
 
 Ra0 =
 
-2 2 kH kH π2 p 0 0 Ra, Rs = Rs, T a = T a, q = . 3 3 3 K K K K
+2 2 kH kH π2 p 0 0 Ra, Rs = Rs, T a = T a, q =. 3 3 3 K K K K
 
 (4.84)
 
@@ -944,7 +944,7 @@ Using this scale, the onset of stationary instability (4.29) can be expressed as
 
 Ra0 = 1 + T a0 +
 
-Rs0 , τ
+Rs0, τ
 
 (4.85)
 
@@ -968,7 +968,7 @@ b2 Ra0 − b1 Ra0 + b0 = 0,
 
 where
 
-b2 = (P r + τ )(P r + 1) (4.88) i h b1 = (2P r + τ + 1) τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 i h − 2(P r + τ ) τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − τ (2P r + τ + 1)2 h i + (P r + τ ) 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0 ) (2P r + τ + 1) (4.89)  2   b0 = − τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − Rs0 + τ (1 + T a0 ) h i × (2P r + τ + 1)2 + 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0 ) h i × τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 (2P r + τ + 1).
+b2 = (P r + τ)(P r + 1) (4.88) i h b1 = (2P r + τ + 1) τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 i h − 2(P r + τ) τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − τ (2P r + τ + 1)2 h i + (P r + τ) 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0) (2P r + τ + 1) (4.89)  2   b0 = − τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − Rs0 + τ (1 + T a0) h i × (2P r + τ + 1)2 + 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0) h i × τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 (2P r + τ + 1).
 
 (4.90)
 
@@ -984,7 +984,7 @@ c2 Ra0 − c1 Ra0 + c0 = 0,
 
 (4.91)
 
-remains a quadratic equation for the onset of oscillatory instability whereas, in direct contrast, we obtained a linear relation in the absence of rotation, see (3.27). The coefficient c2 is equal to (4.88) while c1 and c0 are given as i h c1 = (2P r + τ + 1) τ (P r + 2) + P r + (P r + 1)Rs0 i h − 2(P r + τ ) τ (P r + 2) + P r + (P r + 1)Rs0 h i − τ (2P r + τ + 1)2 + (P r + τ ) 2 + P r + τ (2 + 1/P r) + Rs0 (2P r + τ + 1) i2 h c0 = − τ (P r + 2) + P r + (P r + 1)Rs0 − (τ + Rs0 )(2P r + τ + 1)2 i ih h + P r + 2 + τ (2 + 1/P r) + Rs0 τ (P r + 2) + P r + (P r + 1)Rs0 × (2P r + τ + 1) = 0.
+remains a quadratic equation for the onset of oscillatory instability whereas, in direct contrast, we obtained a linear relation in the absence of rotation, see (3.27). The coefficient c2 is equal to (4.88) while c1 and c0 are given as i h c1 = (2P r + τ + 1) τ (P r + 2) + P r + (P r + 1)Rs0 i h − 2(P r + τ) τ (P r + 2) + P r + (P r + 1)Rs0 h i − τ (2P r + τ + 1)2 + (P r + τ) 2 + P r + τ (2 + 1/P r) + Rs0 (2P r + τ + 1) i2 h c0 = − τ (P r + 2) + P r + (P r + 1)Rs0 − (τ + Rs0)(2P r + τ + 1)2 i ih h + P r + 2 + τ (2 + 1/P r) + Rs0 τ (P r + 2) + P r + (P r + 1)Rs0 × (2P r + τ + 1) = 0.
 
 (4.92)
 
@@ -994,7 +994,7 @@ Upon rescaling, we can reduce the right hand side (RHS) of (3.27) to Pr + τ λ=
 
  1+τ +
 
- Pr 0 Rs . Pr + 1
+ Pr 0 Rs. Pr + 1
 
 (4.94)
 
@@ -1010,7 +1010,7 @@ Ra0 −
 
 must follow
 
-where r is real. By comparing to (4.95), we obtain the following relations c1 r= − λ, c2   c0 c1 −λ = . λ c2 c2
+where r is real. By comparing to (4.95), we obtain the following relations c1 r= − λ, c2   c0 c1 −λ =. λ c2 c2
 
 (4.97) (4.98)
 
@@ -1022,13 +1022,13 @@ Pr + 1 Rs + 2(P r + 1). Pr + τ
 
 (4.99)
 
-To begin our analysis it would be ideal to use the following three cases: where c0 > 0, c0 < 0, c0 = 0 to see how c1 , λ and r change. The fourth case will be a special case to see the behaviour when c1 = 0. In the first case, where c0 > 0, the RHS of (4.98) is positive because c2 > 0. We can instantly say that λ 6= 0 and λ 6= c1 /c2 since this would mean c0 /c2 = 0 which, contrary to hypothesis, indicates c0 = 0, therefore we can disregard this possibility in this situation. If, however, λ > 0 then c1 −λ c2 c1 =⇒ λ < . c2 0<
+To begin our analysis it would be ideal to use the following three cases: where c0 > 0, c0 < 0, c0 = 0 to see how c1, λ and r change. The fourth case will be a special case to see the behaviour when c1 = 0. In the first case, where c0 > 0, the RHS of (4.98) is positive because c2 > 0. We can instantly say that λ 6= 0 and λ 6= c1 /c2 since this would mean c0 /c2 = 0 which, contrary to hypothesis, indicates c0 = 0, therefore we can disregard this possibility in this situation. If, however, λ > 0 then c1 −λ c2 c1 =⇒ λ <. c2 0<
 
 (4.100) (4.101)
 
-If c1 is negative then (4.101) implies λ < 0, but our initial statement was λ > 0; thus, c1 < 0 and (4.97) indicates that the second root r is positive, since λ < c1 /c2 . If λ < 0 then we can write c1 +λ<0 c2 =⇒ λ < −
+If c1 is negative then (4.101) implies λ < 0, but our initial statement was λ > 0; thus, c1 < 0 and (4.97) indicates that the second root r is positive, since λ < c1 /c2. If λ < 0 then we can write c1 +λ<0 c2 =⇒ λ < −
 
-(4.102) c1 . c2
+(4.102) c1. c2
 
 (4.103)
 
@@ -1048,7 +1048,7 @@ c1 < λ. c2
 
 (4.106) (4.107)
 
-We can see that by taking c1 < 0, then (4.107) implies that λ > c1 /c2 , but this is not true. Therefore, c1 > 0 and r > 0. In the third case, where c0 = 0, λ can take two possible values. From (4.98) we can see that either λ = 0 or λ = c1 /c2 . In the first instance, λ is zero when
+We can see that by taking c1 < 0, then (4.107) implies that λ > c1 /c2, but this is not true. Therefore, c1 > 0 and r > 0. In the third case, where c0 = 0, λ can take two possible values. From (4.98) we can see that either λ = 0 or λ = c1 /c2. In the first instance, λ is zero when
 
 Rs =
 
@@ -1056,15 +1056,15 @@ Rs =
 
 (4.108)
 
-and the second root reduces to r = c1 /c2 . This is given as 
+and the second root reduces to r = c1 /c2. This is given as 
 
- Pr + τ Pr + 1 1 r= + Rs0 + 2(P r + 1) + (P r + τ ) (τ + 1). Pr + 1 Pr + τ Pr
+ Pr + τ Pr + 1 1 r= + Rs0 + 2(P r + 1) + (P r + τ) (τ + 1). Pr + 1 Pr + τ Pr
 
 (4.109)
 
 One can see that when λ 6= 0, the first term in the bracket and the last term will vanish with the values in (4.94). When λ = c1 /c2 then, by (4.97), the second root is zero. This occurs when
 
-Rs = −2(P r + τ )
+Rs = −2(P r + τ)
 
 (4.110)
 
@@ -1084,7 +1084,7 @@ Ra0 − λ2 = 0,
 
 (4.113)
 
-which must, by the physical meaning of Ra0 , hold real value solutions and so λ2 > 0. This then puts an implication on c0 because (4.98) indicates λ2 = −c0 /c2 and so c0 < 0.
+which must, by the physical meaning of Ra0, hold real value solutions and so λ2 > 0. This then puts an implication on c0 because (4.98) indicates λ2 = −c0 /c2 and so c0 < 0.
 
 #### 4.4.2 Rs0 =
 
@@ -1094,7 +1094,7 @@ c2 Ra0 − c1 Ra0 + c0 = 0.
 
 (4.114)
 
-Here, c2 remains unchanged while c1 and c0 are given as h i c1 = (2P r + τ + 1) τ (P r + 2) + P r + P r(τ + 1)T a0 h i − 2(P r + τ ) τ (P r + 2) + P r + P r(τ + 1)T a0 − τ (2P r + τ + 1)2 h i + (P r + τ ) 2 + τ (2 + 1/P r) + P r(1 + T a0 ) (2P r + τ + 1) h i2 c0 = − τ (P r + 2) + P r + P r(τ + 1)T a0 − τ (1 + T a0 )(2P r + τ + 1)2 h ih i + 2 + τ (2 + 1/P r) + P r(1 + T a0 ) τ (P r + 2) + P r + P r(τ + 1)T a0 × (2P r + τ + 1).
+Here, c2 remains unchanged while c1 and c0 are given as h i c1 = (2P r + τ + 1) τ (P r + 2) + P r + P r(τ + 1)T a0 h i − 2(P r + τ) τ (P r + 2) + P r + P r(τ + 1)T a0 − τ (2P r + τ + 1)2 h i + (P r + τ) 2 + τ (2 + 1/P r) + P r(1 + T a0) (2P r + τ + 1) h i2 c0 = − τ (P r + 2) + P r + P r(τ + 1)T a0 − τ (1 + T a0)(2P r + τ + 1)2 h ih i + 2 + τ (2 + 1/P r) + P r(1 + T a0) τ (P r + 2) + P r + P r(τ + 1)T a0 × (2P r + τ + 1).
 
 (4.115)
 
@@ -1106,41 +1106,41 @@ When p is pure imaginary, and there is no rotation present, we can obtain a simp
 
 Ra0 = 2(P r + 1) + 2P r2
 
-T a0 . Pr + 1
+T a0. Pr + 1
 
 (4.117)
 
-Equation (4.117) must also be a factor of (4.114) and the roots will follow the same principals in accordance with the coefficients of (4.114) denoted by c2 , c1 and c0 . As before, c2 > 0 and now λ will be taken to correspond to the RHS of (4.117). The root r is now given as
+Equation (4.117) must also be a factor of (4.114) and the roots will follow the same principals in accordance with the coefficients of (4.114) denoted by c2, c1 and c0. As before, c2 > 0 and now λ will be taken to correspond to the RHS of (4.117). The root r is now given as
 
 r = Pr
 
- (1 + τ ) τ  T a0 + (τ + 1) 1 + . (P r + τ ) Pr
+ (1 + τ) τ  T a0 + (τ + 1) 1 +. (P r + τ) Pr
 
 (4.118)
 
-When c0 = 0 then either λ = 0 or λ = c1 /c2 . The root λ will be zero when
+When c0 = 0 then either λ = 0 or λ = c1 /c2. The root λ will be zero when
 
 Ta = −
 
-1 (P r + 1)2 , P r2
+1 (P r + 1)2, P r2
 
 (4.119)
 
 and the second root will take the form  r=
 
-  2P r2 (1 + τ ) τ  + Pr T a0 + 2(P r + 1) − (τ + 1) 1 + . Pr + 1 (P r + τ ) Pr
+  2P r2 (1 + τ) τ  + Pr T a0 + 2(P r + 1) − (τ + 1) 1 +. Pr + 1 (P r + τ) Pr
 
 (4.120)
 
-If λ = c1 /c2 , we can rearrange to give 
+If λ = c1 /c2, we can rearrange to give 
 
- 1+τ 2P r(1 − P r) τ Pr + T a0 − 2(P r2 + 1) + (τ + 1)(1 + ) = 0. Pr + τ Pr + 1 Pr
+ 1+τ 2P r(1 − P r) τ Pr + T a0 − 2(P r2 + 1) + (τ + 1)(1 +) = 0. Pr + τ Pr + 1 Pr
 
 #### 4.4.3 (4.121)
 
-Rs0 , T a0 6= 0
+Rs0, T a0 6= 0
 
-The main interest of this report is to observe the behaviour of THC in the presence of rotation, but so far we have only looked at THC and thermal convection with rotation as two separate cases. We will now merge the two cases by setting Rs0 , T a0 6= 0 and return our attention to (4.23) which, following the scaling in (4.84), can be rewritten as
+The main interest of this report is to observe the behaviour of THC in the presence of rotation, but so far we have only looked at THC and thermal convection with rotation as two separate cases. We will now merge the two cases by setting Rs0, T a0 6= 0 and return our attention to (4.23) which, following the scaling in (4.84), can be rewritten as
 
 q 4 + a3 q 3 + a2 q 2 + a1 q + a0 = 0,
 
@@ -1152,11 +1152,11 @@ a3 = 2P r + τ + 1,
 
 (4.123)
 
-a2 = P r2 + 2P r + τ (2P r + 1) + (Rs0 − Ra0 )P r + P r2 T a0 ,
+a2 = P r2 + 2P r + τ (2P r + 1) + (Rs0 − Ra0)P r + P r2 T a0,
 
 (4.124)
 
-a1 = P r2 + τ (P r2 + 2P r) + (Rs0 − Ra0 )P r2 + (Rs0 − τ Ra0 )P r, + (1 + τ )P r2 T a0 a0 = (Rs0 − τ Ra0 )P r2 + P r2 τ T a0 + P r2 τ.
+a1 = P r2 + τ (P r2 + 2P r) + (Rs0 − Ra0)P r2 + (Rs0 − τ Ra0)P r, + (1 + τ)P r2 T a0 a0 = (Rs0 − τ Ra0)P r2 + P r2 τ T a0 + P r2 τ.
 
 (4.125) (4.126)
 
@@ -1168,13 +1168,13 @@ Figure 4.1: Plot of the stability boundary where there is no rotation present. T
 
 solution which is initially green intersects the stationary line and becomes stable. When the two solutions of (4.87) intersect, there is a transition in roots. The line where all roots are real (blue), upon intersection, becomes stable with a pair of purely imaginary roots.
 
-Figure 4.2: The stability boundary for T a = 105 . Additionally to the behaviour seen in Figure 4.1, when the two solutions of (4.87) meet, there is a transition in stability. The intersection of the curves governing oscillatory instability indicate only one solution of Ra at this point. We can investigate the occurrence of this intersection for the limiting behaviour as T a approaches infinity. Therefore, when rotation is very large and dominant, we can reduce the coefficients, (4.88)–(4.90), in equation (4.87) to
+Figure 4.2: The stability boundary for T a = 105. Additionally to the behaviour seen in Figure 4.1, when the two solutions of (4.87) meet, there is a transition in stability. The intersection of the curves governing oscillatory instability indicate only one solution of Ra at this point. We can investigate the occurrence of this intersection for the limiting behaviour as T a approaches infinity. Therefore, when rotation is very large and dominant, we can reduce the coefficients, (4.88)–(4.90), in equation (4.87) to
 
-b2 = (P r + τ )(P r + 1)
+b2 = (P r + τ)(P r + 1)
 
 (4.127)
 
-b1 = P r [(τ + 1)(P r + 1) + 2P r(P r + τ )] T a0  2   b0 = − τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − Rs0 + τ (1 + T a0 ) h i × (2P r + τ + 1)2 + 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0 ) h i × τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 (2P r + τ + 1).
+b1 = P r [(τ + 1)(P r + 1) + 2P r(P r + τ)] T a0  2   b0 = − τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 − Rs0 + τ (1 + T a0) h i × (2P r + τ + 1)2 + 2 + τ (2 + 1/P r) + Rs0 + P r(1 + T a0) h i × τ (P r + 2) + P r + (P r + 1)Rs0 + P r(τ + 1)T a0 (2P r + τ + 1).
 
 (4.128)
 
@@ -1184,7 +1184,7 @@ Now, at the point where the two curves which govern oscillatory instability meet
 
 ## only one solution of Ra. Therefore, we can write
 
-b21 = 4a0 a2 ,
+b21 = 4a0 a2,
 
 (4.130)
 
@@ -1194,7 +1194,7 @@ Ra0 = P r
 
 ### 4.5 
 
- τ +1 Pr T a0 . + 2(P r + τ ) P r + 1
+ τ +1 Pr T a0. + 2(P r + τ) P r + 1
 
 (4.131)
 
@@ -1202,9 +1202,9 @@ Reintroducing wavenumber dependence
 
 In this section, we will return our attention to the equations governing the onset of stationary and oscillatory instability without scaling, as described by (4.29) and (4.70). The code used in this section can be found in Appendix A.3. Tables 4.1 and 4.2 span a range of T a values for a fixed Rs, and gives the corresponding critical Ra, x and kH values. The values P r = 0.025 and τ = 0.1 are used to produce the Figures in this section.
 
-Figure 4.3: Plot of the wavenumbers against Ra for stationary (black) and oscillatory (blue) instability for Rs = 0 and a range of T a from 0 to 106 . As the value for T a increases the critical Rayleigh values increase for both stationary and oscillatory solutions. This increase is larger for stationary solutions compared to oscillatory. Figure 4.3 and 4.6 are plots of Ra against the values of kH for stationary and oscillatory 41
+Figure 4.3: Plot of the wavenumbers against Ra for stationary (black) and oscillatory (blue) instability for Rs = 0 and a range of T a from 0 to 106. As the value for T a increases the critical Rayleigh values increase for both stationary and oscillatory solutions. This increase is larger for stationary solutions compared to oscillatory. Figure 4.3 and 4.6 are plots of Ra against the values of kH for stationary and oscillatory 41
 
-convection for a range of T a. For a fixed Rs, and a range of x values, we can identify the critical value of kH which corresponds to the minimum Ra. This defines the critical Rayleigh number above which instability will manifest and below which it will be stable. Observing Figure 4.3, we see that the critical values increase. As T a is increased, kH increases. For smaller values of T a, the onset of instability for the chosen values manifests itself as stationary convection. As T a gradually increases, the onset of instability is always oscillatory and this can be seen more clearly in Figure 4.4. Here, the critical values for Rac , obtained in Tables 4.1 and 4.2, are plotted against log T a. When the rotation rate is small, instability manifests itself as stationary convection. But, as the Taylor number increases, the onset of instability is always oscillatory. By taking Rs to be non-zero, one can see that the critical values for the onset of oscillatory convection are always lower than that of stationary convection. This is evident from plots produced in Figures 4.6 and 4.7. Here, one can see that the minimum for the onset of oscillatory convection is always less than the value for stationary convection.
+convection for a range of T a. For a fixed Rs, and a range of x values, we can identify the critical value of kH which corresponds to the minimum Ra. This defines the critical Rayleigh number above which instability will manifest and below which it will be stable. Observing Figure 4.3, we see that the critical values increase. As T a is increased, kH increases. For smaller values of T a, the onset of instability for the chosen values manifests itself as stationary convection. As T a gradually increases, the onset of instability is always oscillatory and this can be seen more clearly in Figure 4.4. Here, the critical values for Rac, obtained in Tables 4.1 and 4.2, are plotted against log T a. When the rotation rate is small, instability manifests itself as stationary convection. But, as the Taylor number increases, the onset of instability is always oscillatory. By taking Rs to be non-zero, one can see that the critical values for the onset of oscillatory convection are always lower than that of stationary convection. This is evident from plots produced in Figures 4.6 and 4.7. Here, one can see that the minimum for the onset of oscillatory convection is always less than the value for stationary convection.
 
 Figure 4.4: Plot of log Rac against log T a from Tables 4.1 and 4.2 for the case Rs = 0. The black dots represent the onset of stationary convection and red represents the onset of oscillatory convection.
 
@@ -1212,7 +1212,7 @@ Figure 4.5: Plot of log T a against kHc from Tables 4.1 and 4.2 for the case Rs 
 
 Figure 4.6: Same as Figure 4.3 but Rs = 1000. The onset of instability here is always oscillatory convection.
 
-Figure 4.7: Plot of log T a against log(Rac ) for Rs = 2000. For this value of Rs, one can clearly see that the onset is always oscillatory. For small T a, the onset of instability remains the same, but as T a becomes larger, the critical values increase linearly.
+Figure 4.7: Plot of log T a against log(Rac) for Rs = 2000. For this value of Rs, one can clearly see that the onset is always oscillatory. For small T a, the onset of instability remains the same, but as T a becomes larger, the critical values increase linearly.
 
 ## Table 4.1: Critical values for the onset of steady convection for P r = 0.025 and τ = 0.1. Ta
 
@@ -1408,9 +1408,9 @@ Varying the Prandtl number
 
 The value of P r chosen in the previous section is not representative for the entire range of parameter values for the onset of instability. For various values of this non-dimensional parameter, the onset of instability can change from either stationary or oscillatory convection. In this section we will analyse the effects of varying P r on the onset of instability. The code used to produce the figures here can be found in Appendix A.4.
 
-Figure 4.8: Disposition of the curves given by (4.29) and (4.70) for the given values of T a and Rs, and various P r. The single black curve represents stationary solutions and as one would expect has no P r dependence. The multicoloured lines represent oscillatory solutions. From bottom to the top, the P r values are given by: blue 0.1, red 0.3, green 0.51186, light blue 0.65 and dark blue 0.8. For P r = 0.51186, the minimum Rac is equal for both stationary and oscillatory convection. As the value of P r is increased above the value for which Rac = Rao , the branch point x∗ is less than the xc for stationary convection. For any P r less than P r = 0.51186, the onset instability will be as oscillatory convection. As had been previously been discussed at the end of Section 4.2, the solutions governing oscillatory instability will branch off from the stationary curve x∗ . In order to determine the onset of instability as either stationary or oscillatory convection, we must determine a value of P r for which the minimum of both solutions Rac and Rao are equal. In this manner, by varying P r, one can see the branch point of these solutions. If the branch point occurs after the critical value for stationary convection (where Rac attains its
+Figure 4.8: Disposition of the curves given by (4.29) and (4.70) for the given values of T a and Rs, and various P r. The single black curve represents stationary solutions and as one would expect has no P r dependence. The multicoloured lines represent oscillatory solutions. From bottom to the top, the P r values are given by: blue 0.1, red 0.3, green 0.51186, light blue 0.65 and dark blue 0.8. For P r = 0.51186, the minimum Rac is equal for both stationary and oscillatory convection. As the value of P r is increased above the value for which Rac = Rao, the branch point x∗ is less than the xc for stationary convection. For any P r less than P r = 0.51186, the onset instability will be as oscillatory convection. As had been previously been discussed at the end of Section 4.2, the solutions governing oscillatory instability will branch off from the stationary curve x∗. In order to determine the onset of instability as either stationary or oscillatory convection, we must determine a value of P r for which the minimum of both solutions Rac and Rao are equal. In this manner, by varying P r, one can see the branch point of these solutions. If the branch point occurs after the critical value for stationary convection (where Rac attains its
 
-minimum) then, for all x < x∗ , oscillatory convection is the state within which instability will manifest. Further, by making T a very large (1013 ) and keeping Rs = 0, one can find to within a few significant figures, the value of P r which makes Rac = Rao can be given by (4.49). The critical value of Ra for which both states are equal was determined as 4.03 × 109 . For P r values above this, the onset of instability is stationary. By making T a and Rs comparable, one can see from Figure 4.9 that the branch point for the all oscillatory solutions occurs after the critical value of xc for stationary convection (black). This indicates that the onset of instability will be as oscillatory convection which is in agreement with theory. One can also find that in a similar setting, but now with Rs = −104 , the onset of instability will be as pure stationary convection.
+minimum) then, for all x < x∗, oscillatory convection is the state within which instability will manifest. Further, by making T a very large (1013) and keeping Rs = 0, one can find to within a few significant figures, the value of P r which makes Rac = Rao can be given by (4.49). The critical value of Ra for which both states are equal was determined as 4.03 × 109. For P r values above this, the onset of instability is stationary. By making T a and Rs comparable, one can see from Figure 4.9 that the branch point for the all oscillatory solutions occurs after the critical value of xc for stationary convection (black). This indicates that the onset of instability will be as oscillatory convection which is in agreement with theory. One can also find that in a similar setting, but now with Rs = −104, the onset of instability will be as pure stationary convection.
 
 Figure 4.9: The same values of P r chosen here are the same as Figure 4.8 but with the values of T a and Rs given in the title. By making the value of T a very large and fixing Rs for some large non-zero value, we can see how the onset of instability will change and the relevance of (4.49) in determining the onset of instability, even in the presence of Rs.
 
@@ -1422,7 +1422,7 @@ Conclusion 5.1
 
 Summary
 
-The standard double diffusive-system for irrotational THC is governed by a cubic polynomial whose coefficients are determined by non-dimensional parameters and a wavenumber kH . The addition of a rotational component in the momentum equations (4.3) leads to a quartic dispersion relation that defines the whole system. The onset of steady and oscillatory convection can be determined by two criteria. The first given by the condition p = 0 in the quartic (4.23) and the second given by a purely imaginary root p = ±iσ. These conditions lead to two relations for the thermal Rayleigh number Ra along which the system is marginally stable with respect to stationary and oscillatory convection. However, we have seen that along (4.29) and (4.70), the roots of the quartic may not necessarily be marginally stable. By scaling the quartic and marginal lines which govern the onset of instability, we were able to analyse the stability characteristics for a large range of Rs values and fixed P r and τ . In the case where the Taylor number is set to zero we obtain the same stability boundary as in ordinary THC with the addition of one stable root. When the value of T a 6= 0, the system changes its behaviour and Figure 4.2 shows no significant change in the stability properties of (4.29). When the two solutions of Ra for (4.70) intersect for large positive Rs, the nature of the roots exchanged properties. For large enough T a, their intersection can be determined by (4.131) however this has not been verified numerically. Section 4.5 reintroduces the wavenumber dependence on the governing equations. By definition, the critical Rayleigh value is the minimum value for which instability will manifest itself. Therefore, for various values of the wavenumber, one could plot each 50
+The standard double diffusive-system for irrotational THC is governed by a cubic polynomial whose coefficients are determined by non-dimensional parameters and a wavenumber kH. The addition of a rotational component in the momentum equations (4.3) leads to a quartic dispersion relation that defines the whole system. The onset of steady and oscillatory convection can be determined by two criteria. The first given by the condition p = 0 in the quartic (4.23) and the second given by a purely imaginary root p = ±iσ. These conditions lead to two relations for the thermal Rayleigh number Ra along which the system is marginally stable with respect to stationary and oscillatory convection. However, we have seen that along (4.29) and (4.70), the roots of the quartic may not necessarily be marginally stable. By scaling the quartic and marginal lines which govern the onset of instability, we were able to analyse the stability characteristics for a large range of Rs values and fixed P r and τ. In the case where the Taylor number is set to zero we obtain the same stability boundary as in ordinary THC with the addition of one stable root. When the value of T a 6= 0, the system changes its behaviour and Figure 4.2 shows no significant change in the stability properties of (4.29). When the two solutions of Ra for (4.70) intersect for large positive Rs, the nature of the roots exchanged properties. For large enough T a, their intersection can be determined by (4.131) however this has not been verified numerically. Section 4.5 reintroduces the wavenumber dependence on the governing equations. By definition, the critical Rayleigh value is the minimum value for which instability will manifest itself. Therefore, for various values of the wavenumber, one could plot each 50
 
 Ra to determine the state for the onset of instability. In light of this, for the solutal Rayleigh number equal to zero and for P r = 0.025, the onset of instability was shown to be stationary for small values of the Taylor number. As T a becomes large, the onset is as oscillatory convection. For Rs = 103 the results show that the instability at onset is always oscillatory. Section 4.6 investigated the importance of the parameter P r since, for certain P r, the onset of instability may either be as stationary or oscillatory convection. One should determine for which P r, what state the instability will be at onset. Here, the full parameter space was not uncovered, nor the theoretical work to draw any firm conclusion. However, it was noticed that for Rs = 0 and T a = 104 the numerical work had shown the value of P r for which Rac was equal to Rao was 0.51186. This result conflicted by a few degrees of precision from previous work and so must be verified. By making T a and Rs comparable at 104 and for a range of P r, one could see that the onset of instability was oscillatory, but for T a = 104 and Rs = −104 the onset was as stationary convection. Finally, by observing the limit of T a as it becomes very large compared to Rs, it was also found that the value of P r which determines that Rac → Rao is approximated well by (4.49). For any P r chosen above this value the onset of instability will be as stationary convection. Below this, for the values chosen in Figure 4.10, the onset of instability was as oscillatory convection.
 
@@ -1444,59 +1444,59 @@ MATLAB code A.1
 
 Script corresponding to Figure 3.1
 
-clear ; clc ;
+clear; clc;
 
 2 3 %
 
-Waqas R a s u l . This s c r i p t p l o t s t h e s t a b i l i t y boundary i n t h e c a s e o f
+Waqas R a s u l. This s c r i p t p l o t s t h e s t a b i l i t y boundary i n t h e c a s e o f
 
 4 %
 
-thermohaline convection in the abcense of r o t a t i o n .
+thermohaline convection in the abcense of r o t a t i o n.
 
 5 6
 
-Pr =7; tau=0 . 1 ;
+Pr =7; tau=0. 1;
 
 7 8 % 9
 
 Rs and Ta r a n g e s
 
-R s s t a r t =-1 e5 ;
+R s s t a r t =-1 e5;
 
-Rs end=1e5 ;
+Rs end=1e5;
 
-n P o i n t s=1e3 ;
+n P o i n t s=1e3;
 
 10 11
 
-Rs=l i n s p a c e ( R s s t a r t , Rs end , n P o i n t s ) ;
+Rs=l i n s p a c e (R s s t a r t, Rs end, n P o i n t s);
 
 12 13
 
-e r r o r =0. 0 0 0 1 ;
+e r r o r =0. 0 0 0 1;
 
 h o l d on
 
-f o r i = 1 : nPoints
+f o r i = 1: nPoints
 
 16 17
 
 % Rayleigh
 
-Ra = Rs ( i ) / tau +(27∗ p i ˆ 4 ) / 4 ;
+Ra = Rs (i) / tau +(27∗ p i ˆ 4) / 4;
 
-Ra1 = ( Pr+tau ) ∗Rs ( i ) / ( Pr+1) +(1+tau ) ∗(1+ tau /Pr ) ∗ ( 2 7 ∗ p i ˆ 4 ) / 4 ;
+Ra1 = (Pr+tau) ∗Rs (i) / (Pr+1) +(1+tau) ∗(1+ tau /Pr) ∗ (2 7 ∗ p i ˆ 4) / 4;
 
 20 21
 
 % Form t h e s c a l e d c u b i c
 
-(Ra - Rs ( i ) ) ∗Pr /3 tau ∗Pr ∗ ( 2 7 ∗ p i ˆ 6 ) /8+(Rs ( i ) - tau ∗Ra) ∗Pr ∗ ( p i ˆ 2 ) / 2 ] ;
+(Ra - Rs (i)) ∗Pr /3 tau ∗Pr ∗ (2 7 ∗ p i ˆ 6) /8+(Rs (i) - tau ∗Ra) ∗Pr ∗ (p i ˆ 2) / 2 ];
 
-## p1 = [ 1 ( Pr+tau +1) ∗ ( 3 ∗ p i ˆ 2 ) /2 ( Pr+tau ∗Pr+tau ) ∗ ( 9 ∗ p i ˆ 4 ) /4 -
+## p1 = [ 1 (Pr+tau +1) ∗ (3 ∗ p i ˆ 2) /2 (Pr+tau ∗Pr+tau) ∗ (9 ∗ p i ˆ 4) /4 -
 
-( Ra1 - Rs ( i ) ) ∗Pr /3 tau ∗Pr ∗ ( 2 7 ∗ p i ˆ 6 ) /8+(Rs ( i ) - tau ∗Ra1 ) ∗Pr ∗ ( p i ˆ 2 ) / 2 ] ;
+(Ra1 - Rs (i)) ∗Pr /3 tau ∗Pr ∗ (2 7 ∗ p i ˆ 6) /8+(Rs (i) - tau ∗Ra1) ∗Pr ∗ (p i ˆ 2) / 2 ];
 
 26 27 28
 
@@ -1504,17 +1504,17 @@ Ra1 = ( Pr+tau ) ∗Rs ( i ) / ( Pr+1) +(1+tau ) ∗(1+ tau /Pr ) ∗ ( 2 7 ∗ 
 
 r
 
-r ( abs ( r e a l ( r ) )<e r r o r ) =0;
+r (abs (r e a l (r))<e r r o r) =0;
 
-= roots (p) ;
+= roots (p);
 
 31 32
 
 r1
 
-= r o o t s ( p1 ) ;
+= r o o t s (p1);
 
-r 1 ( abs ( r e a l ( r 1 ) )<e r r o r ) =0;
+r 1 (abs (r e a l (r 1))<e r r o r) =0;
 
 % IF s t a t e m e n t s t o f i n d s t a b l e and u n s t b a l e modes f o r v a r i o u s
 
@@ -1522,61 +1522,61 @@ possible % s o l u t i o n s of the cubic
 
 36 37
 
-i f any ( r e a l ( r )==0) & numel ( r ( r e a l ( r ) <0) )==2 %S t a b l e
+i f any (r e a l (r)==0) & numel (r (r e a l (r) <0))==2 %S t a b l e
 
-p l o t ( Rs ( i ) , Ra , ' k . ' )
+p l o t (Rs (i), Ra, ' k. ')
 
-e l s e i f any ( r e a l ( r )==0)
+e l s e i f any (r e a l (r)==0)
 
-p l o t ( Rs ( i ) , Ra , ' r . ' )
+p l o t (Rs (i), Ra, ' r. ')
 
 elseif
 
-all ( isreal (r))
+all (isreal (r))
 
-p l o t ( Rs ( i ) , Ra , ' b . ' )
+p l o t (Rs (i), Ra, ' b. ')
 
 else
 
-p l o t ( Rs ( i ) , Ra , ' g . ' )
+p l o t (Rs (i), Ra, ' g. ')
 
 end
 
 46 47
 
-i f any ( r e a l ( r 1 )==0) & numel ( r 1 ( r e a l ( r 1 ) <0) )==1 %S t a b l e
+i f any (r e a l (r 1)==0) & numel (r 1 (r e a l (r 1) <0))==1 %S t a b l e
 
-p l o t ( Rs ( i ) , Ra1 , ' k . ' )
+p l o t (Rs (i), Ra1, ' k. ')
 
-e l s e i f any ( r e a l ( r 1 )==0)
+e l s e i f any (r e a l (r 1)==0)
 
-p l o t ( Rs ( i ) , Ra1 , ' r . ' )
+p l o t (Rs (i), Ra1, ' r. ')
 
 elseif
 
-p l o t ( Rs ( i ) , Ra1 , ' b . ' )
+p l o t (Rs (i), Ra1, ' b. ')
 
 else
 
-p l o t ( Rs ( i ) , Ra1 , ' g . ' )
+p l o t (Rs (i), Ra1, ' g. ')
 
 end
 
 56 57
 
-a l l ( i s r e a l ( r1 ) )
+a l l (i s r e a l (r1))
 
 end
 
 58 59
 
-x l a b e l ( ' $ Rs $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 )
+x l a b e l (' $ Rs $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6)
 
-y l a b e l ( ' $ Ra $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 )
+y l a b e l (' $ Ra $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6)
 
 61 %
 
-saveas ( gcf , ' Stabilityboundary.png ' )
+saveas (gcf, ' Stabilityboundary.png ')
 
 A.2
 
@@ -1584,45 +1584,45 @@ A.2
 
 1 %
 
-By Waqas Rasul : J u l y 2019
+By: J u l y 2019
 
 2 %
 
 This s c r i p t p l o t s Rs vs Ra f o r one v a l u e o f Ta
 
-clear ; clf ; clc ;
+clear; clf; clc;
 
 4 5 % 6
 
 Rs and Ta r a n g e s
 
-R s s t a r t =-1 e7 ;
+R s s t a r t =-1 e7;
 
-Rs end=1e7 ;
+Rs end=1e7;
 
-n P o i n t s=1e3 ;
+n P o i n t s=1e3;
 
 7 8 %
 
 L i n e a r l y s p a c e s p o i n t s between them
 
-Rs=l i n s p a c e ( R s s t a r t , Rs end , n P o i n t s ) ;
+Rs=l i n s p a c e (R s s t a r t, Rs end, n P o i n t s);
 
-Ta=1e5 ;
+Ta=1e5;
 
 11 12 %
 
 S e t non dim p a r a m e t e r s
 
-tau=0 . 1 ; Pr =7;
+tau=0. 1; Pr =7;
 
-e r r o r =0. 0 0 0 1 ;
+e r r o r =0. 0 0 0 1;
 
 15 % 16
 
 v e c t o r f o r Ra r e s u l t s
 
-ra1 = [ ] ; ra2 = [ ] ;
+ra1 = [ ]; ra2 = [ ];
 
 17 %
 
@@ -1630,23 +1630,23 @@ Start loop
 
 h o l d on
 
-f o r i =1: l e n g t h ( Rs )
+f o r i =1: l e n g t h (Rs)
 
-% Write t h e a n a l y t i c r o o t s f o r when Ta=0 a s c h e c k s . ∗∗ c he ck ed and
+% Write t h e a n a l y t i c r o o t s f o r when Ta=0 a s c h e c k s. ∗∗ c he ck ed and
 
 % correct
 
 22 %
 
-r 1 =(Pr+1)∗Rs ( i ) / ( Pr+tau ) +2∗(Pr+1) ;
+r 1 =(Pr+1)∗Rs (i) / (Pr+tau) +2∗(Pr+1);
 
-% Ra ( 1 ) , f i r s t r o o t f o r Ta=0
+% Ra (1), f i r s t r o o t f o r Ta=0
 
 23 %
 
-lam=(Pr+tau ) ∗ ( tau+1+Pr∗Rs ( i ) / ( Pr+1) ) /Pr
+lam=(Pr+tau) ∗ (tau+1+Pr∗Rs (i) / (Pr+1)) /Pr
 
-% Ra ( 2 ) , s e c o n d r o o t f o r Ta
+% Ra (2), s e c o n d r o o t f o r Ta
 
 =0 24 25 26
 
@@ -1656,65 +1656,65 @@ lam=(Pr+tau ) ∗ ( tau+1+Pr∗Rs ( i ) / ( Pr+1) ) /Pr
 
 28 29
 
-Ra = q u a d r a t i c j u l y ( Rs ( i ) , Ta , Pr , tau ) ;
+Ra = q u a d r a t i c j u l y (Rs (i), Ta, Pr, tau);
 
-y1=q u a r t i c (Ra ( 1 ) , Rs ( i ) , Ta , Pr , tau ) ;
+y1=q u a r t i c (Ra (1), Rs (i), Ta, Pr, tau);
 
-y1 ( abs ( r e a l ( y1 ) )<e r r o r ) =0;
+y1 (abs (r e a l (y1))<e r r o r) =0;
 
-y2=q u a r t i c (Ra ( 2 ) , Rs ( i ) , Ta , Pr , tau ) ;
+y2=q u a r t i c (Ra (2), Rs (i), Ta, Pr, tau);
 
-y2 ( abs ( r e a l ( y2 ) )<e r r o r ) =0;
+y2 (abs (r e a l (y2))<e r r o r) =0;
 
 34 35
 
-r a 1 =[ r a 1 Ra ( 1 ) ] ;
+r a 1 =[ r a 1 Ra (1) ];
 
-r a 2 =[ r a 2 Ra ( 2 ) ] ;
+r a 2 =[ r a 2 Ra (2) ];
 
 ##
 
 % P l o t Rs vs Ra f o r t h e v a l u e o f Ta
 
-% f i r s t r o o t o f Ra ( r o o t r )
+% f i r s t r o o t o f Ra (r o o t r)
 
-i f any ( r e a l ( y1 )==0) & numel ( y1 ( r e a l ( y1 ) <0) )==2 %S t a b l e p l o t ( Rs ( i ) ,Ra ( 1 ) , ' k . ' )
+i f any (r e a l (y1)==0) & numel (y1 (r e a l (y1) <0))==2 %S t a b l e p l o t (Rs (i),Ra (1), ' k. ')
 
-e l s e i f any ( r e a l ( y1 )==0)
+e l s e i f any (r e a l (y1)==0)
 
-p l o t ( Rs ( i ) ,Ra ( 1 ) , ' r . ' )
+p l o t (Rs (i),Ra (1), ' r. ')
 
 elseif
 
-a l l ( i s r e a l ( y1 ) )
+a l l (i s r e a l (y1))
 
-p l o t ( Rs ( i ) ,Ra ( 1 ) , ' b . ' )
+p l o t (Rs (i),Ra (1), ' b. ')
 
 else
 
-p l o t ( Rs ( i ) ,Ra ( 1 ) , ' g . ' )
+p l o t (Rs (i),Ra (1), ' g. ')
 
 end
 
 48 49 50
 
-% s e c o n d r o o t o f Ra ( r o o t lambda )
+% s e c o n d r o o t o f Ra (r o o t lambda)
 
-i f any ( r e a l ( y2 )==0) & numel ( y2 ( r e a l ( y2 ) <0) )==2 %S t a b l e p l o t ( Rs ( i ) ,Ra ( 2 ) , ' k . ' )
+i f any (r e a l (y2)==0) & numel (y2 (r e a l (y2) <0))==2 %S t a b l e p l o t (Rs (i),Ra (2), ' k. ')
 
-e l s e i f any ( r e a l ( y2 )==0)
+e l s e i f any (r e a l (y2)==0)
 
-p l o t ( Rs ( i ) ,Ra ( 2 ) , ' r . ' )
+p l o t (Rs (i),Ra (2), ' r. ')
 
 elseif
 
-a l l ( i s r e a l ( y2 ) )
+a l l (i s r e a l (y2))
 
-p l o t ( Rs ( i ) ,Ra ( 2 ) , ' b . ' )
+p l o t (Rs (i),Ra (2), ' b. ')
 
 else
 
-p l o t ( Rs ( i ) ,Ra ( 2 ) , ' g . ' )
+p l o t (Rs (i),Ra (2), ' g. ')
 
 end
 
@@ -1722,35 +1722,35 @@ end
 
 %%%%%%%%%%%%% S t a t i o n a r y %%%%%%%%%%%%%%%%%%%%%%
 
-Ra=1+Ta+Rs ( i ) / tau ;
+Ra=1+Ta+Rs (i) / tau;
 
 63 64
 
-y3=q u a r t i c (Ra , Rs ( i ) , Ta , Pr , tau ) ;
+y3=q u a r t i c (Ra, Rs (i), Ta, Pr, tau);
 
-y3 ( abs ( r e a l ( y3 ) )<e r r o r ) =0;
+y3 (abs (r e a l (y3))<e r r o r) =0;
 
-i f any ( r e a l ( y3 )==0) & numel ( y3 ( r e a l ( y3 ) <0) )==3 %S t a b l e
+i f any (r e a l (y3)==0) & numel (y3 (r e a l (y3) <0))==3 %S t a b l e
 
 67 68
 
-p l o t ( Rs ( i ) , Ra , ' k . ' )
+p l o t (Rs (i), Ra, ' k. ')
 
-e l s e i f any ( r e a l ( y3 )==0) p l o t ( Rs ( i ) , Ra , ' r . ' ) % u n s t a b l e
+e l s e i f any (r e a l (y3)==0) p l o t (Rs (i), Ra, ' r. ') % u n s t a b l e
 
 elseif
 
-p l o t ( Rs ( i ) , Ra , ' b . ' )
+p l o t (Rs (i), Ra, ' b. ')
 
 else
 
-p l o t ( Rs ( i ) , Ra , ' g . ' )
+p l o t (Rs (i), Ra, ' g. ')
 
 end
 
 75 76
 
-a l l ( i s r e a l ( y3 ) )
+a l l (i s r e a l (y3))
 
 end
 
@@ -1758,19 +1758,19 @@ end
 
 Make t i t l e and l a b e l a x i s
 
-## t i t l e ( [ ' $ Ta = $ ' num2str ( Ta ) ] ,
+## t i t l e ([ ' $ Ta = $ ' num2str (Ta) ],
 
-' i n t e r p r e t e r ' , ' l a t e x ' , ' FontSize ' ,16)
+' i n t e r p r e t e r ', ' l a t e x ', ' FontSize ',16)
 
-x l a b e l ( ' $ Rs $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 )
+x l a b e l (' $ Rs $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6)
 
-y l a b e l ( ' $ Ra $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 )
+y l a b e l (' $ Ra $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6)
 
-yl im ( [ - 3 e7 3 e7 ] )
+yl im ([ - 3 e7 3 e7 ])
 
 A.2.1
 
-f u n c t i o n y = q u a r t i c (Ra , Rs , Ta , Pr , tau )
+f u n c t i o n y = q u a r t i c (Ra, Rs, Ta, Pr, tau)
 
 2 3
 
@@ -1778,47 +1778,47 @@ a4 =1;
 
 a3=2∗Pr+tau +1;
 
-a2=Prˆ2+2∗Pr+tau ∗ ( 2 ∗ Pr+1)+(Rs - Ra) ∗Pr+Pr ˆ2∗Ta ;
+a2=Prˆ2+2∗Pr+tau ∗ (2 ∗ Pr+1)+(Rs - Ra) ∗Pr+Pr ˆ2∗Ta;
 
-a1=Prˆ2+tau ∗ ( Prˆ2+2∗Pr ) +(Rs - Ra) ∗Prˆ2+(Rs - tau ∗Ra) ∗Pr+(1+ . . . tau ) ∗Pr ˆ2∗Ta ;
+a1=Prˆ2+tau ∗ (Prˆ2+2∗Pr) +(Rs - Ra) ∗Prˆ2+(Rs - tau ∗Ra) ∗Pr+(1+... tau) ∗Pr ˆ2∗Ta;
 
 7 8
 
-a0=(Rs - tau ∗Ra) ∗Prˆ2+Pr ˆ2∗ tau ∗Ta+Pr ˆ2∗ tau ;
+a0=(Rs - tau ∗Ra) ∗Prˆ2+Pr ˆ2∗ tau ∗Ta+Pr ˆ2∗ tau;
 
 9 10
 
-q u a r t i c =[ a4 a3 a2 a1 a0 ] ;
+q u a r t i c =[ a4 a3 a2 a1 a0 ];
 
 11 12
 
-y=r o o t s ( q u a r t i c ) ;
+y=r o o t s (q u a r t i c);
 
 end
 
 A.2.2
 
-f u n c t i o n Ra = q u a d r a t i c j u l y ( Rs , Ta , Pr , tau )
+f u n c t i o n Ra = q u a d r a t i c j u l y (Rs, Ta, Pr, tau)
 
 2 3
 
-r 2 =(Pr+tau ) ∗ ( Pr+1) ;
+r 2 =(Pr+tau) ∗ (Pr+1);
 
 4 5
 
-( 2 ∗ Pr+tau +1) ;
+(2 ∗ Pr+tau +1);
 
 9 10
 
-( tau ∗ ( Pr+2)+Pr+(Pr+1)∗Rs+Pr ∗ ( tau +1)∗Ta ) ∗ ( 2 ∗ Pr+tau +1) ;
+(tau ∗ (Pr+2)+Pr+(Pr+1)∗Rs+Pr ∗ (tau +1)∗Ta) ∗ (2 ∗ Pr+tau +1);
 
 13 14
 
-y=[ r 2 r 1 r 0 ] ;
+y=[ r 2 r 1 r 0 ];
 
 ##
 
-Ra=r e a l ( r o o t s ( y ) ) ;
+Ra=r e a l (r o o t s (y));
 
 end
 
@@ -1828,15 +1828,15 @@ Script corresponding to Figures 4.3–4.7.
 
 The results from Table’s 4.1 and 4.2 can be obtained from this code by changing the values of Ta within the script.
 
-clear ;
+clear;
 
-clf ;
+clf;
 
 close all
 
 4 %
 
-Waqas Rasul : August 2019
+: August 2019
 
 5 6 %
 
@@ -1844,55 +1844,55 @@ This s c r i p t p l o t s a r a n g e o f kh a g a i n s t t h e R a y l e i g 
 
 7 %
 
-c r i t i c a l v a l u e s : Ra c , x c and k h c and p r o d u c e s t h e s e a s a t a b l e . The
+c r i t i c a l v a l u e s: Ra c, x c and k h c and p r o d u c e s t h e s e a s a t a b l e. The
 
 8 %
 
-code p r o d u c e s p l o t s o f Ra vs kh f o r a r a n g e o f i n c r e a s i n g Ta v a l u e s . The
+code p r o d u c e s p l o t s o f Ra vs kh f o r a r a n g e o f i n c r e a s i n g Ta v a l u e s. The
 
 9 %
 
-code a l s o p r o d u c e s p l o t s from t h e t a b l e o f v a l u e s i t g e n e r a t e s . Namely ,
+code a l s o p r o d u c e s p l o t s from t h e t a b l e o f v a l u e s i t g e n e r a t e s. Namely,
 
 10 %
 
-i t p l o t s l o g ( Ta ) a g a i n s t k h c and l o g ( Ta ) vs Ra c
+i t p l o t s l o g (Ta) a g a i n s t k h c and l o g (Ta) vs Ra c
 
 11 12 % 13
 
-S e t p r e a m b l e s : Ta v e c t o r and kh r a n g e
+S e t p r e a m b l e s: Ta v e c t o r and kh r a n g e
 
-n P o i n t s=2e3 ;
+n P o i n t s=2e3;
 
 14 15 16
 
-Ta=[0 1 e1 1 e2 5 e2 1 e3 2 e3 5 e3 1 e4 3 e4 1 e5 3 e5 1 e6 1 e7 1 e8 . . . 1 e9 1 e10 1 e11 1 e12 1 e13 ] ;
+Ta=[0 1 e1 1 e2 5 e2 1 e3 2 e3 5 e3 1 e4 3 e4 1 e5 3 e5 1 e6 1 e7 1 e8... 1 e9 1 e10 1 e11 1 e12 1 e13 ];
 
 17 18
 
-kh=l i n s p a c e ( 0 . 0 1 , 2 0 0 , n P o i n t s ) ;
+kh=l i n s p a c e (0. 0 1, 2 0 0, n P o i n t s);
 
 19 20
 
 Rs=2e4
 
-tau=0 . 1 ;
+tau=0. 1;
 
-Pr=0 . 0 2 5 ;
+Pr=0. 0 2 5;
 
 23 24
 
-f i g u r e ( 1 ) , h o l d on
+f i g u r e (1), h o l d on
 
-f i g u r e ( 2 ) , h o l d on
+f i g u r e (2), h o l d on
 
-f i g u r e ( 3 ) , h o l d on
+f i g u r e (3), h o l d on
 
 27 28
 
 h o l d on
 
-f o r i =1: l e n g t h ( Ta)
+f o r i =1: l e n g t h (Ta)
 
 ##
 
@@ -1900,23 +1900,23 @@ f o r i =1: l e n g t h ( Ta)
 
 % C r e a t e an empty v e c t o r f o r e v e r y v a l u e o f Ta i n t h e l o o p
 
-ra = [ ] ;
+ra = [ ];
 
 % n e s t e d l o o p t o s o l v e o v e r r a n g e o f kh
 
-f o r j =1: l e n g t h ( kh )
+f o r j =1: l e n g t h (kh)
 
 % Define K
 
-K=kh ( j ) ˆ2+ p i ˆ 2 ;
+K=kh (j) ˆ2+ p i ˆ 2;
 
-Ra=(Kˆ3+ p i ˆ2∗Ta ( i ) ) /kh ( j ) ˆ2 +Rs/ tau ;
+Ra=(Kˆ3+ p i ˆ2∗Ta (i)) /kh (j) ˆ2 +Rs/ tau;
 
 39 40 41
 
 % Save e v e r y v a l u e o f Ra o v e r r a n g e o f kh
 
-r a =[ r a Ra ] ;
+r a =[ r a Ra ];
 
 43 44
 
@@ -1924,29 +1924,29 @@ end
 
 45 46
 
-% Find c r i t i c a l v a l u e s f o r x , t h e i r c o r r e s p o n d i n g Rs v a l u e and Ra c and
+% Find c r i t i c a l v a l u e s f o r x, t h e i r c o r r e s p o n d i n g Rs v a l u e and Ra c and
 
 % s a v e them
 
-[ a , b]=min ( r a ) ;
+[ a, b]=min (r a);
 
-k h c=kh ( b ) ;
+k h c=kh (b);
 
-s t a t x c=kh ( b ) ˆ2/ p i ˆ 2 ;
+s t a t x c=kh (b) ˆ2/ p i ˆ 2;
 
-T a v a l u e s=Ta ( i ) ;
+T a v a l u e s=Ta (i);
 
-Ra c=min ( r a ) ;
+Ra c=min (r a);
 
 53 54
 
 % p l o t s f o r d i f f e r e n t v a l u e s o f Ta
 
-i f Ta ( i )<=1e6
+i f Ta (i)<=1e6
 
 figure (1)
 
-p l o t ( kh , ra , ' k . ' )
+p l o t (kh, ra, ' k. ')
 
 end
 
@@ -1954,69 +1954,69 @@ end
 
 figure (2)
 
-p l o t ( l o g ( Ta( i ) ) , l o g ( abs ( Ra c ) ) , ' k . ' )
+p l o t (l o g (Ta(i)), l o g (abs (Ra c)), ' k. ')
 
 figure (3)
 
-p l o t ( l o g ( Ta( i ) ) , kh c , ' k . ' )
+p l o t (l o g (Ta(i)), kh c, ' k. ')
 
 64 65
 
 % Add r e s u l t s t o a t a b l e
 
-T( i , : ) = t a b l e ( T a v a l u e s , Ra c , s t a t x c , k h c ) ;
+T(i,:) = t a b l e (T a v a l u e s, Ra c, s t a t x c, k h c);
 
 67 68
 
 %%% O s c i l l a t o r y c o n v e c t i o n %%%%
 
-ra1 = [ ] ;
+ra1 = [ ];
 
-R1 = [ ] ;
+R1 = [ ];
 
-f o r j =1: l e n g t h ( kh )
+f o r j =1: l e n g t h (kh)
 
-## Ra1=min ( quad wave num ( Rs , Ta ( i ) , Pr , tau , kh ( j ) ) ) ;
+## Ra1=min (quad wave num (Rs, Ta (i), Pr, tau, kh (j)));
 
-r a 1 =[ r a 1 Ra1 ] ; end
+r a 1 =[ r a 1 Ra1 ]; end
 
 75 76 77
 
 % f i n d c r i t i c a l numbers and add t o t a b l e
 
-[ a , b]=min ( r a 1 ) ;
+[ a, b]=min (r a 1);
 
-Ra c1=min ( r a 1 ) ;
+Ra c1=min (r a 1);
 
-k h c=kh ( b ) ;
+k h c=kh (b);
 
-i f Ta ( i )<=1e6
+i f Ta (i)<=1e6
 
 82 83
 
 figure (1)
 
-p l o t ( kh , ra1 , ' b . ' ) end
+p l o t (kh, ra1, ' b. ') end
 
 85 86 87
 
 figure (2)
 
-p l o t ( l o g ( Ta( i ) ) , l o g ( abs ( Ra c1 ) ) , ' r . ' )
+p l o t (l o g (Ta(i)), l o g (abs (Ra c1)), ' r. ')
 
 89 90
 
 figure (3)
 
-p l o t ( l o g ( Ta( i ) ) , kh c , ' r . ' )
+p l o t (l o g (Ta(i)), kh c, ' r. ')
 
-o s c i l x c=kh ( b ) ˆ2/ p i ˆ 2 ;
+o s c i l x c=kh (b) ˆ2/ p i ˆ 2;
 
 93 94
 
 % Add r e s u l t s t o a t a b l e
 
-T2 ( i , : ) = t a b l e ( T a v a l u e s , Ra c1 , o s c i l x c , k h c ) ;
+T2 (i,:) = t a b l e (T a v a l u e s, Ra c1, o s c i l x c, k h c);
 
 96 97
 
@@ -2028,75 +2028,75 @@ T
 
 T2
 
-p r i n t t h e t a b l e s i n t h e command window , T and T2
+p r i n t t h e t a b l e s i n t h e command window, T and T2
 
 102 103
 
 figure (1)
 
-x l a b e l ( ' $k H$ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+x l a b e l (' $k H$ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-y l a b e l ( ' $Ra$ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+y l a b e l (' $Ra$ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-t i t l e ( [ ' $ Rs = $ ' num2str ( Rs(end) ) ] , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+t i t l e ([ ' $ Rs = $ ' num2str (Rs(end)) ], ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
 107 % % 108 %
 
 y limits
 
-yl im ( [ 0 5 e5 ] )
+yl im ([ 0 5 e5 ])
 
 ## figure (2)
 
-x l a b e l ( ' $ \ l o g ( Ta ) $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+x l a b e l (' $ \ l o g (Ta) $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-y l a b e l ( ' $ \ l o g ( Ra c ) $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+y l a b e l (' $ \ l o g (Ra c) $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-t i t l e ( [ ' $ Rs = $ ' num2str ( Rs(end) ) ] , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+t i t l e ([ ' $ Rs = $ ' num2str (Rs(end)) ], ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
 114 115
 
 figure (3)
 
-x l a b e l ( ' $ \ l o g ( Ta ) $ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+x l a b e l (' $ \ l o g (Ta) $ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-y l a b e l ( ' $k {H c}$ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' FontSize ' ,16) ;
+y l a b e l (' $k {H c}$ ', ' i n t e r p r e t e r ', ' l a t e x ', ' FontSize ',16);
 
-t i t l e ( [ ' $ Rs = $ ' num2str ( Rs(end) ) ] , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+t i t l e ([ ' $ Rs = $ ' num2str (Rs(end)) ], ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
 A.3.1
 
-f u n c t i o n Ra = quad wave num ( Rs , Ta , Pr , tau , kh )
+f u n c t i o n Ra = quad wave num (Rs, Ta, Pr, tau, kh)
 
 2 3
 
-c1=Pr+tau ;
+c1=Pr+tau;
 
 c2=Pr +1;
 
-c3 =(2∗Pr+tau +1) ;
+c3 =(2∗Pr+tau +1);
 
-c4= tau ∗ ( Prˆ2+2∗Pr )+Pr ˆ 2 ;
+c4= tau ∗ (Prˆ2+2∗Pr)+Pr ˆ 2;
 
-c5=p i ˆ 2 ∗ ( tau +1) ;
+c5=p i ˆ 2 ∗ (tau +1);
 
-c6=2∗Pr+Prˆ2+tau ∗ ( 2 ∗ Pr+1) ;
+c6=2∗Pr+Prˆ2+tau ∗ (2 ∗ Pr+1);
 
-9 10 K=k h . ˆ2+ p i ˆ 2 ; 11 12
+9 10 K=k h. ˆ2+ p i ˆ 2; 11 12
 
-r 2= ( Pr ˆ2∗ k h . ˆ4∗ c1 ∗ c2 ) ;
+r 2= (Pr ˆ2∗ k h. ˆ4∗ c1 ∗ c2);
 
 13 14
 
-k h . ˆ2∗ c 1 . ∗ ( K. ˆ3∗ c6+Pr∗ k h . ˆ2∗ Rs+Pr ˆ2∗ p i ˆ2∗Ta ) ∗ c3 ) ;
+k h. ˆ2∗ c 1. ∗ (K. ˆ3∗ c6+Pr∗ k h. ˆ2∗ Rs+Pr ˆ2∗ p i ˆ2∗Ta) ∗ c3);
 
 17 18
 
-( K. ˆ3∗ c4+Pr∗ k h . ˆ2∗ c2 ∗Rs+Pr ˆ2∗ c5 ∗Ta ) ∗ c3 ;
+(K. ˆ3∗ c4+Pr∗ k h. ˆ2∗ c2 ∗Rs+Pr ˆ2∗ c5 ∗Ta) ∗ c3;
 
 22 23
 
-Ra=r o o t s ( [ r 2 r 1 r 0 ] ) ;
+Ra=r o o t s ([ r 2 r 1 r 0 ]);
 
 end
 
@@ -2104,15 +2104,15 @@ A.4
 
 Script corresponding to Figures 4.8 and 4.9
 
-clear ; clc ;
+clear; clc;
 
-clf ;
+clf;
 
 close all
 
 4 %
 
-## Waqas Rasul : August
+##: August
 
 5 6 %
 
@@ -2120,39 +2120,39 @@ This s c r i p t p l o t s a r a n g e o f kh a g a i n s t t h e R a y l e i g 
 
 7 %
 
-demonstrate the d i s p o s i t i o n o f the curves f o r marginal s t a b i l i t y . I t uses
+demonstrate the d i s p o s i t i o n o f the curves f o r marginal s t a b i l i t y. I t uses
 
 8 %
 
-a s p e c i f i c v a l u e o f Ta , Rs and a r a n g e o f Pr v a l u e s
+a s p e c i f i c v a l u e o f Ta, Rs and a r a n g e o f Pr v a l u e s
 
 9 10 % 11
 
 Set preambles
 
-n P o i n t s=1e4 ;
+n P o i n t s=1e4;
 
 12 13
 
-Ta=1e4 ;
+Ta=1e4;
 
 Rs=0;
 
 15 16
 
-kh=l i n s p a c e ( 0 . 0 1 , 1 0 , n P o i n t s ) ;
+kh=l i n s p a c e (0. 0 1, 1 0, n P o i n t s);
 
 17 18
 
-tau=0 . 1 ;
+tau=0. 1;
 
-Pr =[0 . 1 0 . 3 0 . 5 1 1 8 6 0 . 6 5 0 . 8 ] ;
+Pr =[0. 1 0. 3 0. 5 1 1 8 6 0. 6 5 0. 8 ];
 
 20 21
 
 h o l d on
 
-f o r i =1: l e n g t h ( Pr )
+f o r i =1: l e n g t h (Pr)
 
 23 24
 
@@ -2160,39 +2160,39 @@ f o r i =1: l e n g t h ( Pr )
 
 % C r e a t e an empty v e c t o r f o r e v e r y v a l u e o f Ta i n t h e l o o p
 
-ra = [ ] ;
+ra = [ ];
 
-ra1 = [ ] ;
+ra1 = [ ];
 
-R= [ ] ;
+R= [ ];
 
 % n e s t e d l o o p t o s o l v e o v e r r a n g e o f kh
 
-f o r j =1: l e n g t h ( kh )
+f o r j =1: l e n g t h (kh)
 
 % Define K
 
-K=kh ( j ) ˆ2+ p i ˆ 2 ;
+K=kh (j) ˆ2+ p i ˆ 2;
 
 33 34
 
-Ra=(Kˆ3+ p i ˆ2∗Ta ) /kh ( j ) ˆ2 +Rs/ tau ;
+Ra=(Kˆ3+ p i ˆ2∗Ta) /kh (j) ˆ2 +Rs/ tau;
 
 35 36
 
 % Save e v e r y v a l u e o f Ra o v e r r a n g e o f kh
 
-## r a =[ r a Ra ] ;
+## r a =[ r a Ra ];
 
 37 38 39
 
-Ra1=min ( quad wave num ( Rs , Ta , Pr ( i ) , tau , kh ( j ) ) ) ;
+Ra1=min (quad wave num (Rs, Ta, Pr (i), tau, kh (j)));
 
-r a 1 =[ r a 1 Ra1 ] ;
+r a 1 =[ r a 1 Ra1 ];
 
 i f Ra1<Ra
 
-R=[R Ra1 ] ;
+R=[R Ra1 ];
 
 end
 
@@ -2200,39 +2200,39 @@ end
 
 45 46
 
-p l o t ( kh , ra , ' k . ' )
+p l o t (kh, ra, ' k. ')
 
-p l o t ( kh ( 1 : l e n g t h (R) ) ,R, ' b . ' )
+p l o t (kh (1: l e n g t h (R)),R, ' b. ')
 
 48 49
 
 % min v a l u e f o r s t a t i o n a r y c o n v e c t i o n
 
-[ a , b]=min ( r a ) ;
+[ a, b]=min (r a);
 
-k h c=kh ( b ) ;
+k h c=kh (b);
 
-s t a t x c=kh ( b ) ˆ2/ p i ˆ 2 ;
+s t a t x c=kh (b) ˆ2/ p i ˆ 2;
 
-T a v a l u e=Ta ;
+T a v a l u e=Ta;
 
-Ra c=min ( r a ) ;
+Ra c=min (r a);
 
-T1 ( i , : ) =t a b l e ( Ta value , Ra c , s t a t x c , kh c , Pr ( i ) ) ;
+T1 (i,:) =t a b l e (Ta value, Ra c, s t a t x c, kh c, Pr (i));
 
 56 57 58
 
-[ a , b]=min (R) ;
+[ a, b]=min (R);
 
-k h c=kh ( b ) ;
+k h c=kh (b);
 
-s t a t x c=kh ( b ) ˆ2/ p i ˆ 2 ;
+s t a t x c=kh (b) ˆ2/ p i ˆ 2;
 
-T a v a l u e=Ta ;
+T a v a l u e=Ta;
 
-Ra c=min (R) ;
+Ra c=min (R);
 
-T2 ( i , : ) =t a b l e ( Ta value , Ra c , s t a t x c , kh c , Pr ( i ) ) ;
+T2 (i,:) =t a b l e (Ta value, Ra c, s t a t x c, kh c, Pr (i));
 
 64 65
 
@@ -2246,10 +2246,10 @@ T2
 
 69 70
 
-x l a b e l ( ' $k H$ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+x l a b e l (' $k H$ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
-y l a b e l ( ' $Ra$ ' , ' i n t e r p r e t e r ' , ' l a t e x ' , ' F o n t S i z e ' , 1 6 ) ;
+y l a b e l (' $Ra$ ', ' i n t e r p r e t e r ', ' l a t e x ', ' F o n t S i z e ', 1 6);
 
 73 74
 
-' l a t e x ' , ' FontSize ' ,16) ; yl im ( [ 0 1 e5 ] )
+' l a t e x ', ' FontSize ',16); yl im ([ 0 1 e5 ])

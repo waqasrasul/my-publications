@@ -1,4 +1,4 @@
-# Modelling internal wave attractors using MATLAB Waqas Rasul December,
+# Modelling internal wave attractors using MATLAB December,
 
 Introduction
 
@@ -32,15 +32,15 @@ so the streamfunction Ψ vanishes, and τ is the depth of the basin topography w
 
 ### 2.2 Obtaining a two parameter map
 
-The map of successive surface intersections will be defined as S(x0 ) = {xn , xn+1 , ...}, for integer n. By forward and backward iteration of this map, following characteristics passing through this point, we are able to detect focusing or defocusing. Focusing can be thought of as the maps approach toward a limit cycle through its reflecting characteristics. This limit cycle can be characterised by the number of surface intersections it has, known as the period. The limit cycle also constitutes as the wave attractor in a dynamical context. If we define the non-dimensional topography as H(x) = τ h(x), then a two-parameter bucket-shaped topography can be given as   µ(1 − x), x ∈ (d, 1) µ(1 − d), x ∈ (−d, d) . H(x) = (3)  µ(1 + x), x ∈ (−1, −d) Compared to the width of the basin the bottom is flat. The relative size of the basin is d, and does not change. Equation (3) is also defined by a second parameter µ which is the tangent of the angle of the sloping side wall [4]. This parameter is restricted to an upper bound of µ = 1/(1 − d) which limits reflections at the bottom to at most two reflections prior to reaching the surface. The dimensionless depth is given by τ = µ(1 − d). Finally, the bi-modal map for which we can construct the bifurcation (Poincaré) and Lyapunov plots can be summarised as  (X(x), s), if s = +1, −1 ≤ x ≤ xs    (Y (x), −s), if s = +1, xs ≤ x ≤ 1 T(x, s) = . (4) (−X(−x), s), if s = −1, −xs ≤ x ≤ 1    (−Y (−x), −s), if s = −1, −1 ≤ x ≤ −xs The rightward (leftward) map is defined for s = +1 (−1) and X(x) = x + 2µ(1 − d).
+The map of successive surface intersections will be defined as S(x0) = {xn, xn+1,...}, for integer n. By forward and backward iteration of this map, following characteristics passing through this point, we are able to detect focusing or defocusing. Focusing can be thought of as the maps approach toward a limit cycle through its reflecting characteristics. This limit cycle can be characterised by the number of surface intersections it has, known as the period. The limit cycle also constitutes as the wave attractor in a dynamical context. If we define the non-dimensional topography as H(x) = τ h(x), then a two-parameter bucket-shaped topography can be given as   µ(1 − x), x ∈ (d, 1) µ(1 − d), x ∈ (−d, d). H(x) = (3)  µ(1 + x), x ∈ (−1, −d) Compared to the width of the basin the bottom is flat. The relative size of the basin is d, and does not change. Equation (3) is also defined by a second parameter µ which is the tangent of the angle of the sloping side wall [4]. This parameter is restricted to an upper bound of µ = 1/(1 − d) which limits reflections at the bottom to at most two reflections prior to reaching the surface. The dimensionless depth is given by τ = µ(1 − d). Finally, the bi-modal map for which we can construct the bifurcation (Poincaré) and Lyapunov plots can be summarised as  (X(x), s), if s = +1, −1 ≤ x ≤ xs    (Y (x), −s), if s = +1, xs ≤ x ≤ 1 T(x, s) =. (4) (−X(−x), s), if s = −1, −xs ≤ x ≤ 1    (−Y (−x), −s), if s = −1, −1 ≤ x ≤ −xs The rightward (leftward) map is defined for s = +1 (−1) and X(x) = x + 2µ(1 − d).
 
 (5)
 
-Also, ( Y (x) =
+Also, (Y (x) =
 
-1+µ d−µ+dµ 1−µ x + 2µ µ−2 , 1−µ µ 1+µ x − 2µ(1 − d) + 2 1+µ ,
+1+µ d−µ+dµ 1−µ x + 2µ µ−2, 1−µ µ 1+µ x − 2µ(1 − d) + 2 1+µ,
 
-x ∈ (xs , d(1 + µ) − µ) , x ∈ (d(1 + µ) − µ, 1)
+x ∈ (xs, d(1 + µ) − µ), x ∈ (d(1 + µ) − µ, 1)
 
 (6)
 
@@ -50,25 +50,25 @@ SOEE5821M
 
 (7)
 
-is the point that is mapped onto the corner of the basin. If we begin iterating the map (4) in an initial rightward direction, s0 = +1, then iteration in the rightward mode is continued until we obtain a value for x ∈ [xs , 1). Upon reaching this we shift to the leftward mode, s0 = +1, until we reach an x ∈ (−1, −xs ]. From here, we return to the rightward mode again. So, when in a rightward (leftward) mode, reflection is usually accompanied with sign changes of s. This idea is key, and serves as the basis for the code in Appendix A.2 and A.3.
+is the point that is mapped onto the corner of the basin. If we begin iterating the map (4) in an initial rightward direction, s0 = +1, then iteration in the rightward mode is continued until we obtain a value for x ∈ [xs, 1). Upon reaching this we shift to the leftward mode, s0 = +1, until we reach an x ∈ (−1, −xs ]. From here, we return to the rightward mode again. So, when in a rightward (leftward) mode, reflection is usually accompanied with sign changes of s. This idea is key, and serves as the basis for the code in Appendix A.2 and A.3.
 
 ### 2.3 Bifurcation diagram and Lyapunov exponents
 
-The limit cycles (attractors) occur as a result of a ray trajectory leading to focusing which results in the same surface intersections being visited periodically. For the map of successive surface intersections S(x0 ), we can iterate this for a large amount of times over a range of the variable quantity µ to investigate which values of µ a simple, low-period, attractor occurs. For initially rightward moving characteristics, s0 , we define the Lyapunov exponent, λ+ , as N −1
+The limit cycles (attractors) occur as a result of a ray trajectory leading to focusing which results in the same surface intersections being visited periodically. For the map of successive surface intersections S(x0), we can iterate this for a large amount of times over a range of the variable quantity µ to investigate which values of µ a simple, low-period, attractor occurs. For initially rightward moving characteristics, s0, we define the Lyapunov exponent, λ+, as N −1
 
-dT1 (xn , sn ) 1 X ln , N →∞ N dx n=0
+dT1 (xn, sn) 1 X ln, N →∞ N dx n=0
 
 λ+ = lim
 
 (8)
 
-which measures the absolute convergence and divergence of neighbouring characteristics. For s0 = −1, we define its associated Lyapunov exponent in the same manner, λ− . Essentially, the Lyapunov plots should be used together with its associated Poincaré plot to further analyse the response of the system for certain values of the parameter µ.
+which measures the absolute convergence and divergence of neighbouring characteristics. For s0 = −1, we define its associated Lyapunov exponent in the same manner, λ−. Essentially, the Lyapunov plots should be used together with its associated Poincaré plot to further analyse the response of the system for certain values of the parameter µ.
 
 Overview of the program
 
 The program takes in six inputs from a user for which two plots are generated, the Poincaré diagrams and their respected Lyapunov plots. In essence, the diagrams are generated with the help of the bimodal map (4) for which rays reflect at the bottom of the basin at most twice prior to reaching the surface. The program initially outlines the details and basic information for the user to start inputting values. The main script from which the user interacts makes use of several conditional statements to ensure that the user can only enter the correct values, limited by the ideas discussed in Section 2. This is done through the use of WHILE statements so the program does not self-terminate upon an invalid entry. Below is a section of code giving an example of this type of statement from Appendix A.1. 1 2 3 4 5 6
 
-% Second mu value. mu2 = input('Enter an end value for mu: '); % Repeat if user enters wrong format. while ( isnan(mu2) | | mu2 <= mu1 | | mu2 > 1/(1 - d) ) disp('mu2 must be greater than mu1, and have an upper bound of mu2 = 1/(1 - d)'); mu2 = input('Enter an end value for mu: '); end
+% Second mu value. mu2 = input('Enter an end value for mu: '); % Repeat if user enters wrong format. while (isnan(mu2) | | mu2 <= mu1 | | mu2 > 1/(1 - d)) disp('mu2 must be greater than mu1, and have an upper bound of mu2 = 1/(1 - d)'); mu2 = input('Enter an end value for mu: '); end
 
 Once the user has entered a value for all inputs, the Poincaré, and Lyapunov diagrams are produced using the function files in Appendix A.2 and A.3. When produced, the menu bar will be suppressed so no settings can be altered. In the lower left corner, the user has the option to save the figure and is then prompted to name the file for which it saves in the working directory. This makes use of the function file in Appendix A.4. An example of code which suppresses the menu bar and provides the option to save a figure is given below.
 
@@ -80,7 +80,7 @@ SOEE5821M
 
 5 6 7 8 9 10
 
-% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton', ... 'string', 'Save', 'CallBack', @SaveFigure);
+% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton',... 'string', 'Save', 'CallBack', @SaveFigure);
 
 ### 3.1 Using the program
 
@@ -116,7 +116,7 @@ In section 1.2 the idea of inertial waves was vaguely discussed. Now, for the pu
 
 SOEE5821M
 
-References [1] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [2] Stephen Lynch. Dynamical systems with applications using MATLAB. Boston : Birkhäuser, 2004. ISBN 3764343214 (alk. paper). Includes bibliographical references (p. [429]-441) and index. [3] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [4] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [5] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL http://dx.doi.org/10.1038/41509.
+References [1] P. D. Fricker and H. M. Nepf. Bathymetry, stratification, and internal seiche structure. Journal of Geophysical Research: Oceans, 105(C6):14237–14251. doi: 10.1029/2000JC900060. URL https: //agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060. [2] Stephen Lynch. Dynamical systems with applications using MATLAB. Boston: Birkhäuser, 2004. ISBN 3764343214 (alk. paper). Includes bibliographical references (p. [429]-441) and index. [3] Leo Maas. Wave attractors: Linear yet nonlinear. 15:2757–2782, 09 2005. [4] Leo Maas and Frans-Peter Lam. Geometric focusing of internal waves. 300:1 – 41, 10 1995. [5] Leo R. M. Maas, Dominique Benielli, Joël Sommeria, and Frans-Peter A. Lam. Observation of an internal wave attractor in a confined, stably stratified fluid. Nature, 388:557–561, 1997. URL http://dx.doi.org/10.1038/41509.
 
 A
 
@@ -132,7 +132,7 @@ Main script
 
 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
 
-clear; % Leave some space for visual clarity. disp(' '); % ------------------ Detailed explanation of program. ------------------- % disp('The outcome of the program is to produce bifurcation diagrams and'); disp('Lyapunov exponents of a wave attractor in a bucket shaped basin.'); disp('This is based on an article titled Geometric focusing of internal'); disp('waves by Leo R.M Maas and Fran-Peter A. Lam.'); disp('Please ensure you have the appropriate function .m files stored.'); disp('Finally, d represents the relative size of the interval for the'); disp('bucket shapred topography. mu is the tangent of the angle of the'); disp('sloping side wall. s = +1 (-1) starts the iteration for rightward'); disp('(leftward) moving characteristics.'); % Leave some space. disp(' ');
+clear; % Leave some space for visual clarity. disp(' '); % ------------------ Detailed explanation of program. ------------------- % disp('The outcome of the program is to produce bifurcation diagrams and'); disp('Lyapunov exponents of a wave attractor in a bucket shaped basin.'); disp('This is based on an article titled Geometric focusing of internal'); disp('waves by Leo R.M Maas and Fran-Peter A. Lam.'); disp('Please ensure you have the appropriate function.m files stored.'); disp('Finally, d represents the relative size of the interval for the'); disp('bucket shapred topography. mu is the tangent of the angle of the'); disp('sloping side wall. s = +1 (-1) starts the iteration for rightward'); disp('(leftward) moving characteristics.'); % Leave some space. disp(' ');
 
 30 31 32 33
 
@@ -142,27 +142,27 @@ SOEE5821M
 
 35 36 37
 
-while ( isnan(x) | | x < -1 | | x > 1 ) disp( 'Real numbers between -1 and 1 please' ); x = input('Initial condition: '); end
+while (isnan(x) | | x < -1 | | x > 1) disp('Real numbers between -1 and 1 please'); x = input('Initial condition: '); end
 
 39 40 41 42 43 44 45
 
-% Get a value for d. d = input('Enter a value for d: '); % If user doesnt enter a correct value for d, try again... while ( isnan(d) | | d < 0 | | d > 1 ) disp( 'd must be a real number between 0 and 1' ); d = input('Enter a value for d: '); end
+% Get a value for d. d = input('Enter a value for d: '); % If user doesnt enter a correct value for d, try again... while (isnan(d) | | d < 0 | | d > 1) disp('d must be a real number between 0 and 1'); d = input('Enter a value for d: '); end
 
 47 48 49 50 51 52 53
 
-% Get first mu value. mu1 = input('Enter a start value for mu: '); % Again, force a correct entry based on the specifications on mu1. while ( isnan(mu1) | | mu1 < 0 ) disp('Positive real numbes only'); mu1 = input('Enter a start value for mu: '); end
+% Get first mu value. mu1 = input('Enter a start value for mu: '); % Again, force a correct entry based on the specifications on mu1. while (isnan(mu1) | | mu1 < 0) disp('Positive real numbes only'); mu1 = input('Enter a start value for mu: '); end
 
 55 56 57 58 59 60 61
 
-% Second mu value. mu2 = input('Enter an end value for mu: '); % Repeat if user enters wrong format. while ( isnan(mu2) | | mu2 <= mu1 | | mu2 > 1/(1 - d) ) disp('mu2 must be greater than mu1, and have an upper bound of mu2 = 1/(1 - d)'); mu2 = input('Enter an end value for mu: '); end
+% Second mu value. mu2 = input('Enter an end value for mu: '); % Repeat if user enters wrong format. while (isnan(mu2) | | mu2 <= mu1 | | mu2 > 1/(1 - d)) disp('mu2 must be greater than mu1, and have an upper bound of mu2 = 1/(1 - d)'); mu2 = input('Enter an end value for mu: '); end
 
 63 64 65 66 67 68 69 70 71
 
-% How many steps between these points? muStep = input(... 'How many points between these values? 100 < n, recommended : '); % Try again if wrong fromat used. while ( isnan(muStep) | | fix(muStep) ~= muStep | | muStep < 0 ) disp('Only positive integers please') muStep = input... ('Enter how many points you want between these values: '); end
+% How many steps between these points? muStep = input(... 'How many points between these values? 100 < n, recommended: '); % Try again if wrong fromat used. while (isnan(muStep) | | fix(muStep) ~= muStep | | muStep < 0) disp('Only positive integers please') muStep = input... ('Enter how many points you want between these values: '); end
 
 73 74 75 76 77 78 79
 
-% Get value for s. s = input('Pick either s = +1 or s = -1: '); % s can only be one of two values so promt user to choose one of two. while ( s < -1 | | s == 0 | | s > 1 | | isnan(s) | | fix(s) ~= s ) disp('Only the integers +1, -1 are accepted.'); s = input('Pick either s = +1 or s = -1: '); end
+% Get value for s. s = input('Pick either s = +1 or s = -1: '); % s can only be one of two values so promt user to choose one of two. while (s < -1 | | s == 0 | | s > 1 | | isnan(s) | | fix(s) ~= s) disp('Only the integers +1, -1 are accepted.'); s = input('Pick either s = +1 or s = -1: '); end
 
 81
 
@@ -192,7 +192,7 @@ SOEE5821M
 
 100 101 102 103 104
 
-% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton', ... 'string', 'Save', 'CallBack', @SaveFigure);
+% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton',... 'string', 'Save', 'CallBack', @SaveFigure);
 
 106 107
 
@@ -212,7 +212,7 @@ SOEE5821M
 
 129 130 131 132 133 134
 
-% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton', ... 'string', 'Save', 'CallBack', @SaveFigure);
+% Close menubar to stop user from altering settings. set(gcf, 'menubar', 'none', 'numbertitle', 'off') % Allow user to save figure by placing a save 'pushbutton' in the lower % left corner. save = uicontrol('position', [10 10 40 40], 'style', 'pushbutton',... 'string', 'Save', 'CallBack', @SaveFigure);
 
 136
 
@@ -266,7 +266,7 @@ for n = 1:nIterations - 1 % 1. For xn and s satisfying a range of conditions the
 
 45 46 47
 
-if ( s == 1 && -1 <= xn(n) && xn(n) <= xs(k) ) % See 1. xn(n + 1) = xn(n) + 2*mu(k)*(1 - d);
+if (s == 1 && -1 <= xn(n) && xn(n) <= xs(k)) % See 1. xn(n + 1) = xn(n) + 2*mu(k)*(1 - d);
 
 49 50
 
@@ -274,7 +274,7 @@ if ( s == 1 && -1 <= xn(n) && xn(n) <= xs(k) ) % See 1. xn(n + 1) = xn(n) + 2*mu
 
 52 53 54 55 56
 
-elseif ( s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) - ... mu(k) ) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) + 2*mu(k)*(d - ... mu(k) + d*mu(k))/(mu(k) - 1);
+elseif (s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) -... mu(k)) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) + 2*mu(k)*(d -... mu(k) + d*mu(k))/(mu(k) - 1);
 
 58 59
 
@@ -282,7 +282,7 @@ elseif ( s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) - ... mu(k) ) % See 1.
 
 61 62 63 64
 
-elseif ( s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1 ) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) - 2*mu(k)*(1 - d)... + 2*mu(k)/(1 + mu(k));
+elseif (s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) - 2*mu(k)*(1 - d)... + 2*mu(k)/(1 + mu(k));
 
 66 67
 
@@ -290,7 +290,7 @@ elseif ( s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1 ) % See 1. xn(n + 
 
 69 70 71
 
-elseif ( s == -1 && -xs(k) <= xn(n) && xn(n) <= 1 ) % See 1. xn(n + 1) = xn(n) - 2*mu(k)*(1 - d);
+elseif (s == -1 && -xs(k) <= xn(n) && xn(n) <= 1) % See 1. xn(n + 1) = xn(n) - 2*mu(k)*(1 - d);
 
 73 74
 
@@ -298,7 +298,7 @@ elseif ( s == -1 && -xs(k) <= xn(n) && xn(n) <= 1 ) % See 1. xn(n + 1) = xn(n) -
 
 76 77 78 79 80
 
-elseif ( s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) < ... -xs(k) ) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) - 2*mu(k)*(d - ... mu(k) + d*mu(k))/(mu(k) - 1);
+elseif (s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) <... -xs(k)) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) - 2*mu(k)*(d -... mu(k) + d*mu(k))/(mu(k) - 1);
 
 82 83
 
@@ -308,7 +308,7 @@ elseif ( s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) < ... -xs(k) ) % See
 
 SOEE5821M
 
-mu(k) ) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d) ... - 2*mu(k)/(1 + mu(k));
+mu(k)) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d)... - 2*mu(k)/(1 + mu(k));
 
 87 88 89 90
 
@@ -356,7 +356,7 @@ Lyapunov exponent function
 
 39 40 41
 
-if ( s == 1 && -1 <= xn(n) && xn(n) <= xs(k) ) % See 1. xn(n + 1) = xn(n) + 2*mu(k)*(1 - d);
+if (s == 1 && -1 <= xn(n) && xn(n) <= xs(k)) % See 1. xn(n + 1) = xn(n) + 2*mu(k)*(1 - d);
 
 43
 
@@ -364,7 +364,7 @@ if ( s == 1 && -1 <= xn(n) && xn(n) <= xs(k) ) % See 1. xn(n + 1) = xn(n) + 2*mu
 
 SOEE5821M
 
-## sum = sum + log(abs( 1 ));
+## sum = sum + log(abs(1));
 
 46 47
 
@@ -372,11 +372,11 @@ SOEE5821M
 
 49 50 51 52 53
 
-elseif ( s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) - ... mu(k) ) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) + 2*mu(k)*(d - ... mu(k) + d*mu(k))/(mu(k) - 1);
+elseif (s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) -... mu(k)) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) + 2*mu(k)*(d -... mu(k) + d*mu(k))/(mu(k) - 1);
 
 55 56
 
-% Calculate the sum if this step is satisfied. sum = sum + log(abs( (1 + mu(k))/(1 - mu(k)) ));
+% Calculate the sum if this step is satisfied. sum = sum + log(abs((1 + mu(k))/(1 - mu(k))));
 
 58 59
 
@@ -384,11 +384,11 @@ elseif ( s == 1 && xs(k) < xn(n) && xn(n) < d*(1 + mu(k)) - ... mu(k) ) % See 1.
 
 61 62 63 64
 
-elseif ( s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1 ) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) - 2*mu(k)*(1 - d)... + 2*mu(k)/(1 + mu(k));
+elseif (s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) - 2*mu(k)*(1 - d)... + 2*mu(k)/(1 + mu(k));
 
 66 67
 
-% Calculate the sum if this step is satisfied. sum = sum + log(abs( (1 - mu(k))/(1 + mu(k)) ));
+% Calculate the sum if this step is satisfied. sum = sum + log(abs((1 - mu(k))/(1 + mu(k))));
 
 69 70
 
@@ -396,11 +396,11 @@ elseif ( s == 1 && d*(1 + mu(k)) - mu(k) < xn(n) && xn(n) < 1 ) % See 1. xn(n + 
 
 72 73 74
 
-elseif ( s == -1 && -xs(k) <= xn(n) && xn(n) <= 1 ) % See 1. xn(n + 1) = xn(n) - 2*mu(k)*(1 - d);
+elseif (s == -1 && -xs(k) <= xn(n) && xn(n) <= 1) % See 1. xn(n + 1) = xn(n) - 2*mu(k)*(1 - d);
 
 76 77
 
-% Calculate the sum if this step is satisfied. sum = sum + log(abs( 1 ));
+% Calculate the sum if this step is satisfied. sum = sum + log(abs(1));
 
 79 80
 
@@ -408,11 +408,11 @@ elseif ( s == -1 && -xs(k) <= xn(n) && xn(n) <= 1 ) % See 1. xn(n + 1) = xn(n) -
 
 82 83 84 85 86
 
-elseif ( s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) ... < -xs(k) ) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) - 2*mu(k)*(d - ... mu(k) + d*mu(k))/(mu(k) - 1);
+elseif (s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n)... < -xs(k)) % See 1. xn(n + 1) = (1 + mu(k))*xn(n)/(1 - mu(k)) - 2*mu(k)*(d -... mu(k) + d*mu(k))/(mu(k) - 1);
 
 88 89
 
-% Calculate the sum if this step is satisfied. sum = sum + log(abs( (1 + mu(k))/(1 - mu(k)) ));
+% Calculate the sum if this step is satisfied. sum = sum + log(abs((1 + mu(k))/(1 - mu(k))));
 
 91 92
 
@@ -420,11 +420,11 @@ elseif ( s == -1 && -d*(1 + mu(k)) + mu(k) < xn(n) && xn(n) ... < -xs(k) ) % See
 
 94 95 96 97 98
 
-elseif ( s == -1 && -1 < xn(n) && xn(n) < -d*(1 + mu(k)) + ... mu(k) ) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d)... - 2*mu(k)/(1 + mu(k));
+elseif (s == -1 && -1 < xn(n) && xn(n) < -d*(1 + mu(k)) +... mu(k)) % See 1. xn(n + 1) = (1 - mu(k))*xn(n)/(1 + mu(k)) + 2*mu(k)*(1 - d)... - 2*mu(k)/(1 + mu(k));
 
 100 101
 
-% Calculate the sum if this step is satisfied. sum = sum + log(abs( (1 - mu(k))/(1 + mu(k)) ));
+% Calculate the sum if this step is satisfied. sum = sum + log(abs((1 - mu(k))/(1 + mu(k))));
 
 103 104 105 106 107 108
 
@@ -440,7 +440,7 @@ A.4 1 2 3 4 5 6 7 8 9 10 11 12
 
 ## Save figure function
 
-% This function will allow the user to save a figure in the programs UI in % the figure window. % ----------------------------------------------------------------------- % function SaveFigure(~, ~) % Promt user to name the figure. FigNameInput = input('Enter filename to save: ', 's'); % Format the name into string. name = sprintf('%s.png', FigNameInput); % ... and save it as a png. saveas(gcf, name, 'png') % Inform user that the figure has been saved and start new line. fprintf('Figure saved in working directory\n') end
+% This function will allow the user to save a figure in the programs UI in % the figure window. % ----------------------------------------------------------------------- % function SaveFigure(~, ~) % Promt user to name the figure. FigNameInput = input('Enter filename to save: ', 's'); % Format the name into string. name = sprintf('%s.png', FigNameInput); %... and save it as a png. saveas(gcf, name, 'png') % Inform user that the figure has been saved and start new line. fprintf('Figure saved in working directory\n') end
 
 B
 
