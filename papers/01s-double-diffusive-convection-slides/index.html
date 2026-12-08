@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Linear Stability of Rotating Double-Diffusive Convection (Slides) — Waqas Rasul</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-slug="01s-double-diffusive-convection-slides" data-path="papers/01s-double-diffusive-convection-slides/index.html">
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" id="present-toggle" type="button">Present</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<div class="layout">
+<details class="toc" open><summary>Contents</summary><ol><li class="l3"><a href="#overview">Overview</a></li><li class="l3"><a href="#introduction">Introduction</a></li><li class="l3"><a href="#rotating-ddc">Rotating DDC</a></li><li class="l3"><a href="#equations-and-parameters">Equations and parameters</a></li><li class="l3"><a href="#stability-analysis">Stability analysis</a></li><li class="l3"><a href="#pr-dependence">\(Pr\) dependence</a></li><li class="l3"><a href="#summary">Summary</a></li><li class="l3"><a href="#references">References</a></li><li class="l2"><a href="#references-2">References</a></li></ol></details>
+<main>
+<div class="kicker">Presentation</div>
+<h1 class="title">Linear Stability of Rotating Double-Diffusive Convection (Slides)</h1>
+<p class="byline">Waqas Rasul</p>
+
+<article id="paper-body" class="slides"><!--ARTICLE-START-->
+<section class="unnumbered slide" id="overview">
+<h3 class="unnumbered" id="overview">Overview</h3>
+<ul>
+<li><p>Discussing some of the results from project.</p></li>
+<li><p>Description of important equations and parameters.</p></li>
+<li><p>How changes to these parameters affects the stability properties of RDDC.</p></li>
+</ul>
+</section>
+<section class="unnumbered slide" id="introduction">
+<h3 class="unnumbered" id="introduction">Introduction</h3>
+<div class="block">
+<p><strong>What is Double-Diffusive Convection (DDC)?</strong></p>
+<ul>
+<li><p>Convection that occurs within multi-component fluid.</p></li>
+<li><p>Earliest recordings date back to <span>[</span><a href="#ref-jevons_1857">1</a>, <a href="#ref-mason_1923">2</a>, <a href="#ref-stommel_arnold_duncan_1956">3</a><span>]</span>.</p></li>
+<li><p><span>[</span><a href="#ref-stern_1960">4</a><span>]</span> first explained the physical mechanisms which laid the foundations.</p></li>
+</ul>
+</div>
+<div class="block">
+<p><strong>Application</strong></p>
+<ul>
+<li><p>Gas giants and stellar interior.</p>
+<ul>
+<li><p>Outside the helium-rich core of stars, where lighter hydrogen predominates.</p></li>
+<li><p>Helium is transported upwards by double diffusive convection.</p></li>
+<li><p>Recent works <span>[</span><a href="#ref-Moll_2016">5</a><span>]</span> <span>[</span><a href="#ref-Sengupta_2018">6</a><span>]</span>.</p></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<div class="slide">
+<figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-salt-fingers.jpeg"/>
+<figcaption>Salt finger experiment <span>[</span><a href="#ref-huppert_turner_1981">7</a><span>]</span>.</figcaption>
+</figure>
+</div>
+<section class="unnumbered slide" id="rotating-ddc">
+<h3 class="unnumbered" id="rotating-ddc">Rotating DDC</h3>
+<ul>
+<li><p>Why is Rotation important?</p>
+<ul>
+<li><p>Growth rate of salt-fingers</p></li>
+</ul></li>
+<li><p>Project focuses on stability properties of RDDC.</p>
+<ul>
+<li><p>How does the onset of instability respond to changes in certain parameters.</p></li>
+</ul></li>
+</ul>
+</section>
+<section class="unnumbered slide" id="equations-and-parameters">
+<h3 class="unnumbered" id="equations-and-parameters">Equations and parameters</h3>
+<ul>
+<li><p>Vertical vorticity and momentum <span class="math display">\[\begin{gathered}
+            \frac{1}{Pr}\frac{\partial \zeta}{\partial t}=\nabla^2\zeta +\sqrt{Ta}\frac{\partial w}{\partial z},\\
+            \frac{1}{Pr}\frac{\partial}{\partial t}\nabla^2 w=Ra\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2 }{\partial y^2}\right)\theta-Rs\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\right)\Sigma+\nabla^4 w-\sqrt{Ta}\frac{\partial\zeta}{\partial z},
+        
+\end{gathered}\]</span></p></li>
+<li><p>Temperature (<span class="math inline">\(\theta\)</span>) and salt (<span class="math inline">\(\Sigma\)</span>) governed by equations for energy conservation. <span class="math display">\[\begin{aligned}
+                Ra &amp;= \frac{g\alpha \Delta \theta d^3}{\kappa_T \nu}, &amp; Rs &amp;= \frac{g \beta \Delta \Sigma d^3}{\kappa_T\nu}, &amp; Ta &amp;= \frac{4 d^4 \Omega^2}{\nu^2},\\ Pr&amp;= \frac{\nu}{\kappa_T}, &amp;\tau&amp;=\frac{\kappa_s}{\kappa_T}.
+            \end{aligned}\]</span></p></li>
+<li><p>Free boundary conditions.</p></li>
+</ul>
+</section>
+<section class="unnumbered slide" id="stability-analysis">
+<h3 class="unnumbered" id="stability-analysis">Stability analysis</h3>
+<ul>
+<li><p>Substituting a solution in governing equations which satisfies free boundary conditions.</p></li>
+<li><p>Quartic governed by parameters in is given by <span class="math display">\[\begin{aligned}
+            p^4+a_3p^3+a_2p^2+a_1p+a_0=0.
+        
+\end{aligned}\]</span></p></li>
+<li><p>Stationary and oscillatory solutions defined by</p>
+<ul>
+<li><p><span class="math inline">\(p=0\)</span> and <span class="math inline">\(p=\pm i\sigma\)</span>.</p></li>
+</ul></li>
+</ul>
+</section>
+<div class="slide">
+<ul>
+<li><p>Stationary (<span class="math inline">\(p=0\)</span>) convection governed by <span class="math display">\[\begin{aligned}
+            Ra=\frac{1}{k_{H}^2}\left[(k_{H}^2+\pi^2)^3 +\pi^2 Ta\right]+\frac{Rs}{\tau}.
+        
+\end{aligned}\]</span></p>
+<ul>
+<li><p><span class="math inline">\(k_H\)</span> is the horizontal wavenumber.</p></li>
+</ul></li>
+<li><p>Oscillatory (<span class="math inline">\(p=i\sigma\)</span>) convection given by <span class="math display">\[\begin{aligned}
+            a_{1}^2-a_3a_2a_1+a_{3}^2a_0=0.
+        
+\end{aligned}\]</span> This gives <span class="math display">\[\begin{aligned}
+            r_2Ra^2 - r_1Ra + r_0 = 0. 
+        
+\end{aligned}\]</span></p></li>
+</ul>
+</div>
+<div class="slide">
+<div class="columns">
+<ul>
+<li><p><span class="math inline">\(Ra_c\)</span> is the minimum <span class="math inline">\(Ra\)</span> for which instability will manifest.</p></li>
+</ul><figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_0.png"/>
+<figcaption>Plot of <span class="math inline">\(Ra\)</span> against wavenumbers for <span class="math inline">\(Rs=0\)</span> and <span class="math inline">\(Ta\)</span> from 0 to <span class="math inline">\(10^6\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="slide">
+<div class="columns">
+<figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-0.png" style="width:95.0%"/>
+<figcaption>Plot of <span class="math inline">\(\log Ra_c\)</span> against <span class="math inline">\(\log Ta\)</span> for <span class="math inline">\(Ta=0\)</span> to <span class="math inline">\(Ta=10^{13}\)</span> and <span class="math inline">\(Rs=0\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
+</figure><figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_kh_rs-0.png" style="width:95.0%"/>
+<figcaption>Plot of <span class="math inline">\(k_{H_c}\)</span> against <span class="math inline">\(\log Ta\)</span> for for <span class="math inline">\(Ta=0\)</span> to <span class="math inline">\(Ta=10^{13}\)</span> and <span class="math inline">\(Rs=0\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="slide">
+<div class="columns">
+<figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-2000.png" style="width:95.0%"/>
+<figcaption>Plot of <span class="math inline">\(\log(Ra_c)\)</span> against <span class="math inline">\(\log{Ta}\)</span> for <span class="math inline">\(Rs=2000\)</span>.</figcaption>
+</figure><figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_1000.png" style="width:95.0%"/>
+<figcaption>Plot of wavenumber against Ra.</figcaption>
+</figure>
+</div>
+<ul>
+<li><p>For <span class="math inline">\(Pr=0.025\)</span> and <span class="math inline">\(\tau=0.1\)</span>, as <span class="math inline">\(Ta\to\infty\)</span>, the critical values for stationary and oscillatory convection are given as <span class="math display">\[\begin{aligned}
+            Ra_c&amp;=4.0373\times10^9 \text{ and } k_{H_{\text{c}}}=191.5,\\
+            Ra_o&amp;=5.8713\times10^7 \text{ and } k_{H_{\text{c}}}=55.535.
+        
+\end{aligned}\]</span></p></li>
+</ul>
+</div>
+<section class="unnumbered slide" id="pr-dependence">
+<h3 class="unnumbered" id="pr-dependence"><span class="math inline">\(Pr\)</span> dependence</h3>
+<div class="columns">
+<ul>
+<li><p>Must determine <span class="math inline">\(Pr\)</span> for which critical <span class="math inline">\(Ra\)</span> is equal.</p></li>
+</ul><figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_0_ta_1e4_legend.png" style="width:90.0%"/>
+<figcaption><span class="math inline">\(Pr=0.51186\)</span> defines solutions where the critical Rayleigh values are equal.</figcaption>
+</figure>
+</div>
+</section>
+<div class="slide">
+<figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e4_legend.png" style="width:70.0%"/>
+<figcaption>The onset of instability for these values of <span class="math inline">\(Pr\)</span> is always oscillatory.</figcaption>
+</figure>
+</div>
+<div class="slide">
+<div class="columns">
+<ul>
+<li><p>As <span class="math inline">\(Ta\to \infty\)</span>, <span class="math inline">\(Ra_c\to Ra_o\)</span> for <span class="math display">\[\begin{aligned}
+                Pr\approx 0.67659 .
+            
+\end{aligned}\]</span></p></li>
+</ul><figure>
+<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e13_legend.png"/>
+<figcaption>As <span class="math inline">\(Ta \to \infty\)</span> the critical <span class="math inline">\(Pr\)</span> is defined well by .</figcaption>
+</figure>
+</div>
+</div>
+<section class="unnumbered slide" id="summary">
+<h3 class="unnumbered" id="summary">Summary</h3>
+<div class="block">
+<p><strong>Main points</strong></p>
+<ul>
+<li><p>When Taylor number is small, instability sets in as stationary convection.</p></li>
+<li><p>As Taylor becomes very large, rotation affects are dominant.</p>
+<ul>
+<li><p>Instability sets in as oscillatory convection.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(Pr\)</span> number affects on the onset of instability.</p></li>
+</ul>
+</div>
+<div class="block">
+<p><strong>Future work</strong></p>
+<ul>
+<li><p>Exploring other BCs, for example two rigid or combination of rigid and free.</p></li>
+<li><p>Further exploring parameter space.</p></li>
+</ul>
+</div>
+</section>
+<section class="unnumbered slide" id="references">
+<h3 class="unnumbered" id="references">References</h3>
+<section class="references"><h2 id="references-2">References</h2><ol><li id="ref-jevons_1857">Jevons, W. S. (1857). II. On the cirrous form of cloud. <em>The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science</em>, 14(90), 22-35. Taylor &amp; Francis.</li>
+<li id="ref-mason_1923">Mendenhall, C. E. &amp; Mason, M. (1923). The stratified subsidence of fine particles. <em>Proc. Nat. Acad. Sci. U.S.A.</em>, 9, 199-202.</li>
+<li id="ref-stommel_arnold_duncan_1956">Stommel, H., Arons, A. B. &amp; Blanchard, D. (1956). An oceanographical curiosity: The perpetual salt fountain. <em>Deep Sea Research (1953)</em>, 3(2), 152-153.</li>
+<li id="ref-stern_1960">Stern, M. E. (1960). The “salt-fountain” and thermohaline convection. <em>Tellus</em>, 12(2), 172-175.</li>
+<li id="ref-Moll_2016">Moll, R. &amp; Garaud, P. (2016). The effect of rotation on oscillatory double-diffusive convection (semiconvection). <em>The Astrophysical Journal</em>, 834(1), 44. American Astronomical Society.</li>
+<li id="ref-Sengupta_2018">Sengupta, S. &amp; Garaud, P. (2018). The effect of rotation on fingering convection in stellar interiors. <em>The Astrophysical Journal</em>, 862(2), 136. American Astronomical Society.</li>
+<li id="ref-huppert_turner_1981">Huppert, H. E. &amp; Turner, J. S. (1981). Double-diffusive convection. <em>Journal of Fluid Mechanics</em>, 106, 299-329. Cambridge University Press.</li></ol></section>
+</section>
+<div class="slide">
+<p><em>Thank you for listening.<br/>
+Questions?</em></p>
+</div>
+
+<!--ARTICLE-END--></article>
+<script>window.__ARTICLE_SOURCE=document.getElementById('paper-body').innerHTML.replace(/<!--ARTICLE-(START|END)-->/g,'').replace(/^\n|\n$/g,'');</script>
+<aside class="companions"><h2>Companion material</h2><ul><li><a href="../01-rotating-double-diffusive-convection/index.html">Full paper</a></li></ul></aside><aside class="related" id="related"></aside>
+</main>
+</div>
+<div class="pager"><button class="btn" id="pager-prev" type="button">&larr;</button><span id="pager-count"></span><button class="btn" id="pager-next" type="button">&rarr;</button></div>
+<footer class="site">&copy; Waqas Rasul</footer>
+<script src="../../assets/paper.js"></script>
+<script src="../../assets/admin.js"></script>
+</body>
+</html>

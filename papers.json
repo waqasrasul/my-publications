@@ -1,0 +1,65 @@
+[
+ {
+  "slug": "01-rotating-double-diffusive-convection",
+  "title": "Linear Stability Analysis of Rotating Double-Diffusive Convection",
+  "kind": "paper",
+  "summary": "Stationary and oscillatory onset, with Taylor, Rayleigh and salinity Rayleigh stability boundaries.",
+  "figures": 11
+ },
+ {
+  "slug": "01s-double-diffusive-convection-slides",
+  "title": "Linear Stability of Rotating Double-Diffusive Convection (Slides)",
+  "kind": "slides",
+  "summary": "",
+  "figures": 9
+ },
+ {
+  "slug": "02-internal-wave-attractors",
+  "title": "Internal Wave Attractors",
+  "kind": "paper",
+  "summary": "Theory and ray-tracing: the Poincaré billiard map, Lyapunov exponents, and reflections in a confined stratified basin.",
+  "figures": 12
+ },
+ {
+  "slug": "02b-modelling-internal-wave-attractors",
+  "title": "Modelling Internal Wave Attractors",
+  "kind": "paper",
+  "summary": "Numerical modelling of internal wave attractors: bifurcations, Poincaré sections and Lyapunov analysis.",
+  "figures": 8
+ },
+ {
+  "slug": "02s-internal-wave-attractors-slides",
+  "title": "Internal Wave Attractors (Slides)",
+  "kind": "slides",
+  "summary": "Applications include understanding oscillations in the Earth’s liquid core and the stability of a spinning spacecraft [ 1 ] .",
+  "figures": 7
+ },
+ {
+  "slug": "03-thermohaline-circulation",
+  "title": "Numerical Modelling of the Thermohaline Circulation",
+  "kind": "paper",
+  "summary": "Stommel two-box hysteresis and meridional overturning circulation modelling.",
+  "figures": 19
+ },
+ {
+  "slug": "04-quantum-cryptography",
+  "title": "Quantum Computation and Cryptography",
+  "kind": "paper",
+  "summary": "Quantum computing foundations, Shor’s algorithm, quantum key distribution and security analysis.",
+  "figures": 13
+ },
+ {
+  "slug": "10-tsunami-source-propagation-dispersion",
+  "title": "The Source, Propagation and Dispersion of Tsunamis",
+  "kind": "paper",
+  "summary": "Literature review of tsunami generation, shallow-water propagation, dispersion and historic events.",
+  "figures": 6
+ },
+ {
+  "slug": "11-hurricane-katrina-case-study",
+  "title": "An Investigation of Hurricane Katrina Using the Betts–Miller and Kain–Fritsch Convection Schemes",
+  "kind": "paper",
+  "summary": "A numerical case study of Hurricane Katrina comparing two convection parameterisation schemes (revision in progress).",
+  "figures": 23
+ }
+]

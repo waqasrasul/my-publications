@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An Investigation of Hurricane Katrina Using the Betts–Miller and Kain–Fritsch Convection Schemes — Waqas Rasul</title>
+<meta name="description" content="A hurricane is defined as a large, tropical cyclone that forms due to warm, moist conditions in the air, appearing in the Atlantic and Pacific Oceans where the waters are warm.">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-slug="11-hurricane-katrina-case-study" data-path="papers/11-hurricane-katrina-case-study/index.html">
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<div class="layout">
+<details class="toc" open><summary>Contents</summary><ol><li class="l2"><a href="#intro">1 Introduction</a></li><li class="l2"><a href="#num2-method">2 Method</a></li><li class="l2"><a href="#result">3 Results</a></li><li class="l2"><a href="#analysis">4 Analysis</a></li><li class="l2"><a href="#num5-conclusion">5 Conclusion</a></li><li class="l2"><a href="#bibliography">Bibliography</a></li></ol></details>
+<main>
+<div class="kicker">Applied Mathematics &amp; Modelling</div>
+<h1 class="title">An Investigation of Hurricane Katrina Using the Betts–Miller and Kain–Fritsch Convection Schemes</h1>
+<p class="byline">Waqas Rasul</p>
+<div class="abstract"><span class="label">Note</span><p>This case study is being rebuilt around an updated modelling workflow. The figures below are from the original simulation runs.</p></div>
+<article id="paper-body" class="paper-body"><!--ARTICLE-START-->
+<h2 id="intro"><span class="sec-num">1</span>Introduction</h2>
+<p>A hurricane is defined as a large, tropical cyclone that forms due to warm, moist conditions in the air, appearing in the Atlantic and Pacific Oceans where the waters are warm. In other regions of the planet hurricanes are known as cyclones and typhoons, but their emergence is all the same. To be described as a hurricane it must have maximum sustained winds <span class="math inline">\(v_{10m}\)</span> greater than <span class="math inline">\(33ms^-1\)</span>. Its development consists of 5 stages (Teachertech.rice.edu, 2017).</p>
+<ol>
+<li><p>Tropical disturbance</p>
+<ul>
+<li><p>Large convection which is approximately between <span class="math inline">\(200-600km\)</span> and greater than <span class="math inline">\(24\)</span> hours.</p></li>
+</ul></li>
+<li><p>Tropical depression.</p>
+<ul>
+<li><p>Sustained winds around <span class="math inline">\(10ms^{-s}\leq v_{10m}\leq17ms^{-1}\)</span></p></li>
+</ul></li>
+<li><p>Tropical storm.</p>
+<ul>
+<li><p>Strong, intense circulation, and centred convection.</p></li>
+<li><p>Sustained winds <span class="math inline">\(17ms^{-1}\leq v_{10m}\leq 33ms^{-1}\)</span></p></li>
+</ul></li>
+<li><p>Hurricane.</p>
+<ul>
+<li><p>Very strong, sustained winds <span class="math inline">\(v_{10m}\geq 33ms^{-1}\)</span></p></li>
+<li><p>Fastest wind speed, and greatest precipitation occurring at the eye wall.</p></li>
+</ul></li>
+</ol>
+<p>Hurricanes consists of an eye, eyewall, and rain bands. In the eye, precipitation and wind speeds are light, compared to the eyewall where we see heavy rainfall and fast wind speeds. Rainbands are made up of precipitating clouds such as stratiform and convective. Hurricanes will slowly start to dissipate when it reaches land as it will no longer have warm waters to drive it.</p>
+<figure id="kat">
+<div class="center">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-hurricanekat.png" style="width:45.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 1.</strong> Satellite image of hurricane Katrina (2005) over the Mexican Gulf.<br/>
+(https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=15395, 2017)</figcaption>
+</figure>
+<h2 id="num2-method"><span class="sec-num">2</span>Method</h2>
+<p>NWP is a model that makes use of equations from physics such as momentum, continuity, thermodynamics and moisture which predict wind, pressure, temperature and humidity. When one of these predictions cannot be resolved within the model due to subgrid-scale processes we need to make use of model parameterisations which simplifies the process (Glossary.ametsoc.org, 2017). Due to computational power, it is suitable to paramterise the most complex processes which we take to be turbulence, radiative transfer, atmospheric exchange, microphysics and convection.</p>
+<p>Section <a href="#result">3</a> investigates hurricane Katrina on 29/08/2005 at 1pm UTC using the NCAR command language (NCL) and the Betts-Miller Janjic (BMJ) convective parameterisation. For this report we will mainly analyse convection and microphysics processes and within section <a href="#analysis">4</a> we will compare with the Kain-Fritsch scheme (KF). In both sections, <a href="#result">3</a> and <a href="#analysis">4</a> the Morrison 2-moment scheme is used for microphysics.</p>
+<h2 id="result"><span class="sec-num">3</span>Results</h2>
+<figure id="mwspd">
+<figure id="mslp">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-question1.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 2(b).</strong> </figcaption>
+</figure>
+<figure id="mwspd">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-question2.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 2(b).</strong> </figcaption>
+</figure>
+<figcaption>Figure <a href="#mslp">2(a)</a> and <a href="#mwspd">2(b)</a> shows the minimum sea level pressure and maximum surface wind speeds of hurricane Katrina where sea level pressure is measured in hPa and wind speeds in <span class="math inline">\(ms^{-1}\)</span>.</figcaption>
+</figure>
+<p>Figure <a href="#mslp">2(a)</a> and <a href="#mwspd">2(b)</a> show the minimum sea level pressures and maximum surface wind speed measured at hour time-intervals over a 2 day period starting from 28/08/2005 at 6am UTC and ending 30/08/2005 at 12am. We can see the minimum sea level pressure decreasing from approximately <span class="math inline">\(962hPa\)</span> at 6am and decreasing constantly up until the minimum surface pressure of <span class="math inline">\(943.5682hPa\)</span> on 29/08/2005 at 5pm. Figure <a href="#mwspd">2(b)</a> shows a steady change in wind surface speeds over time with maximum speeds occurring on the second day at 1pm with recorded speeds of <span class="math inline">\(69.38717ms^{-1}\)</span>.</p>
+<p>Figures <a href="#vertical">3</a>–<a href="#humidity">7</a> are vertical cross sections taken through the centre of the hurricane. Using the simulation of hurricane Katrina it had been determined that the best time for which the hurricane was strong and symmetrical would be 1pm on 29/08/2005. By strong we mean that the hurricane demonstrated great wind speeds.</p>
+<figure id="vertical">
+<div class="center">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_verticalvelocity.png" style="width:65.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 3.</strong> Vertical velocity through the centre of the hurricane in <span class="math inline">\(ms^{-1}\)</span>.</figcaption>
+</figure>
+<p>Figure <a href="#vertical">3</a> shows the upward, vertical direction of wind speed in <span class="math inline">\(ms^{-1}\)</span> where the right side of the eyewall region is clearly visible with speeds of <span class="math inline">\(0.6ms^{-1}\)</span> to <span class="math inline">\(1.4ms^{-1}\)</span> and a negative wind speed in the eye of the hurricane of around <span class="math inline">\(-0.2ms^{-1}\)</span>. Ascent occurs by deep convection about the eyewalls when winds push warm air from low regions to higher. This process is elaborated through Figure <a href="#potential">6</a> which implies potential temperature increasing higher in the atmosphere (Vaughan, 2017). At heights around <span class="math inline">\(900m\)</span> precipitation is also greatest as can be seen in Figure <a href="#precip">4(c)</a>.</p>
+<p>The plots (Figures <a href="#liquid">4(a)</a>–<a href="#precip">4(c)</a>) are taken at lower pressure levels as we can expect these clouds to form in higher altitudes and can see the location of both the eye and eye wall. In the middle of the ice clouds we expect the eye, and on either side of this we see formations indicating the eye walls. On the left side of the eye wall, ice mixing ratio is around <span class="math inline">\(0.2g/kg\)</span>.</p>
+<p>The total amount of precipitation within the atmosphere, as depicted in figure <a href="#precip">4(c)</a> has been calculated using the combination of graupel, rainfall and snow. Hail had be excluded as there were no measurements.. Within the eye there is approximately no precipitation, with the eye walls showing greater amounts as pressure decreases and more amounts of precipitation reside on the right side.</p>
+<figure id="cloudd">
+<figure id="liquid">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_cloudliquid.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 4(c).</strong> </figcaption>
+</figure>
+<figure id="ice">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_cloudice.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 4(b).</strong> </figcaption>
+</figure>
+<div class="center">
+<figure id="precip">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_precipitation.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 4(c).</strong> </figcaption>
+</figure>
+</div>
+<figcaption><a href="#liquid">4(a)</a>–<a href="#precip">4(c)</a> show cloud liquid, ice and total precipitation in <span class="math inline">\(g/kg\)</span>.</figcaption>
+</figure>
+<p>Figure <a href="#radial">5</a> is the radial velocity plot where one can see that at higher pressure levels between <span class="math inline">\(750hPa\)</span> and <span class="math inline">\(100hPa\)</span> the hurricane shows an anti-clockwise motion which implies cyclonic flow due to negative radial velocity ranging from <span class="math inline">\(-8ms^{-1}\)</span> to roughly <span class="math inline">\(-30ms^{-1}\)</span>. At lower pressure levels below <span class="math inline">\(390hPa\)</span> the hurricane shows signs of anti-cyclonic flow, meaning it spins in the clockwise direction. This is due to the Coriolis and centrifugal forces, which in a hurricane are balanced with the pressure gradient force as winds move from areas of high pressure to low pressure on the right (Anthes and Hoke, 1975). The opposite is true for tropical cyclones appearing in the southern hemisphere.</p>
+<figure id="radial">
+<div class="center">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_radial.png" style="width:65.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 5.</strong> Radial velocity in <span class="math inline">\(ms^{-1}\)</span>.</figcaption>
+</figure>
+<p>Figure <a href="#potential">6</a> shows that potential temperature around the eye to be greater than the eye wall. At lower heights of around <span class="math inline">\(900hPA\)</span> potential temperature is around <span class="math inline">\(300K\)</span> at the eye walls, whilst compared to the eye potential temperature is approximately <span class="math inline">\(300K\)</span>. Observing the potential temperature at lows show increases in the eye to around <span class="math inline">\(360K\)</span> compared to <span class="math inline">\(350K\)</span> at the eyewall.</p>
+<figure id="potential">
+<div class="center">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_potentialtemp.png" style="width:60.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 6.</strong> Potential temperature through centre in degrees <span class="math inline">\(K\)</span>.</figcaption>
+</figure>
+<p>From figure <a href="#humidity">7</a> the eye wall regions show great levels of humidity of 100% between pressure levels of <span class="math inline">\(890hPa\)</span> and <span class="math inline">\(390hPa\)</span>. The eye shows a dramatic difference in humidity at the walls. Between <span class="math inline">\(890hPa\)</span> and <span class="math inline">\(390hPa\)</span> the eye shows humidity of about 50%-60% and then shows another great decrease in lower pressure levels falling to 10% at <span class="math inline">\(240hPa\)</span>.</p>
+<figure id="humidity">
+<div class="center">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_humidity.png" style="width:65.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 7.</strong> Cross section of humidity levels from 0%-100%.</figcaption>
+</figure>
+<p>Figure <a href="#strat">8(a)</a> depicts areas in which we expect Stratiform cloud to form. We can see cloud liquid content in <span class="math inline">\(g/kg\)</span>, concentrated around the eye wall, is about <span class="math inline">\(0.6g/kg\)</span>. In this region, vertical wind speed is less than <span class="math inline">\(1ms^{-1}\)</span>. Figure <a href="#cirri">8(b)</a> shows the formation of Cirriform cloud with ice mixing ratio concentrated around <span class="math inline">\(0.2g/kg\)</span> around the right side of the eyewall and less than <span class="math inline">\(0.02g/kg\)</span> in the eye. Around the eyewall, vertical velocity is less than one and moving further away from the eye wall results in a gradual decrease in concentration of ice only clouds. Figure <a href="#convec">8(c)</a> is a view of the convective clouds which have been plotted using the liquid, graupel and ice-only clouds. We can see from the plot that the formation of convective cloud is greater on the left region of the wall with with convective cloud ratio highest at about <span class="math inline">\(1.6g/kg\)</span>. Around the convective clouds we see vertical wind direction between <span class="math inline">\(1ms^{-1}\)</span> and <span class="math inline">\(3ms^{-1}\)</span>.</p>
+<p>Figure <a href="#pot">9(c)</a> are plots of potential vorticity (<span class="math inline">\(PVU\)</span>) displayed on potential temperature levels plotted on low, mid and high range temperatures. At levels of <span class="math inline">\(310K\)</span> and <span class="math inline">\(330K\)</span> the differences in potential vorticity around the eye change from approximately <span class="math inline">\(10PVU\)</span> to <span class="math inline">\(9PVU\)</span> and then <span class="math inline">\(5PVU\)</span> at <span class="math inline">\(360K\)</span>. So, at higher levels of potential temperature we expect lower values of potential vorticity which mean at higher altitudes, the absolute circulation of the hurricane is small.</p>
+<figure id="convec">
+<figure id="strat">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_stratiform.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 8(c).</strong> </figcaption>
+</figure>
+<figure id="cirri">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_cirriform.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 8(b).</strong> </figcaption>
+</figure>
+<div class="center">
+<figure id="convec">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_convective.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 8(c).</strong> </figcaption>
+</figure>
+</div>
+<figcaption><a href="#strat">8(a)</a>–<a href="#convec">8(c)</a> shows plan views of Stratiform, Cirriform and Conective cloud with contour lines indicating vertical wind speed <span class="math inline">\(w&lt;1m^{-1}\)</span> for <a href="#strat">8(a)</a> and <a href="#cirri">8(b)</a> and <span class="math inline">\(w&gt;1m^{-1}\)</span> for <a href="#convec">8(c)</a>.</figcaption>
+</figure>
+<figure id="pot">
+<figure id="310">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_310.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 9(c).</strong> </figcaption>
+</figure>
+<figure id="330">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_330.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 9(b).</strong> </figcaption>
+</figure>
+<div class="center">
+<figure id="360">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_360.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 9(c).</strong> </figcaption>
+</figure>
+</div>
+<figcaption><a href="#310">9(a)</a>–<a href="#360">9(c)</a> show potential vorticity on isentropic levels of <span class="math inline">\(310K\)</span>, <span class="math inline">\(330K\)</span> and <span class="math inline">\(330K\)</span>.</figcaption>
+</figure>
+<h2 id="analysis"><span class="sec-num">4</span>Analysis</h2>
+<p>The KF scheme, like BMJ, is a convective parameterisation scheme which means it must be able to measure processes such as deep convection and precipitation. Compared with BMJ it is harder to run and considers individual updrafts which may explain why it could be a better approximation for vertical velocity (Gregory and Miller, 1989). Figure <a href="#verticalKF">10(d)</a> shows major differences compared to Figure <a href="#vertical">3</a> where both the eye and eyewalls are now visible. It shows precipitation on the left side of the eye wall, and a smaller amount of cloud water content as depicted in <a href="#precipkf">10(c)</a> and <a href="#liquidkf">10(a)</a>. Figure <a href="#potvorKFBMJ">10(d)</a> shows no change for potential vorticity in the eye which stays at <span class="math inline">\(10PVU\)</span> implying fast, absolute circulation.</p>
+<figure id="potvorKFBMJ">
+<figure id="liquidkf">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_cloudliquid_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 10(d).</strong> </figcaption>
+</figure>
+<figure id="icekf">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_cloudice_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 10(b).</strong> </figcaption>
+</figure>
+<figure id="precipkf">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_precipitation_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 10(c).</strong> </figcaption>
+</figure>
+<figure id="verticalKF">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_cross_verticalvelocity_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 10(d).</strong> </figcaption>
+</figure>
+<figcaption>Same as Figures <a href="#vertical">3</a>–<a href="#cloudd">4(c)</a> but using KF scheme.</figcaption>
+</figure>
+<figure id="potvor360">
+<figure id="potvor310">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_310_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 11(c).</strong> </figcaption>
+</figure>
+<figure id="potvor330">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_330_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 11(b).</strong> </figcaption>
+</figure>
+<div class="center">
+<figure id="potvor360">
+<img alt="" loading="lazy" src="figures/11-hurricane-katrina-case-study-wrfrun_th_potvor_360_kf.png"/>
+<figcaption aria-hidden="true"><strong class="cap-label">Figure 11(c).</strong> </figcaption>
+</figure>
+</div>
+<figcaption>Same as <a href="#pot">9(c)</a> but using KF scheme.</figcaption>
+</figure>
+<h2 id="num5-conclusion"><span class="sec-num">5</span>Conclusion</h2>
+<p>As discussed in section <a href="#intro">1</a> the models used make use of physical equations to predict variables such as humidity and wind. These equations are continuous functions and are impossible to implement on computers and must be approximated in both space and time known as discretisation. When discretising, one must take into account the error of approximation. Higher order approximations will give better approximates of the true values; but it should be noted that will likely put great strain on computational power. Certain schemes may also be stable for certain time steps known as conditionally stable whilst better schemes can be unconditionally stable. Furthermore, accuracy of schemes are limited by the ability to process calculations quickly through its computational power; as with the Met Office who posess one of the world’s most powerful supercomputers capable of this. Finally, it is vital to analyse the initial conditions used within the numerical schemes. The weather is widely known to be chaotic and small changes in the initial conditions can affect forecasts as described by chaos theory (Tsonis, 1989).</p>
+<h2 class="unnumbered" id="bibliography">Bibliography</h2>
+<p>Anthes, R. and Hoke, J. (1975). <em>The Effect of Horizontal Divergence</em> and the Latitudinal Variation of the Coriolis Parameter on the Drift of a Model Hurricane. Monthly Weather Review, 103(9), pp.757-763.</p>
+<p>Glossary.ametsoc.org. (2017). . [online] Available at: <a class="uri" href="http://glossary.ametsoc.org/wiki/Subgrid-scale_process">http://glossary.ametsoc.org/wiki/Subgrid-scale_process</a> [Accessed 1 Nov. 2017].</p>
+<p>Gregory, D. and Miller, M. (1989). <em>A numerical study of the parametrization of deep tropical convection</em>. Quarterly Journal of the Royal Meteorological Society, 115(490), pp.1209-1241.</p>
+<p><a class="uri" href="https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=15395">https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=15395</a>. (2017). [image].</p>
+<p>Teachertech.rice.edu. (2017). <em>Hurricane - The One-Eyed Monster</em>. [online] Available at: <a class="uri" href="http://teachertech.rice.edu/Participants/louviere/hurricanes/stages.html">http://teachertech.rice.edu/Participants/louviere/hurricanes/stages.html</a> [Accessed 1 Nov. 2017].</p>
+<p>Tsonis, A. (1989). <em>CHAOS AND UNPREDICTABILITY OF WEATHER</em>. Weather, 44(6), pp.258-263.</p>
+<p>Vaughan, C. (2017). . [online] <a class="uri" href="Blogs.ei.columbia.edu">Blogs.ei.columbia.edu</a>. Available at: http://blogs.ei.columbia.edu/2009/03/01/deep-thoughts-on-deep-convection/ [Accessed 22 Oct. 2017].</p>
+<p>Wallace, J. M and Hobbs P. V. (2006) 2nd ed. London: Elsevier Academic Press</p>
+<p>Weatherfaqs.org.uk. (2017). <em>International Standard Atmosphere (ISA)</em> and Pressure Settings. [online] Available at: <a class="uri" href="http://weatherfaqs.org.uk/book/export/html/174">http://weatherfaqs.org.uk/book/export/html/174</a> [Accessed 25 Oct. 2017].</p>
+
+<!--ARTICLE-END--></article>
+<script>window.__ARTICLE_SOURCE=document.getElementById('paper-body').innerHTML.replace(/<!--ARTICLE-(START|END)-->/g,'').replace(/^\n|\n$/g,'');</script>
+<aside class="related" id="related"></aside>
+</main>
+</div>
+<div class="pager"><button class="btn" id="pager-prev" type="button">&larr;</button><span id="pager-count"></span><button class="btn" id="pager-next" type="button">&rarr;</button></div>
+<footer class="site">&copy; Waqas Rasul</footer>
+<script src="../../assets/paper.js"></script>
+<script src="../../assets/admin.js"></script>
+</body>
+</html>

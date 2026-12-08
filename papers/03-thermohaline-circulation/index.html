@@ -1,17 +1,442 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>papers/03-thermohaline-circulation</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1e293b; }
-    a { color: #1d4ed8; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Numerical Modelling of the Thermohaline Circulation — Waqas Rasul</title>
+<meta name="description" content="The ocean circulates masses of water around the earth by means of internal and external forces acting on it, and we can employ mathematical modelling techniques to simulate and understand the behaviour of such a process, usually defined as a general ocean…">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
-<body>
-  <p><a href="../../index.html">&larr; Back to My Publications</a></p>
-  <h1>papers/03-thermohaline-circulation</h1>
-  <p>Document page for <strong>papers/03-thermohaline-circulation</strong>.</p>
+<body data-slug="03-thermohaline-circulation" data-path="papers/03-thermohaline-circulation/index.html">
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<div class="layout">
+<details class="toc" open><summary>Contents</summary><ol><li class="l2"><a href="#intro">1 Introduction</a></li><li class="l3"><a href="#num1-1-the-loop-model">1.1 The loop model</a></li><li class="l2"><a href="#num2-background">2 Background</a></li><li class="l3"><a href="#governing">2.1 Governing equations</a></li><li class="l3"><a href="#num2-2-non-dimensionalisation">2.2 Non-dimensionalisation</a></li><li class="l3"><a href="#num2-3-heaviside-step-function">2.3 Heaviside step function</a></li><li class="l3"><a href="#num2-4-dirac-delta-function">2.4 Dirac delta function</a></li><li class="l3"><a href="#num2-5-runge-kutta-numerical-method">2.5 Runge-Kutta numerical method</a></li><li class="l2"><a href="#nosaltforcing">3 Thermal driving</a></li><li class="l3"><a href="#FPnoforcing">3.1 Heating below cooling – Type 1 convection</a></li><li class="l4"><a href="#num3-1-1-analysis-of-fixed-point-38">3.1.1 Analysis of fixed point (38)</a></li><li class="l4"><a href="#num3-1-2-analysis-of-fixed-points-39-and-40">3.1.2 Analysis of fixed points (39) and (40)</a></li><li class="l3"><a href="#num3-2-heating-and-cooling-at-the-same-level-type-3-convection">3.2 Heating and cooling at the same level – Type 3 convection</a></li><li class="l4"><a href="#stress">3.2.1 Stress</a></li><li class="l2"><a href="#salttemprestore">4 Salt forcing and temperature restoring</a></li><li class="l3"><a href="#saltforcing">4.1 Salt forcing</a></li><li class="l3"><a href="#everything">4.2 Temperature restoring and the effects of stress</a></li><li class="l3"><a href="#num4-3-delay-in-salinity-forcing">4.3 Delay in salinity forcing</a></li><li class="l2"><a href="#num5-summary">5 Summary</a></li><li class="l2"><a href="#2ndorder">A Second-order dynamical systems</a></li><li class="l3"><a href="#nads">A.1 Fixed-point analysis</a></li><li class="l3"><a href="#bifurcations">A.2 Bifurcations</a></li><li class="l2"><a href="#references">References</a></li></ol></details>
+<main>
+<div class="kicker">Applied Mathematics &amp; Modelling</div>
+<h1 class="title">Numerical Modelling of the Thermohaline Circulation</h1>
+<p class="byline">Waqas Rasul</p>
+
+<article id="paper-body" class="paper-body"><!--ARTICLE-START-->
+<h2 id="intro"><span class="sec-num">1</span>Introduction</h2>
+<p>The ocean circulates masses of water around the earth by means of internal and external forces acting on it, and we can employ mathematical modelling techniques to simulate and understand the behaviour of such a process, usually defined as a general ocean circulation models (Ocean GCM). Typically speaking, we employ the Navier-Stokes equations in polar coordinates because the earth is a rotating sphere, and employ equations from thermodynamics to account for the various energy sources including, momentum, heat and salinity.</p>
+<p>At the surface, we have wind stresses driving the currents and the forces from gravity which drive tidal circulations widely known to be the moon <span>[</span><a href="#ref-oceanography">1</a><span>]</span>. The moon’s force is much greater than that of the sun because it’s much closer and the tidal currents, just like tides, are affected by the different phases of the moon. When the moon is at full or new phases, tidal current velocities are strong. Water density differences drive deep ocean currents caused by differences in both temperature and levels of salinity, creating horizontal and vertical flows in motion - commonly recreated in lab experiments by the mixing of two bodies of fluid, freshwater and saline creating what is known as a density current.</p>
+<p>In 1797, Benjamin Thompson, a British physicist, explained the discovery of cold currents from the poles (1751) which we now know as the thermohaline circulation (THC). Depending on the textbook you read you may come across many definitions of the THC, as detailed in, but for the general purposes of this report we define it to be the part of the ocean circulation which involves changes (flux) in surface temperature and differences in salinity <span>[</span><a href="#ref-wunch2">2</a><span>]</span>.</p>
+<p>At the centre of the of the thermohaline circulation lies the Meridional Overturning Circulation (AMOC) which carrries warm salty water to the north via the Atlantic basin where it is then cooled to make dense, fresher, water and since dense water sinks it forms into the North Atalntic Deep Water seas before travelling back south. This process contributes massively to the global climate and it is suggested that without the AMOC, the lack of heat transporting to the North would increase in the amount of sea ice and would result in the North Atlantic climate being 5 ° C colder <span>[</span><a href="#ref-oceanography">1</a><span>]</span>.</p>
+<p>The motivation for this report serves as an attempt to numerically model and understand the behaviour of the thermohaline circulation. From the most simple case of pure thermal-driven circulation, to then analysing changes in the behaviour of the circulation when we include physical factors like wind stress and density variations (salinity). We then can pose mathematical questions to investigate what factors influence and cause the thermohaline system to become unstable and how the the circulation responds to the changes we make.</p>
+<h3 id="num1-1-the-loop-model"><span class="sec-num">1.1</span>The loop model</h3>
+<p>The loop model used in this report is analogous to the Stommel two-box model and it necessarily forms as a basis for our set-up. Like Stommel, we aim to provide a simple model for study of the overturning circulation and many of the ideas and assumptions overlap. However, our model differs, and it is sensible to say that we lie between that of Stommel and a three-dimensional ocean GCM.</p>
+<p>The loop model here consists of a one-dimensional circular loop of constant cross section and it is supposed sufficiently thin that we assume there is no cross-sectional temperature or salinity. We can also ignore all velocity profiles except for <span class="math inline">\(w\)</span> – which flows along the loop in the azimuthal direction. The loop has radius <span class="math inline">\(a\)</span>, and we apply heating <span class="math inline">\(\phi_+\)</span> and cooling <span class="math inline">\(\phi_{-}\)</span> at different levels, which are usually equal and opposite in order to mimic the case of oceanic flow.</p>
+<figure id="loopmodel">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-loopmodel.png" style="width:50.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 1.</strong> The loop model as used in <span>[</span><a href="#ref-wunch">3</a><span>]</span> which defines the whole system. It has radius <span class="math inline">\(a\)</span> and it is sufficiently thin that we only consider flows along the azimuth. <span class="math inline">\(\phi_+\)</span> is the heating source and <span class="math inline">\(\phi_-\)</span> is the cooling source.</figcaption>
+</figure>
+<p>An examination into the circulation driven solely by thermal forcing, or with salinity forcing, can be categorised into three convective types. Type 1 corresponds to the Rayleigh-Bérnard convection where heating is applied at a higher pressure level to cooling, which is thought of as an unstable convection type <span>[</span><a href="#ref-rahmstorf">4</a><span>]</span>. Type two is the opposite, where heating is applied above cooling, and for the purposes of this report will not be included as it results in almost minimal, weak, circulation. Type 3 convection is possibly the most interesting as it mimics the oceanic case, where heating and cooling occurs mainly in the upper surface of the earth. So, for convection type 3, the heating and cooling occur same pressure levels and we take <span class="math inline">\(\phi_+=-\phi_-\)</span>.</p>
+<p>In the case of the Rayleigh-Bérnard convection (Type 1), and given our loop model, we take heating <span class="math inline">\(\phi_{+}=pi\)</span> and cooling <span class="math inline">\(\phi_{-}=0\)</span>. For type 3 convection, <span class="math inline">\(\phi_{\pm}=\pi/4\)</span>.</p>
+<h2 id="num2-background"><span class="sec-num">2</span>Background</h2>
+<h3 id="governing"><span class="sec-num">2.1</span>Governing equations</h3>
+<p>The main driving forces in the thermohaline circulation as discussed in section <a href="#intro">1</a> indicate a mathematical need to formulate these ideas. Equations (1), (6), (7) and (11) govern density, temperature, salinity and momentum. Although the equation of state for density of sea water is thought to be a non-linear function of temperature, salinity and pressure (since seawater is compressible) <span>[</span><a href="#ref-oceanography">1</a><span>]</span>; for intuition we will define it to be a linear function of temperature <span class="math inline">\(T\)</span> and salinity <span class="math inline">\(S\)</span> as outlined in (1). <span class="math inline">\(\Delta_T\)</span> and <span class="math inline">\(\Delta_S\)</span> are the expansion/contraction coefficients of temperature and salt which are <span class="math inline">\(4\times10^{-5}\)</span> <span class="math inline">\(\text{K}^{-1}\)</span> and <span class="math inline">\(7.9\times10^{-4}\)</span> <span class="math inline">\(\text{psu}^{-1}\)</span> respectively. As defined in <span>[</span><a href="#ref-wunch">3</a><span>]</span> let the equation of state for density be <span class="math display">\[\begin{aligned}
+\rho(\phi,t)=\rho_0[1-\Delta_TT(\phi,t)+\Delta_SS(\phi,t)]. \tag{1} 
+\end{aligned}\]</span></p>
+<p>The Boussinesq approximation uses the assumption that density variations in the flow field have no effect in buoyancy-driven flow except in terms multiplied by gravity, <span class="math inline">\(\rho g\)</span>. The Navier-Stokes equation’s govern the motion of fluids and for incompressible fluids is defined as <span class="math display">\[\begin{aligned}
+
+\frac{\partial\mathbf{u}}{\partial t}+(\mathbf{u} \cdot \nabla)\mathbf{u}=-\frac{1}{\rho}\nabla p + \nu\nabla^2\mathbf{u}+\mathbf{F}, \tag{2} 
+\end{aligned}\]</span> where <span class="math inline">\(\nu=\mu/\rho\)</span> is the kinematic viscosity, and <span class="math inline">\(\mathbf{F}\)</span> is the sum of external ‘body forces’ acting on the fluid such as gravity. The Navier-Stokes equation is solved together with the continuity equation <span class="math display">\[\begin{aligned}
+
+\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho \mathbf{u})=0. \tag{3} 
+\end{aligned}\]</span> For incompressible flows, (2) is solved together with the incompressibility constraint <span class="math display">\[\begin{aligned}
+\nabla\cdot\mathbf{u}=0. \tag{4} 
+\end{aligned}\]</span></p>
+<p>For heat flow in a temperature gradient we define the equation <span>[</span><a href="#ref-paterson">5</a><span>]</span> <span class="math display">\[\begin{aligned}
+\frac{\partial T}{\partial t}+(\mathbf{u}\cdot\nabla) T = K_T\nabla^2 T +\mathbf{F_T}, \tag{5} 
+\end{aligned}\]</span> and by neglecting terms other than those dependent in the azimuthal direction, <span class="math inline">\(\phi\)</span>, the above can be expressed in polar coordinates as <span class="math display">\[\begin{aligned}
+\frac{\partial T}{\partial t} +\frac{w}{a}\frac{\partial T}{\partial \phi} - \frac{k_T}{a^2}\frac{\partial ^2 T}{\partial \phi ^2} &amp;= 2\pi H[\delta(\phi-\phi_+)-\delta(\phi-\phi_-)]h(t)\\ 
+&amp;\quad+\gamma[T^*(\phi)-T(\phi)],
+\end{aligned} \tag{6}\]</span> where <span class="math inline">\(\mathbf{F_T}\)</span> is the forcing distribution equal to the right hand side of the above equation and <span class="math inline">\(K_T\)</span> is thermal diffusion. <span class="math inline">\(H\)</span> is a relaxation parameter and <span class="math inline">\(h(t)\)</span> is the Heaviside function which turns the heat source and sink on at time <span class="math inline">\(t=0\)</span>, meaning for <span class="math inline">\(t\geq0\)</span>, <span class="math inline">\(h(t)=1\)</span>. The delta-function, <span class="math inline">\(\delta(\phi-\phi_{\pm})\)</span>, allows us to separate the behaviour of external sources with restoring terms. Similarly, we find an equation for salinity <span class="math display">\[\begin{aligned}
+\frac{\partial S}{\partial t} +\frac{w}{a}\frac{\partial S}{\partial \phi} - \frac{K_S}{a^2}\frac{\partial ^2 T}{\partial \phi ^2} &amp;= 2\pi S_0[\delta(\phi-\phi_+)-\delta(\phi-\phi_-)]h(t-t_c). \tag{7} 
+\end{aligned}\]</span> Here, <span class="math inline">\(S_0\)</span> is the strength of the salt forcing and the Heaviside function <span class="math inline">\(h(t-t_c)\)</span> permits the salt source to turn on at time <span class="math inline">\(t\geq0\)</span>.</p>
+<p>Since we ignore all flows except those along the azimuth the continuity equation in cylindrical coordinates reduces to <span>[</span><a href="#ref-paterson">5</a><span>]</span> <span class="math display">\[\begin{aligned}
+
+\nabla \cdot \mathbf{u}=\frac{1}{a}\frac{\partial w}{\partial \phi}=0, \tag{8} 
+\end{aligned}\]</span> so, velocity, <span class="math inline">\(w\)</span>, is constant around the loop, i.e. it is constant in <span class="math inline">\(\phi\)</span> and so there is no advection term in the equation for motion which in cylindrical coordinates is <span class="math display">\[\begin{aligned}
+\rho\frac{\partial w}{\partial t}=-\frac{\partial p}{a\partial \phi} + g\sin \phi, \tag{9} 
+\end{aligned}\]</span> and we can eliminate pressure by integrating around the loop. We also need to account for friction and stress in the equation of motion. Stress <span class="math inline">\(\tau\)</span>, is uniform and the friction coefficient <span class="math inline">\(\epsilon\)</span> acts against the flow and is proportional to speed. So <span id="motionpolar" label="motionpolar"></span> it is now <span class="math display">\[\begin{aligned}
+\rho\frac{\partial w}{\partial t}=-\frac{\partial p}{a\partial \phi} + g\sin \phi -\epsilon w + \tau. \tag{10} 
+\end{aligned}\]</span></p>
+<p>Applying the Boussinesq approximation to the above, we obtain <span class="math display">\[\begin{aligned}
+
+\frac{\partial w}{\partial t} = -\frac{\partial p}{a\rho_0\partial\phi}+g[1-\Delta_T T++\Delta_S S]\sin \phi-\epsilon w +\tau. \tag{11} 
+\end{aligned}\]</span></p>
+<h3 id="num2-2-non-dimensionalisation"><span class="sec-num">2.2</span>Non-dimensionalisation</h3>
+<p>Non-dimensionalisation is used to simplify equations through a suitable change of variables. It is useful when we have a large amount of equations holding physical quantities and many units of measurement. Often, there is never a unique best choice and some methods may lead to simpler results over others. Ultimately, the goal is to remove as many units as possible, hence the name non-dimensionalisation. We will dimensionalise our variables as follows <span class="math display">\[\begin{aligned}
+ T&amp;=\sqrt{\frac{\epsilon a H}{g\Delta_T}}T,' &amp; t&amp;=\sqrt{\frac{\epsilon a}{g\Delta_T H}}t',\\
+ w&amp;=\sqrt{\frac{g\Delta_T a H}{\epsilon}}w',   &amp; \tau&amp;=\sqrt{ga\epsilon\Delta_T H}\tau',\\
+ p&amp;=\rho_0\sqrt{g\Delta_T \epsilon a^3 H}p', &amp; S&amp;=S_0\sqrt{\frac{\epsilon a}{gH\Delta_T}}S'.
+\end{aligned}\]</span> where primes denote dimensionless quantities. Here, <span class="math inline">\(T\)</span>, <span class="math inline">\(S\)</span>, and <span class="math inline">\(w\)</span> represent temperature, salinity and momentum. Pressure is denoted by <span class="math inline">\(p\)</span> while time and stress – as described previously, are denoted <span class="math inline">\(t\)</span> and <span class="math inline">\(\tau\)</span>.</p>
+<p>As an example, we will justify the above for <span class="math inline">\(w\)</span> by first denoting the units of measurements for each parameter as <span class="math display">\[\begin{aligned}
+w=\sqrt{\frac{ms^{-2}\cdot k^{-1} \cdot m \cdot ks^{-1}}{s^{-1}}}w', \tag{12} 
+\end{aligned}\]</span> which simplifies to <span class="math display">\[\begin{aligned}
+w=\sqrt{m^{2}s^{-2}}w'. \tag{13} 
+\end{aligned}\]</span> Since <span class="math inline">\(w\)</span> has units <span class="math inline">\(ms^{-1}\)</span>, dividing through by the square root yields the dimensionless quantity, <span class="math inline">\(w'\)</span>.</p>
+<p>We will now substitute the dimensionlised variables above into the governing equations (6), (7) and (11). Avoiding the algebra, we obtain <span class="math display">\[\begin{aligned}
+\frac{\partial T'}{\partial t'} +w'\frac{\partial T'}{\partial \phi} - R\frac{\partial ^2 T'}{\partial \phi ^2} &amp;= 2\pi [\delta(\phi-\phi_+)-\delta(\phi-\phi_-)]h(t)\\ 
+&amp;\quad+\gamma'[T^*(\phi)-T(\phi)],    
+\end{aligned} \tag{14}\]</span> and <span class="math display">\[\begin{aligned}
+\gamma'=\gamma\sqrt{\frac{\epsilon a}{gH\Delta T}}    
+\end{aligned}\]</span> is the stress term. <span class="math display">\[\begin{aligned}
+\frac{\partial S'}{\partial t'} +w'\frac{\partial S'}{\partial \phi} - R_S\frac{\partial ^2 S'}{\partial \phi ^2} &amp;= 2\pi [\delta(\phi-\phi_+)-\delta(\phi-\phi_-)]h(t').
+\end{aligned} \tag{15}\]</span> <span class="math inline">\(R\)</span> and <span class="math inline">\(R_S\)</span> are the inverse Rayleigh numbers <span class="math inline">\((Ra)\)</span> which represent the ratio between diffusive and advective time scales: <span class="math display">\[\begin{aligned}
+R&amp;=\sqrt{\frac{\epsilon K_{T}^{2}}{ga^3\Delta_T H}}, &amp; R_S&amp;=\sqrt{\frac{\epsilon K_{S}^{2}}{ga^3\Delta_T H}}.   
+\end{aligned}\]</span> <span class="math display">\[\begin{aligned}
+F\frac{\partial w'}{\partial t'}  &amp;=\frac{\partial p'}{\partial \phi} +\sin \phi-T'\sin\phi+DS'\sin \phi -w'+\tau'
+\end{aligned} \tag{16}\]</span> where <span class="math display">\[\begin{aligned}
+D=\frac{\Delta_S}{\Delta_T}\frac{S_0}{H}    
+\end{aligned}\]</span> is the salinity forcing, and <span class="math inline">\(\tau'\)</span> is stress on the system.</p>
+<p><span class="math display">\[\begin{aligned}
+P_r&amp;=\frac{a^2\epsilon}{K_T}, &amp; F&amp;=\frac{1}{RP_r}=\sqrt{\frac{g\Delta_T H}{a\epsilon^3}}.   
+\end{aligned}\]</span> The Prandtl number, <span class="math inline">\(P_r\)</span>, is the rate of momentum diffusivity with thermal diffusivity. For the remainder of the report we will drop the primes for convenience.</p>
+<h3 id="num2-3-heaviside-step-function"><span class="sec-num">2.3</span>Heaviside step function</h3>
+<p>The heaviside function <span class="math inline">\(h(t-t_c)\)</span> in the governing salinity equation (15) is a useful tool which will allow us to permit the onset of salinity forcing and we will see in chapter <a href="#salttemprestore">4</a> what happens when a delay in salinity forcing on the system occurs, and how it responds to changes in salt levels once the function permits the onset of salinity. For an integer <span class="math inline">\(t\)</span>, the Heaviside function is defined as <span class="math display">\[H(t)= 
+\begin{cases}
+    0,&amp; \text{if } t &lt; 0,\\
+    \frac{1}{2},&amp; \text{if } t=0,\\
+    1,&amp;\text{if } t &gt; 0.
+\end{cases}\]</span></p>
+<h3 id="num2-4-dirac-delta-function"><span class="sec-num">2.4</span>Dirac delta function</h3>
+<p>The delta function is defined as <span class="math display">\[\delta(t)= 
+\begin{cases}
+    \infty,&amp; \text{if } t = 0,\\
+    0,&amp; \text{if } t\neq0.
+\end{cases}\]</span></p>
+<h3 id="num2-5-runge-kutta-numerical-method"><span class="sec-num">2.5</span>Runge-Kutta numerical method</h3>
+<p>The Runge-Kutta method, otherwise known as RK4 is an implicit numerical method aimed to approximate the solution of single, or systems of ODEs and we will use the scheme throughout the report to analyse the systems of ODEs we derive. Where bold characters are used to denote vectors, given that we have a system of ODEs of the form <span class="math display">\[\begin{aligned}
+    \frac{d\mathbf{x}}{dt}=\mathbf{f}(\mathbf{x}), \tag{17} 
+\end{aligned}\]</span> with initial conditions <span class="math inline">\(\mathbf{x}(t_0)\)</span> then we apply the RK4 at each step as <span class="math display">\[\begin{aligned}
+\mathbf{x}_{n+1}=\mathbf{x}_{n+1}+\frac{1}{6}(\mathbf{K}_1+2\mathbf{K}_2+2\mathbf{K}_3+\mathbf{K}_4), \tag{18} 
+\end{aligned}\]</span> where <span class="math display">\[\begin{aligned}
+\mathbf{K}_1&amp;=\mathbf{f}(\mathbf{x}_n)\Delta t, \tag{19} \\
+\mathbf{K}_2&amp;=\mathbf{f}(\mathbf{x}_n +\frac{1}{2}\mathbf{K}_1)\Delta t, \tag{20} \\
+\mathbf{K}_3&amp;=\mathbf{f}(\mathbf{x}_n +\frac{1}{2}\mathbf{K}_2)\Delta t, \tag{21} \\
+\mathbf{K}_4&amp;=\mathbf{f}(\mathbf{x}_n +\mathbf{K}_3)\Delta t. \tag{22} 
+\end{aligned}\]</span></p>
+<h2 id="nosaltforcing"><span class="sec-num">3</span>Thermal driving</h2>
+<h3 id="FPnoforcing"><span class="sec-num">3.1</span>Heating below cooling – Type 1 convection</h3>
+<p>We will now consider a simple case where there is no salinity forcing and hence we will eliminate equation (7). We will also disregard stress and restoring. Taking <span class="math inline">\(\tau'=\gamma'=D=0\)</span> we have a system of two equations <span class="math display">\[\begin{aligned}
+
+\frac{\partial T}{\partial t} +w\frac{\partial T}{\partial \phi} - R\frac{\partial ^2 T}{\partial \phi ^2} &amp;= 2\pi [\delta_+-\delta_-]h(t), \tag{23} \\
+
+F\frac{\partial w}{\partial t}  &amp;=\frac{\partial p}{\partial \phi} +\sin \phi-T\sin\phi, \tag{24} 
+\end{aligned}\]</span> where <span class="math inline">\(\delta_{\pm}=\delta(\phi-\phi_{\pm})\)</span>.</p>
+<p><span class="math inline">\(T\)</span> is a periodic function along the loop, so we can express this in terms of a Fourier series <span class="math display">\[\begin{aligned}
+T=T_{0}^{s}+\sum_{n=1}^{\infty} T^{s}_n\sin(n\phi)+ T^{c}_n\cos(n\phi), \tag{25} 
+\end{aligned}\]</span> and <span class="math inline">\(T_{0}^{s}=0\)</span> by the zero mean value <span>[</span><a href="#ref-wunch">3</a><span>]</span>. Substituting the above into (23), then multiplying by <span class="math inline">\(\cos \phi\)</span> before integrating around the loop we have <span class="math display">\[\begin{aligned}
+\int_{0}^{2\pi} (\frac{\partial T}{\partial t} + w\frac{\partial T}{\partial\phi}-R\frac{\partial^2 T}{\partial\phi^2})\cos \phi d\phi=2\pi h(t)\int_{0}^{2\pi}(\delta_+ - \delta_-)\cos \phi d\phi. \tag{26} 
+\end{aligned}\]</span></p>
+<p>Using the property of delta-functions <span class="math display">\[\begin{aligned}
+\int f(x)\delta(x-a)=f(a), \tag{27} 
+\end{aligned}\]</span> the orthogonality conditions <span class="math display">\[\int_{0}^{2\pi} \cos(n\phi)\cos(\phi)= 
+\begin{cases}
+    0,&amp; \text{if } n \neq 1\\
+    \pi,&amp;\text{if } n = 1,
+\end{cases}\]</span> and <span class="math display">\[\begin{aligned}
+     \int_{0}^{2\pi} \cos(n\phi)\sin(m\phi)=0 \text{ $\forall m,n$}, \tag{28} 
+\end{aligned}\]</span> we obtain the ODE <span class="math display">\[\begin{aligned}
+
+\frac{dT_{1}^{c}}{dt} = -wT_{1}^{s}-RT_{1}^{c}+2h(t)[\cos \phi_+ -\cos \phi_-]. \tag{29} 
+\end{aligned}\]</span></p>
+<p>Similarly, multiplying instead with <span class="math inline">\(\sin \phi\)</span> to find an ODE for <span class="math inline">\(T_{1}^{s}\)</span> we take note of 28 as well as the following orthogonality condition <span class="math display">\[\int_{0}^{2\pi} \sin(n\phi)\sin(\phi)= 
+\begin{cases}
+    0,&amp; \text{if } n \neq 1\\
+    \pi,&amp;\text{if } n = 1,
+\end{cases}\]</span> and upon integrating around the loop we obtain <span class="math display">\[\begin{aligned}
+
+\frac{dT_{1}^{s}}{dt} = w'T_{1}^{c}-RT_{1}^{s}+2h(t)[\sin \phi_+ -\sin \phi_-]. \tag{30} 
+\end{aligned}\]</span></p>
+<p>Since <span class="math inline">\(w\)</span> is not dependent on <span class="math inline">\(\phi\)</span> and there is no discontinuity in pressure, as stated in Chapter <a href="#governing">2.1</a> we can eliminate pressure by integrating around the loop in equation (16). Thus, we obtain <span class="math display">\[\begin{aligned}
+
+\frac{dw}{dt}=-\frac{w}{F}-\frac{T_{1}^{s}}{2F}. \tag{31} 
+\end{aligned}\]</span></p>
+<p>In Appendix <a href="#2ndorder">A</a> we briefly discuss the theory of a coupled second-order system which can be applied to higher order systems. Here, we will apply that theory to our system of 3 ODEs (29), (30) and (31). Omitting the primes for convenience, the fixed points of the system are given by <span class="math inline">\((w^*,T_1^{s*},T_1^{c*})\)</span> for which <span class="math inline">\(\frac{d\mathbf{w}}{dt}=0\)</span> (hereby known as the steady state) where <span class="math display">\[\begin{aligned}
+\mathbf{w}=\begin{pmatrix}w\\T_{1}^{s}\\T_{1}^{c}\end{pmatrix}. \tag{32} 
+\end{aligned}\]</span></p>
+<p>In the case of ‘type 1’ convection, where <span class="math inline">\(\phi_+=\pi\)</span> and <span class="math inline">\(\phi_-=0\)</span>, solving in the steady state, equation (31) gives <span class="math display">\[\begin{aligned}
+T_{1}^{s*}=-2w^{*}. \tag{33} 
+\end{aligned}\]</span> If we note that the heaviside function, <span class="math inline">\(h(t)\)</span>, is ‘switched on’ for <span class="math inline">\(t\geq0\)</span> then from (30) we have <span class="math display">\[\begin{aligned}
+    w^*(T_{1}^{c*}+2R)=0, \tag{34} 
+\end{aligned}\]</span> so either <span class="math inline">\(w^*=0\)</span> or <span class="math inline">\(T_{1}^{c*}+2R=0\)</span>. If <span class="math inline">\(w*=0\)</span> then <span class="math inline">\(T_{1}^{s*}=0\)</span> and so, in the steady state (29) gives <span class="math display">\[\begin{aligned}
+    T_{1}^{c*}=-\frac{4}{R}. \tag{35} 
+\end{aligned}\]</span> For the second case, if <span class="math inline">\(T_{1}^{c*}=-2R\)</span> then equation (29) gives the final fixed point for <span class="math inline">\(w\)</span> as <span class="math display">\[\begin{aligned}
+    w^*=\pm\sqrt{2-R^2}, \tag{36} 
+\end{aligned}\]</span> and so if we use equation (33) we find <span class="math display">\[\begin{aligned}
+    T_{1}^{s*}=\mp2\sqrt{2-R^2}. \tag{37} 
+\end{aligned}\]</span> Thus, the fixed points are given by <span class="math display">\[\begin{aligned}
+&amp;(0,0,-\frac{4}{R}), \tag{38} \\
+&amp;(\sqrt{2-R^2},-2\sqrt{2-R^2},-2R), \tag{39} \\
+&amp;(-\sqrt{2-R^2},2\sqrt{2-R^2},-2R), \tag{40} 
+\end{aligned}\]</span></p>
+<p>where <span class="math inline">\(R\neq0\)</span> for the first fixed point, and <span class="math inline">\(0\leq R\leq\sqrt{2}\)</span> for the last two since we are only interested in real fixed points.</p>
+<p>When <span class="math inline">\(R=0\)</span>, the system has only two fixed points <span class="math inline">\((\sqrt{2},-2\sqrt{2},0)\)</span>, and <span class="math inline">\((-\sqrt{2},2\sqrt{2},0)\)</span> but when <span class="math inline">\(0\leq R\leq\sqrt{2}\)</span> we have all three fixed points, and for <span class="math inline">\(R\geq\sqrt{2}\)</span> we only have one fixed point. Therefore we have a change in the behaviour of the system at <span class="math inline">\(R=2\)</span>, which means we expect a bifurcation here. This is shown to be a <em>pitchfork bifurcation</em> in Figure <a href="#pitchfork">2</a> because at this point the system changes from having three fixed points to one.</p>
+<p>By considering a small perturbation from the fixed points we find the general form of the Jacobian <span class="math display">\[\begin{aligned}
+\mathbf{J}=\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0\\T_{1}^{c}&amp;-R&amp;w\\-T_{1}^{s}&amp;-w&amp;-R\end{pmatrix}, \tag{41} 
+\end{aligned}\]</span> and the corresponding stability matrices evaluated at each of fixed points described in equation (38)–(40) are: <span class="math display">\[\begin{aligned}
+\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0\\-\frac{4}{R}&amp;-R&amp;0\\0&amp;0&amp;-R\end{pmatrix}, \tag{42} 
+\end{aligned}\]</span> <span class="math display">\[\begin{aligned}
+\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0\\-2R&amp;-R&amp;\sqrt{2-R^2}\\2\sqrt{2-R^2}&amp;-\sqrt{2-R^2}&amp;-R\end{pmatrix}, \tag{43} 
+\end{aligned}\]</span> <span class="math display">\[\begin{aligned}
+\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0\\-2R&amp;-R&amp;-\sqrt{2-R^2}\\-2\sqrt{2-R^2}&amp;\sqrt{2-R^2}&amp;-R\end{pmatrix}, \tag{44} 
+\end{aligned}\]</span> respectively.</p>
+<h4 id="num3-1-1-analysis-of-fixed-point-38"><span class="sec-num">3.1.1</span>Analysis of fixed point (38)</h4>
+<p>To assess the stability of each of the fixed points we will analyse the behaviour close to the fixed points by computing the eigenvalues of the Jacobian, <span class="math inline">\(det(\mathbf{J}-\lambda I)\)</span>, at each of the fixed points.</p>
+<p>The corresponding characteristic polynomial for the fixed point <span class="math inline">\((0,0,-4/R)\)</span> is given by <span class="math display">\[\begin{aligned}
+(R+\lambda)(\lambda^2+\lambda(\frac{1}{F}+R)+\frac{R}{F}-\frac{2}{RF}), \tag{45} 
+\end{aligned}\]</span> which produces the eigenvalues <span class="math display">\[\begin{aligned}
+\lambda_{1}&amp;=-R, \tag{46} \\
+\lambda_{2,3}&amp;=-\frac{1}{2}(\frac{1}{F}+R)\pm\frac{1}{2}\sqrt{(\frac{1}{F}+R)^2-4(\frac{R}{F}-\frac{2}{RF})}. \tag{47} 
+\end{aligned}\]</span> <span class="math inline">\(\lambda_1\)</span> is both real and negative which implies it is a stable fixed point since <span class="math inline">\(R\)</span> is the Rayleigh friction coefficient and it holds positive values. Now, <span class="math inline">\(\lambda_{2,3}\)</span> has a few options, either it is stable (unstable) and real, or stable (unstable) and complex. We can quickly deduce that it will produce non-complex roots, and hence non-oscillatory behaviour, by rearranging everything in the square root to <span class="math display">\[\begin{aligned}
+(R-\frac{1}{F})^2+\frac{8}{RF}, \tag{48} 
+\end{aligned}\]</span> which is positive.</p>
+<p>The Routh-Hurwitz (RH) criterion is an algorithm which determines the stability of a characteristic polynomial. This criterion suggests that in order for the system to be stable all of the roots in the characteristic polynomial must lie within the left-hand plane, which happens if and only if a certain set of algebraic combinations of the coefficients all have the same sign. In the case of the first fixed point, we will first note that for any coefficient which is negative then the system will definitely be unstable, and there is no need to apply the algorithm. Applying this knowledge to the quadratic (45), if <span class="math display">\[\begin{aligned}
+\frac{R}{F}-\frac{2}{RF}&amp;&lt;0 \tag{49} \\
+\implies R&amp;&lt;\sqrt{2}, \tag{50} 
+\end{aligned}\]</span> then the fixed point for <span class="math inline">\(w\)</span> is unstable, as can be seen in Figure <a href="#pitchfork">2</a>.</p>
+<h4 id="num3-1-2-analysis-of-fixed-points-39-and-40"><span class="sec-num">3.1.2</span>Analysis of fixed points (39) and (40)</h4>
+<p>Now we can turn our attention to the final two fixed points in (39) and (40), which, due to symmetry of the stability matrices in (42) and (44), we have the same characteristic polynomial given by <span class="math display">\[\begin{aligned}
+\lambda^3+\lambda^2(2R+\frac{1}{F})+\lambda(2+\frac{R}{F})+\frac{1}{F}(4-2R^2). \tag{51} 
+\end{aligned}\]</span> To determine the stability of the of the eigenvalues corresponding to our fixed points, this time we will write out the Routh array for (51) which is written as:</p>
+<div class="center">
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda^3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2+\frac{R}{F}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\lambda^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2R+\frac{1}{F}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{F}(4-2R^2)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((2R+\frac{1}{F})(2+\frac{R}{F})-\frac{1}{F}(4-2R^2)\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\lambda^0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{F}(4-2R^2)\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>and the necessary condition that all roots have negative real part is <span class="math display">\[\begin{aligned}
+(2R+\frac{1}{F})(2+\frac{R}{F})&gt;\frac{1}{F}(4-2R^2). \tag{52} 
+\end{aligned}\]</span> We can rearrange the above by solving for <span class="math inline">\(R\)</span> to give <span class="math display">\[\begin{aligned}
+R&gt;\frac{2F}{4F^2 +1}, \tag{53} 
+\end{aligned}\]</span> which is the necessary condition for all roots to have negative real part, and hence when the system is stable. To show this we can observe the change in behaviour in Figure (<a href="#pitchfork">2</a>) where the fixed points for <span class="math inline">\(\pm\sqrt{2-R^2}\)</span> changes from unstable to stable. In this case we take <span class="math inline">\(F=0.1\)</span>, so, using the above condition we find that the fixed points change from unstable to stable when <span class="math display">\[\begin{aligned}
+R&gt;\frac{5}{26}\approx0.192, \tag{54} 
+\end{aligned}\]</span> and as <span class="math inline">\(F\)</span> approaches 0 then the fixed point is stable for <span class="math inline">\(R&gt;0\)</span>. Figure ef<span>pitchfork</span> is obtained from the stability matrices (38)–(40) and plotting the fixed points <span class="math inline">\(w=0\)</span> and <span class="math inline">\(w=\pm\sqrt{2-R^2}\)</span>.</p>
+<figure id="pitchfork">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-pitchforkbifurcation.png" style="width:70.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 2.</strong> Bifurcation diagram corresponding to type one convection where heating is applied below cooling. We have three fixed points for <span class="math inline">\(w\)</span> where the fixed point at <span class="math inline">\(w=0\)</span> remaining unstable until <span class="math inline">\(R=\sqrt{2}\)</span> and then stable thereafter. The fixed points for <span class="math inline">\(w=\pm\sqrt{2-R^2}\)</span> are also drawn for varying values of the parameter <span class="math inline">\(R\)</span>. This fixed point goes from being unstable to to stable before vanishing at <span class="math inline">\(R=\sqrt{2}\)</span>, hence it is a <em>pitchfork bifurcation</em>. In this diagram we take <span class="math inline">\(F=0.1\)</span>.</figcaption>
+</figure>
+<h3 id="num3-2-heating-and-cooling-at-the-same-level-type-3-convection"><span class="sec-num">3.2</span>Heating and cooling at the same level – Type 3 convection</h3>
+<p>This time we will consider the oceanic case where heating and cooling occurs at the same level. More specifically, for type 3 convection, we take <span class="math inline">\(\phi_{\pm}=\pm \pi/4\)</span>. We employ the same methods of finding the fixed points as before and solve (29), (30) and (31) in the steady state. We find the following relationship from (31) <span class="math display">\[\begin{aligned}
+    T_{1}^{s}=-2w^*, \tag{55} 
+\end{aligned}\]</span> and substitution into (29) gives <span class="math display">\[\begin{aligned}
+T_1^{c}=\frac{2w^{*2}}{R}. \tag{56} 
+\end{aligned}\]</span> Finally, substitution into (30) produces a cubic for <span class="math inline">\(w^*\)</span> where fixed points occur at the roots of the cubic <span class="math display">\[\begin{aligned}
+w^{{*}^3}+R^2w^{*}+R\sqrt{2}=0, \tag{57} 
+\end{aligned}\]</span> which we will show only has one real root. The general form of the stability matrix (Jacobian) remains unchanged and since the Jacobian is evaluated at the fixed points of the system it is not worth computing now as we will not receive any meaningful solution. So, in order to mimic our analytical understanding from the Jacobian we plot the roots of the cubic equation which shows one real, stable root, as indicated by the solid black dots. When the inverse Rayleigh number <span class="math inline">\(R\)</span> is around <span class="math inline">\(1\)</span>, diffusion toward the cold sink takes place rapidly and reaches a minimum of around <span class="math inline">\(-0.84\)</span> for <span class="math inline">\(R=0.9\)</span>. As <span class="math inline">\(R\)</span> grows large the solution tends toward 0, indicated by the dashed line, which suggests that diffusion has forced the flow to settle at a temperature closer to its surroundings quicker. Since the flow is only governed by temperature forcing, once the temperature is at equilibrium and diffusion has dominated, the resulting flow is weakened since there are no differences in temperature for flow to occur.</p>
+<figure id="bifnosalttype3">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-type3_nosalt.png" style="width:70.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 3.</strong> </figcaption>
+</figure>
+<p>Figure <a href="#rk4type1">4(a)</a> was produced using the Runge-Kutta numerical method and runs using a step size pf 0.01 and a total of 1000 steps. It shows the response of momentum <span class="math inline">\(w\)</span> through pure thermal driving. <span class="math inline">\(T_{1}^{s}\)</span> and <span class="math inline">\(T_{1}^{c}\)</span> are also plotted and we can see that increasing the Rayleigh number <span class="math inline">\(R\)</span> results in the solution tending toward a fixed value much quicker, while for lower values of <span class="math inline">\(R\)</span> we see the solutions depicting oscillatory behaviour. For <span class="math inline">\(R=0.1\)</span>, <span class="math inline">\(w\)</span> will settle to approximately <span class="math inline">\(-0.545\)</span>, while for <span class="math inline">\(R=1\)</span>, <span class="math inline">\(10\)</span> the solution for <span class="math inline">\(w\)</span> will settle at <span class="math inline">\(-0.397\)</span> and <span class="math inline">\(-0.834\)</span> respectively.</p>
+<figure id="rk4type1">
+<figure>
+<p><img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-rk4_r01_f1.png"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-rk4_r1_f1.png"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-rk4_r10_f1.png"/></p>
+</figure>
+<figcaption><strong class="cap-label">Figure 4(a).</strong> Temporal response of the solutions for <span class="math inline">\(T_{1}^{s}\)</span>, <span class="math inline">\(T_{1}^{c}\)</span> and <span class="math inline">\(w\)</span> for <span class="math inline">\(R\)</span> values of 0.1, 1 and 10. As we increase the value of <span class="math inline">\(R\)</span> the solutions settle much quicker. As we expect in a system that is only driven thermally, <span class="math inline">\(w\)</span>, settles in a weak thermal mode in all cases.</figcaption>
+</figure>
+<h4 id="stress"><span class="sec-num">3.2.1</span>Stress</h4>
+<p>We will now consider the case where we add the effects of stress <span class="math inline">\(\tau\neq 0\)</span> on (11) and will only consider the case where heating and cooling is applied at the same pressure level, disregarding analysis for type 1 convection. Upon integrating around the loop in the same manner as before, we obtain the slightly altered ODE for <span class="math inline">\(w\)</span> which is given by <span class="math display">\[\begin{aligned}
+\frac{dw}{dt}=-w-\frac{T_{1}^{s}}{2} +\tau, \tag{58} 
+\end{aligned}\]</span> and the ODEs given in (29) and (30) remain unchanged. Solving the above in the steady state yields <span class="math display">\[\begin{aligned}
+    T_{1}^{s*}&amp;= -2(w^*-\tau). \tag{59} 
+\end{aligned}\]</span> Then substitution into (29) gives <span class="math display">\[\begin{aligned}
+T_{1}^{c*}=\frac{2w^*(w^*-\tau)}{R}. \tag{60} 
+\end{aligned}\]</span> Finally, if we add <span class="math inline">\(T_1^{s*}\)</span> into (58) we obtain the following cubic equation <span class="math display">\[\begin{aligned}
+w^{*3}-w^{*2}\tau+R^2w^*-R^2\tau + R\sqrt{2}=0, \tag{61} 
+\end{aligned}\]</span> where the fixed points occur at the roots of the polynomial, now reliant on another parameter <span class="math inline">\(\tau\)</span> which is our stress term, and we can observe how the behaviour of the system changes with respect to differing values of stress.</p>
+<p>Figure <a href="#stressbifs">5</a> plots the roots of the cubic above as a function of the parameter <span class="math inline">\(R\)</span> for differing values of <span class="math inline">\(\tau\)</span> and we can observe the changes in behaviour in the systems stability. Given the general form of the stability matrix, we plot the roots of the cubic (61) and determine where the fixed points are stable. The case where <span class="math inline">\(\tau=0\)</span> relates to a no-stress system and hence the roots of the cubic are the same as Figure <a href="#bifnosalttype3">3</a>. When <span class="math inline">\(\tau&lt;0\)</span> the thermal driving dominates the system with no influence from stress – the flow moves from the warm source to the cold sink and as the thermal diffusivity dominates, the flow weakens. For really large diffusion, where <span class="math inline">\(R\rightarrow\infty\)</span>, the flow settles to the value of <span class="math inline">\(\tau\)</span>, but when <span class="math inline">\(\tau\)</span> is positive the behaviour changes and we start to see instability appearing for very small values of <span class="math inline">\(R\)</span>. From left to right, this can be seen in plots 4 and 5 where the system is unstable between <span class="math inline">\(w=\tau\)</span> and <span class="math inline">\(w=0\)</span> for very small rates of diffusion. As diffusion starts to grow we see similar behaviour where thermal driving reinforces the affects of stress and dominates the system. For <span class="math inline">\(\tau=2\)</span> we have 3 fixed points which appear for small <span class="math inline">\(R\)</span>, with one stable root above <span class="math inline">\(w=0\)</span>, indicated by the red crosses. As diffusion grows large we only have one root which then settles at <span class="math inline">\(w=\tau\)</span>.</p>
+<figure id="stressbifs">
+<div class="center">
+<p><img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-stress_tau-1.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-stress_tau-05.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-type3_nosalt.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-stress_tau05.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-stress_tau1.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-stress_tau2.png" style="width:46.0%"/></p>
+<p><span id="stressbifs" label="stressbifs"></span></p>
+</div>
+<figcaption><strong class="cap-label">Figure 5.</strong> Bifurcation plot of the roots of the cubic (61) where the red crosses indicating where the system is unstable, i.e. when the eigenvalues are negative. In order from the top, <span class="math inline">\(\tau=-1, -0.5, 0, 0.5, 1, \text{and } 2\)</span>. The dotted lines represent the values of <span class="math inline">\(\tau\)</span> while the dashed line represents the line <span class="math inline">\(w=0\)</span>. When <span class="math inline">\(R\rightarrow\infty\)</span> all cases converge toward <span class="math inline">\(w=\tau\)</span>.</figcaption>
+</figure>
+<h2 id="salttemprestore"><span class="sec-num">4</span>Salt forcing and temperature restoring</h2>
+<p>We now turn our attention to the situation suitable for understanding the thermohaline circulation – which represents similar characteristics to Stommels two-box model <span>[</span><a href="#ref-oceanography">1</a><span>]</span>. In this case we include the effects of salinity, governed by (7), present through a salt source, and salt-forcing <span class="math inline">\(D\neq 0\)</span>. Different to the Stommel two-box model, restoring in salinity will not be included here and we will consider restoring only in temperature, <span class="math inline">\(\gamma\neq 0\)</span>. Finally, in section <a href="#everything">4.2</a> we will also observe cases where the effects of stress, <span class="math inline">\(\tau\)</span>, are included and excluded.</p>
+<h3 id="saltforcing"><span class="sec-num">4.1</span>Salt forcing</h3>
+<p>In the most simple scenario when including salinity effects, we will only consider salinity forcing, <span class="math inline">\(D\neq0\)</span>, while excluding restoring in temperature, and stress, so <span class="math inline">\(\gamma=\tau= 0\)</span>. For salinity <span class="math inline">\(S\)</span>, we define the following Fourier series <span class="math display">\[\begin{aligned}
+S=S_{0}^{s}+\sum_{n=1}^{\infty} S^{s}_n\sin(n\phi)+ S^{c}_n\cos(n\phi), \tag{62} 
+\end{aligned}\]</span> where, like in the case for the coefficients in temperature, <span class="math inline">\(S_{0}^{s}=0\)</span>, by the zero mean value of the salt-source. Upon multiplying by <span class="math inline">\(\sin\phi\)</span> and <span class="math inline">\(\cos\phi\)</span> and integrating around the loop, respectively, we obtain obtain two ODEs for salt <span class="math display">\[\begin{aligned}
+\frac{dS_{1}^{s}}{dt} &amp;= wS_{1}^{c}-R_sS_{1}^{s}+2h(t-t_c)[\sin \phi_+ -\sin \phi_-], \tag{63} \\
+\frac{dS_{1}^{c}}{dt} &amp;= -wS_{1}^{s}-RS_{1}^{c}+2h(t-t_c)[\cos \phi_+ -\cos \phi_-]. \tag{64} 
+\end{aligned}\]</span></p>
+<p>Equations (29) and (30) remain unchanged. Since we now include salinity and salt-forcing, for (16), we obtain a new ODE for momentum <span class="math display">\[\begin{aligned}
+\frac{dw}{dt}=\frac{DS_{1}^{s}}{2F}-\frac{T_{1}^{s}}{2F}-\frac{w}{F}. \tag{65} 
+\end{aligned}\]</span></p>
+<p>To make the algebra a little simpler, let <span class="math inline">\(R_s=R=R_{new}\)</span>. By solving equations (63)–(64) in the steady state we find a relationship between <span class="math inline">\(S_{1}^s\)</span> and <span class="math inline">\(S_{1}^{c}\)</span>, <span class="math display">\[\begin{aligned}
+S_{1}^{c}=-\frac{wS_{1}^s}{R_{new}}.
+\end{aligned}\]</span> Substitution into (63) yields the fixed point for <span class="math inline">\(S_{1}^{s}\)</span> and we then substitute into the above to find for <span class="math inline">\(S_{1}^{c}\)</span> <span class="math display">\[\begin{aligned}
+S_{1}^{c*}&amp;=-\frac{-2w\sqrt{2}}{w^2+R_{new}^{2}}, \tag{66} \\
+S_{1}^{s*}&amp;=-\frac{2R_s\sqrt{2}}{w^2+R_{new}^2}, \tag{67} 
+\end{aligned}\]</span> which are dependent on the fixed point <span class="math inline">\(w^{*}\)</span>. Similarly, we find the remaining fixed points of the system <span class="math display">\[\begin{aligned}
+T_{1}^{c*}&amp;=-\frac{2w\sqrt{2}}{w^2+R_{new}^{2}}, \tag{68} \\
+T_{1}^{s*}&amp;=-\frac{2R\sqrt{2}}{w^2+R_{new}^2}. \tag{69} 
+\end{aligned}\]</span> Now, substitution of <span class="math inline">\(S_{1}^{s*}\)</span> and <span class="math inline">\(T_{1}^{s*}\)</span> into (65) results in the following cubic equations for <span class="math inline">\(w\)</span> <span class="math display">\[\begin{aligned}
+w^{*}(w^{*2}+R_{new}^2)=R_{new}(D-1)\sqrt{2}=0, \tag{70} 
+\end{aligned}\]</span> where the fixed points occur at roots of the cubic.</p>
+<p>The general form of the Jacobian is <span class="math display">\[\begin{aligned}
+\mathbf{J}=\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0&amp;\frac{D}{2F}&amp;0\\T_{1}^{c}&amp;-R&amp;w&amp;0&amp;0\\-T_{1}^{s}&amp;-w&amp;-R&amp;0&amp;0\\S_{1}^{c}&amp;0&amp;0&amp;-R_s&amp;w\\-S_{1}^{s}&amp;0&amp;0&amp;-w&amp;-R\end{pmatrix}, \tag{71} 
+\end{aligned}\]</span> which gives a stable system for all eigenvalues as we can see by plotting the roots of the cubic plotted in Figure <a href="#saltD1-5">6</a>.</p>
+<figure id="saltD1-5">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-salt__d1_5.png" style="width:70.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 6.</strong> The system under salt forcing, with <span class="math inline">\(D=1.5\)</span>. This seems to mirror the behaviour of the a system under pure thermal driving alone. The salinity mode acts positively on <span class="math inline">\(w\)</span> while under pure thermal driving <span class="math inline">\(w\)</span> is less than zero. The flow eventually in a weak salinity mode near <span class="math inline">\(w=0\)</span>.</figcaption>
+</figure>
+<h3 id="everything"><span class="sec-num">4.2</span>Temperature restoring and the effects of stress</h3>
+<p>Stommels model investigated a configuration where restoring was introduced in salt and temperature, however, we will only consider the set-up involving restoring in temperature only, and include the affects of stress. In this section we will define <span class="math inline">\(\gamma,\tau \neq 0\)</span>.</p>
+<p>The restoring term <span class="math inline">\(T^{*}\)</span>, included in (14), is used to regulate temperature <span class="math inline">\(T\)</span> to a prescribed level. <span class="math inline">\(T^{*}\)</span> is also periodic in <span class="math inline">\(\phi\)</span>, so we define the Fourier series <span class="math display">\[\begin{aligned}
+T^{*}=T_{0}^{*d}+\sum_{n=1}^{\infty} T^{*d}_n\sin(n\phi)+ T^{*e}_n\cos(n\phi), \tag{72} 
+\end{aligned}\]</span> where <span class="math inline">\(T^{*d}_{0}=0\)</span>. By substituting the above into equation (14), then upon integrating around the loop we obtain a new form for the temperature equations involving <span class="math inline">\(T_1^{s}\)</span> and <span class="math inline">\(T_1^{c}\)</span> <span class="math display">\[\begin{aligned}
+\frac{dT_{1}^{s}}{dt}&amp;=wT_{1}^{c}-R_{new}T_{1}^{s}+2h(t)[\sin\phi_{+}-\sin\phi_{-}]+\gamma[T_1^{d}-T_1^{s}], \tag{73} \\
+\frac{dT_{1}^{c}}{dt}&amp;=-wT_{1}^{s}-R_{new}T_{1}^{c}+2h(t)[\cos\phi_{+}-\cos\phi_{-}]+\gamma[T_1^{e}-T_1^{c}]. \tag{74} 
+\end{aligned}\]</span> We also want to include the effects of stress on our system, and since we include salt, our equation for <span class="math inline">\(w\)</span> is now <span class="math display">\[\begin{aligned}
+\frac{dw}{dt}=\frac{DS_{1}^{s}}{2F}-\frac{T_{1}^{s}}{2F}-\frac{w}{F}+\frac{\tau}{F}. \tag{75} 
+\end{aligned}\]</span></p>
+<p>We can now work to solve our system of 5 ODEs in the steady state. If we let <span class="math inline">\(T_1^{e}=0\)</span> then (74) yields <span class="math display">\[\begin{aligned}
+T_1^{c*}=-\frac{wT_1^{s*}}{R+\gamma}. \tag{76} 
+\end{aligned}\]</span> If we let <span class="math inline">\(T_{1}^{d}=1\)</span>, then substitution of the above into equation (73) in the steady states produces <span class="math display">\[\begin{aligned}
+T_1^{s*}&amp;=\frac{(2\sqrt{2}+\gamma)(R_{new}+\gamma)}{w^{*2}+(R+\gamma)^2}. \tag{77} 
+\end{aligned}\]</span> The fixed points, <span class="math inline">\(S_1^{s*}\)</span> and <span class="math inline">\(S_1^{c*}\)</span> are found through a similar process producing <span class="math display">\[\begin{aligned}
+S_{1}^{c*}&amp;=-\frac{-w^{*}S_1^{s*}}{R_{new}}, \tag{78} \\
+S_{1}^{s*}&amp;=\frac{2R_{new}\sqrt{2}}{w^{2*}+R_{new}^2}. \tag{79} 
+\end{aligned}\]</span> By substituting <span class="math inline">\(T_1^{s*}\)</span> and <span class="math inline">\(S_1^{s*}\)</span> into (75) we obtain the following quintic equation for <span class="math inline">\(w\)</span> <span class="math display">\[\begin{aligned}
+\frac{R_{new}D\sqrt{2}}{w^{*2}+R_{new}^2}-\frac{1}{2}\frac{(2\sqrt{2}+\gamma)(R_{new}+\gamma)}{w^{*2}+(R_{new}+\gamma)^2}-w^{*}-\tau=0, \tag{80} 
+\end{aligned}\]</span> where the fixed points, <span class="math inline">\(w^*\)</span> occur at the roots of polynomial and the systems stability matrix is governed by <span class="math display">\[\begin{aligned}
+\mathbf{J}=\begin{pmatrix}-\frac{1}{F}&amp;-\frac{1}{2F}&amp;0&amp;\frac{D}{2F}&amp;0\\T_{1}^{c}&amp;-R_{new}-\gamma&amp;w&amp;0&amp;0\\-T_{1}^{s}&amp;-w&amp;-R_{new}-\gamma&amp;0&amp;0\\S_{1}^{c}&amp;0&amp;0&amp;-R_{new}&amp;w\\-S_{1}^{s}&amp;0&amp;0&amp;-w&amp;-R_{new}\end{pmatrix}. \tag{81} 
+\end{aligned}\]</span> The eigenvalues are found by evaluating the Jacobian at each of the fixed points. The fixed points of the system and the Jacobian above are computed for a range of <span class="math inline">\(R\)</span> values, showing us where the system is stable. We can then find the approximate value of the fixed points by running the Runge-Kutta scheme to see where the fixed point settles. The RK4 scheme is shown in Figure <a href="#RK4stresssaltrestoredelay">9</a> when there is a delay in haline forcing on the system and we observe the response in flow.</p>
+<p>For <span class="math inline">\(\tau=0\)</span> we have three roots of (80) when <span class="math inline">\(R\)</span> is small, as can be seen in Figure <a href="#tau0gam1pr10">7(a)</a>. We have an unstable salinity and thermal mode, where the salinity mode is fairly weak but then increases in strength as diffusion increases to around <span class="math inline">\(R=0.3\)</span>. The unstable thermal mode, which increases, corresponds to a strong thermal mode driving the flow. The stable thermal mode for small <span class="math inline">\(R\)</span> is fairly weak but increases as diffusion grows and it dominates over the unstable thermal and salinity modes which disappear as diffusion increases.</p>
+<p>Figure <a href="#tau-1gam1pr10">7(b)</a> plots the real roots of (80) which shows, for relatively low diffusion, <span class="math inline">\(R\)</span>, there are three roots. Around here we have an unstable salinity mode driving the flow down, and at the same time there is a corresponding, approximately equal and opposite stable thermal mode driving the flow positively. However these modes roots correspond to weak modes. The third root begins around <span class="math inline">\(w=-1.6\)</span> which indicates a strong thermal mode and it moves from stable to unstable before being stable close to <span class="math inline">\(R=0.4\)</span>. As the strong thermal mode driving the flow slows down the weak thermal and salinity modes cease to exist where the final root settles at <span class="math inline">\(\tau=-1\)</span>.</p>
+<figure id="pr10">
+<figure id="tau0gam1pr10">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-salt__stress_restoring_tau0_gam1_pr10.png" style="width:65.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 7(b).</strong> Bifurcation diagram for the roots of the quintic equation (80), when <span class="math inline">\(\tau=0\)</span>, <span class="math inline">\(\gamma=1\)</span>, and <span class="math inline">\(D=1\)</span>. <span class="math inline">\(F\)</span> will affect the stability of the fixed points but it varies with the value of <span class="math inline">\(R\)</span>.</figcaption>
+</figure>
+<p> </p>
+<figure id="tau-1gam1pr10">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-salt__stress_restoring_tau-1_gam1_pr10.png" style="width:65.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 7(b).</strong> The roots of (80) where <span class="math inline">\(\tau=-1\)</span> and <span class="math inline">\(\gamma=1\)</span> and salinity forcing <span class="math inline">\(D=1\)</span>. For small values of <span class="math inline">\(R\)</span>, salinity forcing dominates over the thermal mode but as <span class="math inline">\(R\)</span> increases the thermal driving dominates the, which settles at <span class="math inline">\(w=\tau\)</span>.</figcaption>
+</figure>
+<figcaption>Bifurcation diagram for the roots of the quntic (80). The stability of the fixed points are solved using the matrix (81) for the parameter <span class="math inline">\(R\)</span>, where the unstable case is denoted by red crosses. In both <a href="#tau0gam1pr10">7(a)</a> and <a href="#tau-1gam1pr10">7(b)</a> we take <span class="math inline">\(P_r=10\)</span>.</figcaption>
+</figure>
+<figure id="stressbifs">
+<div class="center">
+<p><img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-salt__stress_restoring_tau0_gam1_pr1.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-salt__stress_restoring_tau-1_gam1_pr1.png" style="width:46.0%"/></p>
+<p><span id="comparisonprandtl" label="comparisonprandtl"></span></p>
+</div>
+<figcaption><strong class="cap-label">Figure 5.</strong> Mimics the cases in Figure <a href="#pr10">7(b)</a> but with Prandtl number now <span class="math inline">\(P_r=1\)</span> to show that the stability of the system is now dependent on <span class="math inline">\(F\)</span> and <span class="math inline">\(P_r\)</span>. In both cases the strong and weak thermal modes are stable while the salinity modes are unstable for all values of <span class="math inline">\(R\)</span>.</figcaption>
+</figure>
+<h3 id="num4-3-delay-in-salinity-forcing"><span class="sec-num">4.3</span>Delay in salinity forcing</h3>
+<p>The North Atlantic is saltier than the North Pacific and, consequently the (MOC) is far stronger in the Atlantic Basin than in the Pacific Basin and there are many theories which have been posed to find out why <span>[</span><a href="#ref-physicstoday">6</a><span>]</span>. Here we wish to discover how sudden (delayed) inputs of haline forcing has on our system which makes for a good comparison of the MOC.</p>
+<p>Figures <a href="#RK4stresssaltrestoredelay">9</a> and <a href="#RK4stresssaltrestorenodelay">10</a> were generated using the RK4 scheme with one delayed onset of salinity forcing and one with no delay. We can see that the delay in salinity forcing causes the system to settle into a strong thermal mode, then at <span class="math inline">\(t=50\)</span> we see how the affects of salinity forcing causes the system to oscillate as it attempts to compete with the thermal forcing. Ultimately, the system settles into a strong thermal mode of approximately <span class="math inline">\(w=-1.532\)</span>. However, we can see that increasing the salinity forcing <span class="math inline">\(D\)</span>, increases the strength of the perturbation which causes the system to settle into a weak salinity mode around <span class="math inline">\(w=0.661\)</span>, as we can seen in at the bottom plot of Figure <a href="#RK4stresssaltrestoredelay">9</a>.</p>
+<figure id="RK4stresssaltrestoredelay">
+<div class="center">
+<p><img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-rk4_delay_t50_f10_gam1-tau-1_r01.png" style="width:46.0%"/> <img alt="image" loading="lazy" src="figures/03-thermohaline-circulation-rk4_nodelay_t50_f10_gam1-tau-1_r01_d5.png" style="width:46.0%"/></p>
+</div>
+<figcaption><strong class="cap-label">Figure 9.</strong> RK4 scheme carried out on the system showing the temporal behaviour with stress <span class="math inline">\(\tau=-1\)</span>, temperature restoring <span class="math inline">\(\gamma=1\)</span>, and salinity forcing <span class="math inline">\(D=1\)</span>, with step size 0.01 over 10000 steps. Salinty forcing is turned on by the heaviside function at time <span class="math inline">\(t=50\)</span>. Here we see how salinity forcing on the system affects the flow rate, causing oscillatory behaviour. The system settles to a weak salinity mode when we increase the forcing term of salinity to <span class="math inline">\(D=5\)</span>.</figcaption>
+</figure>
+<figure id="RK4stresssaltrestorenodelay">
+<div class="center">
+<img alt="" loading="lazy" src="figures/03-thermohaline-circulation-rk4_nodelay_t50_f10_gam1-tau-1_r01.png" style="width:46.0%"/>
+</div>
+<figcaption><strong class="cap-label">Figure 10.</strong> Same as figure <a href="#RK4stresssaltrestoredelay">9</a> but with salinity forcing turned on from the start. We take <span class="math inline">\(D=\gamma=1\)</span> and <span class="math inline">\(\tau=-1\)</span>. The system oscillates between salinity and thermal modes and finally settles into a weak salinity mode of <span class="math inline">\(w=0.197\)</span>.</figcaption>
+</figure>
+<h2 id="num5-summary"><span class="sec-num">5</span>Summary</h2>
+<p>The one-dimensional geometry investigated in this report through numerical and analytical methods served as a great way of understanding the thermohaline circulation. However, modelling of this phenomena served to be very difficult. From the beginning the equations which governed each system needed to be reduced dramatically which was made easier through the use of non-dimensionlisation and without this tool, computational and numerical analysis would prove to be major challenge. For simple thermal convection we could see how adding the affects of stress from external sources caused the system to experience seemingly great changes in behaviour. The system transitioned from being completely stable to having its stability depending on another factor which created multiple scenarios for relatively low diffusive rates. As the system became highly diffusive the response in each of the systems remained the same.</p>
+<p>As we increased the amount of sources and terms in our system, we had created more complex situations, and needed to make simple assumptions in order to allow for simpler analysis. We observed, especially in <a href="#stress">3.2.1</a>, how relatively small changes in values for stress changed the complete behaviour and stability of the system. Similar changes from the simple salt system also occurred when including restoring in temperature, and stress resulted in unstable behaviour for a relatively weak salinity mode for low diffusive rates. To enclose, we analysed the behaviour of how the the MOC could respond to salt injections as a comparison of how Ocean masses would respond as they travel from the Pacfic to the the North Atlantic Oceans.</p>
+<h2 id="2ndorder"><span class="sec-num">A</span>Second-order dynamical systems</h2>
+<h3 id="nads"><span class="sec-num">A.1</span>Fixed-point analysis</h3>
+<p>In this section we will discuss the general case of a second-order dynamical system of the form <span class="math display">\[\begin{aligned}
+
+\frac{dx}{dt}&amp;=f(x,y),\\
+\frac{dy}{dt}&amp;=g(x,y),
+\end{aligned} \tag{82}\]</span></p>
+<p>and later will apply the same knowledge and analysis to systems of higher order. The above is defined to have a fixed point if for some values <span class="math inline">\((x^*,y^*)\)</span> we obtain <span class="math display">\[\begin{aligned}
+f(x^*,y^*)=g(x^*,y^*)=0. 
+\end{aligned}\]</span></p>
+<p>Now, if we consider a small change, <span class="math inline">\(\epsilon\)</span>, about each of the fixed points <span class="math inline">\((x^*,y^*)\)</span> where <span class="math inline">\(|\epsilon|\ll 1\)</span>, we linearise the system (82) as</p>
+<p><span class="math display">\[\begin{aligned}
+
+x(t)&amp;=x^*+\epsilon\hat{x}(t), \tag{83} \\
+y(t)&amp;=y^*+\epsilon\hat{y}(t). \tag{84} 
+\end{aligned}\]</span></p>
+<p>By substituting (85) into our system (82) and Taylor expanding about the fixed points we obtain <span class="math display">\[\begin{aligned}
+
+\epsilon \frac{d\hat{x}}{dt}&amp;=f(x^*,y^*)+\epsilon\hat{x}\frac{\partial f}{\partial x}(x^*,y^*)+\epsilon\hat{y}\frac{\partial f}{\partial y}(x^*,y^*), \tag{85} \\
+
+\epsilon \frac{d\hat{y}}{dt}&amp;=g(x^*,y^*)+\epsilon\hat{x}\frac{\partial g}{\partial x}(x^*,y^*)+\epsilon\hat{y}\frac{\partial g}{\partial y}(x^*,y^*). \tag{86} 
+\end{aligned}\]</span></p>
+<p>Since <span class="math inline">\(\epsilon\)</span> is assumed to be small we can disregard higher order terms and since we know <span class="math inline">\(f(x^*,y^*)=g(x^*,y^*)=0\)</span> this can be cancelled. Furthermore, dividing by <span class="math inline">\(\epsilon\)</span> we can write (85) and (86) as the following matrix system<span class="math inline">\(\colon\)</span> <span class="math display">\[\begin{aligned}
+
+\frac{d}{dt}\begin{pmatrix}\hat{x}\\ \hat{y}\end{pmatrix}=\begin{pmatrix}f_x &amp; f_y\\g_x&amp;g_y\end{pmatrix}\begin{pmatrix}\hat{x}\\ \hat{y}\end{pmatrix}, \tag{87} 
+\end{aligned}\]</span> where the <span class="math inline">\(2\times2\)</span> matrix is the Jacobian, <span class="math inline">\(\mathbf{J}\)</span>, of the linearised system evaluated at the fixed points and the subscripts denote the partial derivatives. We determine the behaviour of the system (87) entirely by its eigenvalues <span class="math inline">\(\lambda_1,\lambda_2\)</span> with corresponding eigenvectors <span class="math inline">\(\mathbf{v_1}=\begin{pmatrix}r_1 &amp; s_1\end{pmatrix}^\mathsf{T}\)</span>, <span class="math inline">\(\mathbf{v_2}= \begin{pmatrix}r_2 &amp;s_2\end{pmatrix}^\mathsf{T}\)</span>. Its solution is of the form <span class="math display">\[\begin{aligned}
+\begin{pmatrix}\hat{x}\\\hat{y}\end{pmatrix}=\begin{pmatrix}r_1\\s_1\end{pmatrix}e^{\lambda_1 t}+\begin{pmatrix}r_2\\s_2\end{pmatrix}e^{\lambda_2 t}. \tag{88} 
+\end{aligned}\]</span></p>
+<p>We can see above that for positive eigenvalues the system will be unstable and for negative it will experience stable behaviour.</p>
+<p>Similarly, for complex eigenvalues of the form <span class="math inline">\(\lambda_{1,2}=\alpha \pm i\beta\)</span> we have the solution<span class="math inline">\(\colon\)</span> <span class="math display">\[\begin{aligned}
+\hat{x}(t)&amp;=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t)) \tag{89} \\
+\hat{y}(t)&amp;=e^{\alpha t}(C\cos(\beta t)+D\sin(\beta t)), \tag{90} 
+\end{aligned}\]</span> where <span class="math inline">\(A,B,C\)</span> and <span class="math inline">\(D\)</span> are constants. And so the system will experience oscillations in time in both <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> and we can see how the sign of the real part, <span class="math inline">\(\alpha\)</span>, determines the behaviour of the solution. When <span class="math inline">\(\alpha\)</span> is positive the solution will grow in time and for negative <span class="math inline">\(\alpha\)</span> the solution will decay.</p>
+<h3 id="bifurcations"><span class="sec-num">A.2</span>Bifurcations</h3>
+<p>A system of ODEs of the form <span class="math display">\[\begin{aligned}
+\frac{d\mathbf{x}}{dt}=f(\mathbf{x},\mu), \tag{91} 
+\end{aligned}\]</span> has a bifurcation if there is an observable change in the behaviour of the systems at some point <span class="math inline">\(\mu=\mu^*\)</span>, usually we judge this ‘change’ by a change in the stability of fixed points. We usually deal with two general types of bifurcations, when a real eigenvalue becomes zero and when a pair of complex eigenvalues cross the real axis, known as stationary and oscillatory respectively.</p>
+<section class="references"><h2 id="references">References</h2><ol><li id="ref-oceanography">Dijkstra, H. (2007). <em>Nonlinear physical oceanography.</em> 2nd ed. Dordrecht: Springer.</li>
+<li id="ref-wunch2">Wunsch, C. (2002). <em>OCEANOGRAPHY: What Is the Thermohaline Circulation?</em>. Science, 298(5596), pp.1179-1181.</li>
+<li id="ref-wunch">WUNSCH, C. (2005). <em>Thermohaline loops, Stommel box models, and the Sandstrom theorem.</em> Tellus A, 57(1), pp.84-99.</li>
+<li id="ref-rahmstorf">Rahmstorf, S., (2006) <em>Thermohaline Ocean Circulation.</em> In: Encyclopedia of Quaternary Sciences, Edited by S. A. Elias. Elsevier: Amsterdam.</li>
+<li id="ref-paterson">Paterson, A. (1997). <em>A first course in fluid dynamics.</em> Cambridge: Cambridge University Press.</li>
+<li id="ref-physicstoday">Physicstoday.scitation.org. (2017). <em>Why the Atlantic has an overturning current while the Pacific does not.</em> [online] Available at: <a class="uri" href="http://physicstoday.scitation.org/do/10.1063/PT.6.1.20171012a/full/">http://physicstoday.scitation.org/do/10.1063/PT.6.1.20171012a/full/</a> [Accessed 15 Oct. 2017].</li>
+<li id="ref-stogartz">Stogatz, S. (1994). <em>Nonlinear Dynamics and Chaos. 1st ed. Reading, Massachusetts:</em> Perseus Books Publishing L.L.C.</li>
+<li id="ref-huang">Woods Hole Oceanographic Institution. (2017). <em>Lecture 3. Sandstrom Theory</em>. [online] Available at: <a class="uri" href="http://www.whoi.edu/science/po/people/rhuang/Lecture/03Sandstr.pdf">http://www.whoi.edu/science/po/people/rhuang/Lecture/03Sandstr.pdf</a> [Accessed 15 Nov. 2017].</li>
+<li id="ref-roquet">Roquet, F., Lindqvist, R., Pollmann, F., Ferreira, D. and Madec, G. (2017). <em>Stability of the thermohaline circulation examined with a one-dimensional fluid loop</em>. Tellus A: Dynamic Meteorology and Oceanography, 69(1), p.1380490.</li>
+<li id="ref-moc">Schmittner, A., Chiang, J. and Hemming, S. (2017). <em>Introduction: The Ocean’s Meridional Overturning Circulation.</em> [online] Oregon State University. Available at: <a class="uri" href="http://people.oregonstate.edu/~schmita2/pdf/S/schmittner07agu_intro.pdf">http://people.oregonstate.edu/~schmita2/pdf/S/schmittner07agu_intro.pdf</a> [Accessed 19 Nov. 2017].</li>
+<li id="ref-dijkstra">Dijkstra, H. and Weijer, W. (2005). <em>Stability of the Global Ocean Circulation: Basic Bifurcation Diagrams</em>. Journal of Physical Oceanography, 35(6), pp.933-948.</li></ol></section>
+<!--ARTICLE-END--></article>
+<script>window.__ARTICLE_SOURCE=document.getElementById('paper-body').innerHTML.replace(/<!--ARTICLE-(START|END)-->/g,'').replace(/^\n|\n$/g,'');</script>
+<aside class="related" id="related"></aside>
+</main>
+</div>
+<div class="pager"><button class="btn" id="pager-prev" type="button">&larr;</button><span id="pager-count"></span><button class="btn" id="pager-next" type="button">&rarr;</button></div>
+<footer class="site">&copy; Waqas Rasul</footer>
+<script src="../../assets/paper.js"></script>
+<script src="../../assets/admin.js"></script>
 </body>
 </html>

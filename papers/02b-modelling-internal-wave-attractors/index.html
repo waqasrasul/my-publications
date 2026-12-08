@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Modelling Internal Wave Attractors — Waqas Rasul</title>
+<meta name="description" content="The main reason for an interest in this research topic is largely due to the works of [ 1 ] , [ 2 ] and [ 3 ] in which we try to replicate and mimic the results obtained therein.">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body data-slug="02b-modelling-internal-wave-attractors" data-path="papers/02b-modelling-internal-wave-attractors/index.html">
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<div class="layout">
+<details class="toc" open><summary>Contents</summary><ol><li class="l2"><a href="#sec-intro">1 Introduction</a></li><li class="l3"><a href="#sec-experiment">1.1 A wave attractor experiment</a></li><li class="l3"><a href="#sec-georelevance">1.2 Geophysical relevance</a></li><li class="l2"><a href="#sec-background">2 Mathematical background</a></li><li class="l3"><a href="#sec-govequations">2.1 Governing equations</a></li><li class="l3"><a href="#sec-bimodalmap">2.2 Obtaining a two parameter map</a></li><li class="l3"><a href="#sec-bifurcationLyapunov">2.3 Bifurcation diagram and Lyapunov exponents</a></li><li class="l2"><a href="#sec-overview">3 Overview of the program</a></li><li class="l3"><a href="#sec-usingprogram">3.1 Using the program</a></li><li class="l2"><a href="#num4-discussion">4 Discussion</a></li><li class="l3"><a href="#sec-limitations">4.1 Limitations</a></li><li class="l3"><a href="#sec-furtherwork">4.2 Further work</a></li><li class="l2"><a href="#references">References</a></li><li class="l2"><a href="#numa-parabolic-basin">A Parabolic basin</a></li><li class="l3"><a href="#appendix-poincareparabolic">A.1 Poincaré plot</a></li><li class="l3"><a href="#appendix-attractorexperiment">A.2 A wave attractor experiment</a></li></ol></details>
+<main>
+<div class="kicker">Applied Mathematics &amp; Modelling</div>
+<h1 class="title">Modelling Internal Wave Attractors</h1>
+<p class="byline">Waqas Rasul</p>
+
+<article id="paper-body" class="paper-body"><!--ARTICLE-START-->
+<h2 id="sec-intro"><span class="sec-num">1</span>Introduction</h2>
+<p>The main reason for an interest in this research topic is largely due to the works of <span>[</span><a href="#ref-geometric">1</a><span>]</span>, <span>[</span><a href="#ref-attractor">2</a><span>]</span> and <span>[</span><a href="#ref-maas1997">3</a><span>]</span> in which we try to replicate and mimic the results obtained therein. The journal, <span>[</span><a href="#ref-geometric">1</a><span>]</span>, is a fairly lengthy paper in which many geometric methods were used to understand the behaviour of wave attractors in different domains. One of these approaches, not discussed in this report, was the use of a wave tracing algorithm by making use of reflected characteristics. This was done by using the method of characteristics to solve (1) where characteristics pass through each successive surface intersections defined by the map (4), see Section <a href="#sec-bimodalmap">2.2</a>.</p>
+<p>The program is designed to be as user friendly as possible in which an experimental type of behaviour can be appreciated. For example, the user is free to choose from many initial conditions within the confines of the domain, and initial directions, whether leftward or rightward. This in practice, should allow one to see how the system may respond to changes in input values.</p>
+<h3 id="sec-experiment"><span class="sec-num">1.1</span>A wave attractor experiment</h3>
+<p>One of the most widely known experiments of internal wave attractors was carried out by <span>[</span><a href="#ref-maas1997">3</a><span>]</span> in which the geometrical results investigated in <span>[</span><a href="#ref-geometric">1</a><span>]</span> were confirmed. The experiment consisted of a tank in a uniformly stratified fluid with a slanting wall. The tank was vertically displaced with varying frequencies and after a certain amount of periods we see, at specific frequencies, <em>focusing</em> become dominant. The wave rays reflect off the boundary to form the wave attractor as can be seen in Appendix <a href="#appendix-attractorexperiment">A.2</a>, Figure <a href="#fig-attractorexperiment">8</a>. In a dynamical context this can be seen as the rays forming closed orbits and we intend to model them by their surface intersections in a simplified domain.</p>
+<h3 id="sec-georelevance"><span class="sec-num">1.2</span>Geophysical relevance</h3>
+<p>In the context of environmental modelling, the geophysical application of wave attractors must be appreciated in order to understand its relevance, and why such a topic has been chosen as the basis of this project. The Earth contains a liquid outer core with constant density which can be modelled as a homogeneous fluid in a spherical shell <span>[</span><a href="#ref-attractor">2</a><span>]</span>. In this geometry, we can understand wave attractors which support inertial waves. The boundaries in this setting also allow for focusing to dominate over defocusing, and the occurrence of focusing in mixing processes in the Ocean is thought to drive eastward zonal currents. Wave attractors have also been observed in small lakes <span>[</span><a href="#ref-nepf_2000">4</a><span>]</span> as well as confirmed in experiments, see Figure <a href="#fig-attractorexperiment">8</a>.</p>
+<h2 id="sec-background"><span class="sec-num">2</span>Mathematical background</h2>
+<p>In this section a brief overview of the most useful equations will be outlined with a clear explanation of their meanings. For more information about the derivation of these equations, see <span>[</span><a href="#ref-geometric">1</a><span>]</span>.</p>
+<h3 id="sec-govequations"><span class="sec-num">2.1</span>Governing equations</h3>
+<p>The governing equation of internal wave attractors in a confined domain, filled with stably stratified fluid is non-dimensionally given by <span class="math display">\[\begin{aligned}
+    \frac{\partial^2 \Psi}{\partial z^2}-\frac{\partial^2 \Psi}{\partial x^2}=0. \tag{1} 
+\end{aligned}\]</span> This is familiar to the usual wave equation, only this time determined in spatial coordinates <span class="math inline">\(x\)</span>, and <span class="math inline">\(y\)</span>. Along the boundary, <span class="math inline">\(\delta S\)</span>, we apply <span class="math display">\[\begin{gathered}
+    \Psi=0 \text{ at } z=0,\:-\tau h(x), \tag{2} 
+\end{gathered}\]</span> so the streamfunction <span class="math inline">\(\Psi\)</span> vanishes, and <span class="math inline">\(\tau\)</span> is the depth of the basin topography which we are working in. The shape of the domain is given by <span class="math inline">\(h(x)\)</span>, and in a symmetrically shaped topography <span class="math inline">\(h(\pm 1)=0\)</span>, where <span class="math inline">\(-1 \leq x \leq 1\)</span>.</p>
+<h3 id="sec-bimodalmap"><span class="sec-num">2.2</span>Obtaining a two parameter map</h3>
+<p>The map of successive surface intersections will be defined as <span class="math inline">\(S(x_0)=\{x_n,\:x_{n+1},...\}\)</span>, for integer <span class="math inline">\(n\)</span>. By forward and backward iteration of this map, following characteristics passing through this point, we are able to detect <em>focusing</em> or <em>defocusing</em>. Focusing can be thought of as the maps approach toward a limit cycle through its reflecting characteristics. This limit cycle can be characterised by the number of surface intersections it has, known as the period. The limit cycle also constitutes as the wave attractor in a dynamical context.</p>
+<p>If we define the non-dimensional topography as <span class="math inline">\(H(x)=\tau h(x)\)</span>, then a two-parameter bucket-shaped topography can be given as <span class="math display">\[H(x)= \left\{\begin{array}{ll}
+        \mu(1-x), &amp;x\in(d, 1)\\
+        \mu(1-d), &amp;x\in(-d,d)\\
+        \mu(1+x), &amp;x\in(-1,-d)
+        \end{array}.\right \tag{3}\]</span> Compared to the width of the basin the bottom is flat. The relative size of the basin is <span class="math inline">\(d\)</span>, and does not change. Equation (3) is also defined by a second parameter <span class="math inline">\(\mu\)</span> which is the tangent of the angle of the sloping side wall <span>[</span><a href="#ref-geometric">1</a><span>]</span>. This parameter is restricted to an upper bound of <span class="math inline">\(\mu=1/(1-d)\)</span> which limits reflections at the bottom to at most two reflections prior to reaching the surface. The dimensionless depth is given by <span class="math inline">\(\tau=\mu(1-d)\)</span>. Finally, the bi-modal map for which we can construct the bifurcation (Poincaré) and Lyapunov plots can be summarised as <span class="math display">\[\mathbf{T}(x,s)= \left\{\begin{array}{lrl}
+        (X(x),s), &amp; \text{if }s=+1, &amp;-1\leq x\leq x_s\\
+        (Y(x),-s), &amp; \text{if }s=+1, &amp;x_s\leq x\leq 1\\
+        (-X(-x),s), &amp; \text{if }s=-1, &amp;-x_s\leq x\leq 1\\
+        (-Y(-x),-s), &amp; \text{if }s=-1, &amp;-1\leq x\leq -x_s
+        \end{array}.\right \tag{4}\]</span> The rightward (leftward) map is defined for <span class="math inline">\(s=+1\:(-1)\)</span> and <span class="math display">\[\begin{aligned}
+    X(x)=x+2\mu(1-d). \tag{5} 
+\end{aligned}\]</span> Also, <span class="math display">\[Y(x)= \left\{\begin{array}{ll}
+        \frac{1+\mu}{1-\mu}x + 2\mu\frac{d-\mu+d\mu}{\mu -2}, &amp;x\in(x_s,d(1+\mu)-\mu)\\
+        \frac{1-\mu}{1+\mu}x-2\mu(1-d)+2\frac{\mu}{1+\mu}, &amp;x \in (d(1+\mu)-\mu,1)
+        \end{array},\right \tag{6}\]</span> and <span class="math display">\[\begin{aligned}
+    x_s=1-2\mu(1-d) \tag{7} 
+\end{aligned}\]</span> is the point that is mapped onto the corner of the basin.</p>
+<p>If we begin iterating the map (4) in an initial rightward direction, <span class="math inline">\(s_0=+1\)</span>, then iteration in the rightward mode is continued until we obtain a value for <span class="math inline">\(x\in [x_s,1)\)</span>. Upon reaching this we shift to the leftward mode, <span class="math inline">\(s_0=+1\)</span>, until we reach an <span class="math inline">\(x\in(-1,-x_s]\)</span>. From here, we return to the rightward mode again. So, when in a rightward (leftward) mode, reflection is usually accompanied with sign changes of <span class="math inline">\(s\)</span>. This idea is key, and serves as the basis for the numerical implementation.</p>
+<h3 id="sec-bifurcationLyapunov"><span class="sec-num">2.3</span>Bifurcation diagram and Lyapunov exponents</h3>
+<p>The limit cycles (attractors) occur as a result of a ray trajectory leading to <em>focusing</em> which results in the same surface intersections being visited periodically. For the map of successive surface intersections <span class="math inline">\(S(x_0)\)</span>, we can iterate this for a large amount of times over a range of the variable quantity <span class="math inline">\(\mu\)</span> to investigate which values of <span class="math inline">\(\mu\)</span> a simple, low-period, attractor occurs.</p>
+<p>For initially rightward moving characteristics, <span class="math inline">\(s_0\)</span>, we define the Lyapunov exponent, <span class="math inline">\(\lambda_+\)</span>, as <span class="math display">\[\begin{aligned}
+    \lambda_+ = \lim_{N\to\infty}\frac{1}{N}\sum_{n=0}^{N-1}\ln{\left|\frac{dT_1(x_n,s_n)}{dx}\right|}, \tag{8} 
+\end{aligned}\]</span> which measures the absolute convergence and divergence of neighbouring characteristics. For <span class="math inline">\(s_0=-1\)</span>, we define its associated Lyapunov exponent in the same manner, <span class="math inline">\(\lambda_-\)</span>. Essentially, the Lyapunov plots should be used together with its associated Poincaré plot to further analyse the response of the system for certain values of the parameter <span class="math inline">\(\mu\)</span>.</p>
+<h2 id="sec-overview"><span class="sec-num">3</span>Overview of the program</h2>
+<p>The program takes in six inputs from a user for which two plots are generated, the Poincaré diagrams and their respected Lyapunov plots. In essence, the diagrams are generated with the help of the bi-modal map (4) for which rays reflect at the bottom of the basin at most twice prior to reaching the surface. The program initially outlines the details and basic information for the user to start inputting values. The main script from which the user interacts makes use of several conditional statements to ensure that the user can only enter the correct values, limited by the ideas discussed in Section <a href="#sec-background">2</a>. This is done through the use of <span class="smallcaps">WHILE</span> statements so the program does not self-terminate upon an invalid entry.</p>
+<p>Once the user has entered a value for all inputs, the Poincaré, and Lyapunov diagrams are produced. When produced, the menu bar will be suppressed so no settings can be altered. In the lower left corner, the user has the option to save the figure and is then prompted to name the file for which it saves in the working directory.</p>
+<h3 id="sec-usingprogram"><span class="sec-num">3.1</span>Using the program</h3>
+<p>In order to use the program, rigorous testing was carried out to make sure it worked sufficiently. Since the function files were very large, some of the biggest obstacles included finding out where a specific problem occurred. For example, many attempts were made at trying to produce Figure <a href="#fig-lypexponent1">2</a> before finding the problem. This was a very easy mistake to make considering the amount of equations and conditional statements in the program. To overcome this, it was a good idea to run sections of code to see where the problem was. Figures <a href="#fig-bucketbif1">1</a> and <a href="#fig-lypexponent1">2</a> were produced to determine whether the results matched against <span>[</span><a href="#ref-geometric">1</a><span>]</span>, and Figures <a href="#fig-bucketbif2">3</a>–<a href="#fig-lypexponent3">6</a> were produced to visually confirm the deductions made in this paper.</p>
+<p>By running the program for a choice of inputs outlined in Figures <a href="#fig-bucketbif1">1</a>–<a href="#fig-lypexponent3">6</a>, we can characterise the attractor by its surface reflections. Figure <a href="#fig-bucketbif1">1</a> shows regions of constant-period attractors separated with windows of high-period. Within these windows, one may be quick to assume chaos. But, by examining the respected Lyapunov exponents, we can see a similar pattern of behaviour, with exponents always remaining below zero. A positive exponent indicates chaos. If we observe Figures <a href="#fig-bucketbif1">1</a> and <a href="#fig-lypexponent1">2</a> we can see that for the high-period windows, there is a strong convergence rate toward zero. For the low-period regions, the Lyapunov exponents diverge away from zero negatively.</p>
+<figure id="fig-bucketbif1">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-bifurcationbucket1.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 1.</strong> Bifurcation diagram for the bucket shaped basin. Here, we used the initial condition <span class="math inline">\(x_0=0.15\)</span>, with <span class="math inline">\(1 \leq \mu \leq 5\)</span> and 300 linearly spaced points between them. Also, we take <span class="math inline">\(d=0.8\)</span> and start the iteration for initially rightward moving characteristics, <span class="math inline">\(s_0=+1\)</span>. Its bifurcation plot resembles Figure <a href="#fig-poincareparabolic">7</a> in Appendix <a href="#appendix-poincareparabolic">A.1</a>, and confirms the analysis produced by <span>[</span><a href="#ref-geometric">1</a><span>]</span>.</figcaption>
+</figure>
+<figure id="fig-lypexponent1">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-lyapunovexponent1.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 2.</strong> Lyapunov plot for the bucket shaped basin. The same input values used for Figure <a href="#fig-bucketbif1">1</a>. Over the range of <span class="math inline">\(\mu\)</span>, the Lyapunov exponents almost exactly replicate the behaviour of the low and high period regions seen in Figure <a href="#fig-bucketbif1">1</a>. In regions of low-period attractors, the Lyapunov exponents strongly diverge in the negative direction and for the high-period windows, the exponents converge toward zero.</figcaption>
+</figure>
+<figure id="fig-bucketbif2">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-bifurcationbucket2.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 3.</strong> Bifurcation diagram for the bucket shaped basin. Same input values used as Figure <a href="#fig-bucketbif1">1</a> but with <span class="math inline">\(d=0.9\)</span> and 500 linearly spaced points between <span class="math inline">\(1\leq\mu\leq10\)</span>. We have chosen <span class="math inline">\(d\)</span> to be close to one and, in line with the conclusions of <span>[</span><a href="#ref-geometric">1</a><span>]</span>, it resembles the same behaviour of a rectangular topography.</figcaption>
+</figure>
+<figure id="fig-lypexponent2">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-lyapunovexponent2.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 4.</strong> Lyapunov plot for the bucket shaped basin. The same input values used for Figure <a href="#fig-bucketbif2">3</a>. Again, the Lyapunov exponents match their respected Poincaré plots in regions of low and high periods.</figcaption>
+</figure>
+<figure id="fig-bucketbif3">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-bifurcationbucket3.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 5.</strong> Bifurcation diagram for the bucket shaped basin. Same input values used as Figure <a href="#fig-bucketbif1">1</a> but with <span class="math inline">\(d=0.5\)</span>. Because of the upper bound on <span class="math inline">\(\mu\)</span>, this leads to <span class="math inline">\(1\leq\mu\leq2\)</span>. Here, the explosive high-period windows have vanished and we have period-two orbits for all frequencies. This behaviour will remain for all <span class="math inline">\(d\leq0.5\)</span>, and also confirms the deductions of <span>[</span><a href="#ref-geometric">1</a><span>]</span>.</figcaption>
+</figure>
+<figure id="fig-lypexponent3">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-lyapunovexponent3.png" style="width:67.5%"/>
+<figcaption><strong class="cap-label">Figure 6.</strong> Lyapunov plot for the bucket shaped basin. The same input values used for Figure <a href="#fig-bucketbif3">5</a>. The Lyapunov exponents begin very small and negative, and slowly increase following a logarithmic-type behaviour.</figcaption>
+</figure>
+<h2 id="num4-discussion"><span class="sec-num">4</span>Discussion</h2>
+<h3 id="sec-limitations"><span class="sec-num">4.1</span>Limitations</h3>
+<p>Some of the limitations of this program is in its numerical and computational strain on a system, and the power needed due to the complexity of its computations. This stems from the bi-modal map itself because of the conditional statements required at every step, coupled with the fact that many iterations must be computed within a nested loop. Additionally, due to this complexity, one may feel restricted to analysing only the Poincaré and Lyapunov plots in only one domain at one time. The initial aim of this report was to allow the user to choose from many closed domains, where the program would produce specific plots accordingly. The possibilities of making a program suited for multiple topographies is possible, however, the computational strains only increase for more complex domains and would require even larger amounts of code since they will be defined by different maps to equation (4). In a simpler domain, like the parabolic basin for example, the bi-modal map for which the code is largely based on, is completely different to the case used in this report. This would almost certainly double the workload, putting greater strain on computational power.</p>
+<h3 id="sec-furtherwork"><span class="sec-num">4.2</span>Further work</h3>
+<p>In section <a href="#sec-georelevance">1.2</a> the idea of inertial waves was vaguely discussed. Now, for the purposes of this report, we aimed to characterise wave attractors by their surface intersections in a closed, relatively simple, domain. We also limited the supercritical topography for waves to reflect off the basin at most twice. This was done by placing an upper bound of <span class="math inline">\(\mu=1/(1-d)\)</span>. For complex situations, closer to real world phenomenon like the Earth’s core, one can consider the study of inertial wave attractors. Such a geometry could support periodic orbits of inertial waves <span>[</span><a href="#ref-attractor">2</a><span>]</span>. It also provides greater insight into the nature of wave attractors.</p>
+<section class="references"><h2 id="references">References</h2><ol><li id="ref-geometric">Maas, L. &amp; Lam, F. P. (1995). Geometric focusing of internal waves.</li>
+<li id="ref-attractor">Maas, L. (2005). Wave attractors: Linear yet nonlinear..</li>
+<li id="ref-maas1997">Maas, L. R. M. et al. (1997). Observation of an internal wave attractor in a confined, stably stratified fluid. <em>Nature</em>, 388, 557-561. Macmillan Magazines Ltd.. <a href="http://dx.doi.org/10.1038/41509">http://dx.doi.org/10.1038/41509</a></li>
+<li id="ref-nepf_2000">Fricker, P. D. &amp; Nepf, H. M. Bathymetry, stratification, and internal seiche structure. <em>Journal of Geophysical Research: Oceans</em>, 105(C6), 14237-14251. <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060">https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2000JC900060</a></li>
+<li id="ref--"><em>[reference "*" not found in source]</em></li></ol></section>
+<h2 id="numa-parabolic-basin"><span class="sec-num">A</span>Parabolic basin</h2>
+<p>The results and any analysis in this appendix section is taken from previous work and is merely intended to serve as means of further understanding the concept of wave attractors. It is also intended to draw parallels with some of the results obtained in the report.</p>
+<h3 id="appendix-poincareparabolic"><span class="sec-num">A.1</span>Poincaré plot</h3>
+<figure id="fig-poincareparabolic">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-poincare_figure8_redone.png" style="width:65.0%"/>
+<figcaption><strong class="cap-label">Figure 7.</strong> This figure was produced for the MATH5458M project and serves as a visual comparison to the Poincaré plot in Figure <a href="#fig-bucketbif1">1</a>. This plot uses 1600 <span class="math inline">\(\tau\)</span> values with <span class="math inline">\(s_0=+1\)</span>. Also, 1100 iterations used, and we plot the last 200 points with <span class="math inline">\(x_0=0.123456789\)</span> </figcaption>
+</figure>
+<h3 id="appendix-attractorexperiment"><span class="sec-num">A.2</span>A wave attractor experiment</h3>
+<figure id="fig-attractorexperiment">
+<img alt="" loading="lazy" src="figures/02b-modelling-internal-wave-attractors-waveattractorexperiment.png" style="width:50.0%"/>
+<figcaption><strong class="cap-label">Figure 8.</strong> An image of a wave attractor in a tank with one sloping boundary. The dye lines make visible the closed rectangular loop which forms the wave attractor. Figure taken from <span>[</span><a href="#ref-maas1997">3</a><span>]</span>.</figcaption>
+</figure>
+
+<!--ARTICLE-END--></article>
+<script>window.__ARTICLE_SOURCE=document.getElementById('paper-body').innerHTML.replace(/<!--ARTICLE-(START|END)-->/g,'').replace(/^\n|\n$/g,'');</script>
+<aside class="related" id="related"></aside>
+</main>
+</div>
+<div class="pager"><button class="btn" id="pager-prev" type="button">&larr;</button><span id="pager-count"></span><button class="btn" id="pager-next" type="button">&rarr;</button></div>
+<footer class="site">&copy; Waqas Rasul</footer>
+<script src="../../assets/paper.js"></script>
+<script src="../../assets/admin.js"></script>
+</body>
+</html>

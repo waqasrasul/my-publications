@@ -1,0 +1,126 @@
+{
+ "01-rotating-double-diffusive-convection": [
+  {
+   "title": "Salt Fingers (double diffusion)",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 10 — pseudo-spectral salt-finger solver with salinity, temperature and vorticity views"
+  }
+ ],
+ "02-internal-wave-attractors": [
+  {
+   "title": "Wave Attractor Limit Cycle in a Parabolic Channel",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 02"
+  },
+  {
+   "title": "Bifurcation Scanner & Physical Channel Domain",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 03"
+  },
+  {
+   "title": "Fractal Space Expansion Zoom",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 04"
+  },
+  {
+   "title": "Trapezoidal Basin Convergence Landscape & Ray Solver",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 05"
+  },
+  {
+   "title": "Lyapunov Exponents",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 15"
+  },
+  {
+   "title": "Parabolic Attractor Streamfunction Ψ",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 16"
+  },
+  {
+   "title": "Caustic 4-Panel Suite",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 23"
+  }
+ ],
+ "02b-modelling-internal-wave-attractors": [
+  {
+   "title": "Bifurcation Scanner & Physical Channel Domain",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 03"
+  },
+  {
+   "title": "Fractal Space Expansion Zoom",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 04"
+  },
+  {
+   "title": "Lyapunov Exponents",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 15"
+  }
+ ],
+ "04-quantum-cryptography": [
+  {
+   "title": "Shor’s Algorithm",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 13 — step-by-step evolution of the quantum factoring algorithm"
+  }
+ ],
+ "10-tsunami-source-propagation-dispersion": [
+  {
+   "title": "Deep-Water Wave Dispersion",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 06 — dispersive spreading of a wave packet"
+  },
+  {
+   "title": "3D Wave Interaction",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 07 — single and twin-source surface waves"
+  }
+ ],
+ "01s-double-diffusive-convection-slides": [
+  {
+   "title": "Salt Fingers (double diffusion)",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 10 — pseudo-spectral salt-finger solver with salinity, temperature and vorticity views"
+  }
+ ],
+ "02s-internal-wave-attractors-slides": [
+  {
+   "title": "Wave Attractor Limit Cycle in a Parabolic Channel",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 02"
+  },
+  {
+   "title": "Bifurcation Scanner & Physical Channel Domain",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 03"
+  },
+  {
+   "title": "Fractal Space Expansion Zoom",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 04"
+  },
+  {
+   "title": "Trapezoidal Basin Convergence Landscape & Ray Solver",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 05"
+  },
+  {
+   "title": "Lyapunov Exponents",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 15"
+  },
+  {
+   "title": "Parabolic Attractor Streamfunction Ψ",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 16"
+  },
+  {
+   "title": "Caustic 4-Panel Suite",
+   "url": "https://waqasrasul.github.io/fluid-research/",
+   "note": "Module 23"
+  }
+ ]
+}
