@@ -1,0 +1,4 @@
+.tplayer{margin:.4rem auto;max-width:720px}.tplayer canvas{width:100%;height:auto;display:block}
+.tp-ctl{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;font:.88rem system-ui,sans-serif;margin-top:.4rem}
+.tp-ctl button{font:inherit;padding:.35rem .7rem;border-radius:8px;border:1px solid #8886;background:transparent;color:inherit;cursor:pointer}
+.tp-ctl input{flex:1;min-width:140px}.tp-lab{opacity:.85}
