@@ -1,5 +1,8 @@
 :root{--bg:#fafaf9;--surface:#fff;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--accent:#1e3a8a;--accent-soft:#eef2ff;--code:#f5f5f4;--ok:#166534;--warn:#92400e}
-@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--surface:#171412;--ink:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#93c5fd;--accent-soft:#1e293b;--code:#1c1917}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a09;--surface:#171412;--ink:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#93c5fd;--accent-soft:#1e293b;--code:#1c1917}}
+:root[data-theme="dark"]{--bg:#0c0a09;--surface:#171412;--ink:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#93c5fd;--accent-soft:#1e293b;--code:#1c1917}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
@@ -64,3 +67,21 @@ body.present .pager{display:flex}
 #admin-panel textarea{width:100%;min-height:16rem;font:12.5px/1.5 ui-monospace,Menlo,monospace}
 #admin-panel .status{color:var(--muted);min-height:1.3rem}#admin-panel .issues{margin:.5rem 0;padding-left:1.1rem;color:var(--warn)}
 @media print{.site-bar,.toc,#admin-panel,.pager{display:none!important}body{background:#fff;color:#000;font-size:11pt}.layout{display:block;padding:0}}
+
+/* long URLs and references wrap instead of overflowing the page */
+article p,article li,article figcaption,.references li,.references p{overflow-wrap:anywhere}
+article a.uri,article .references a{word-break:break-all}
+.references{font-size:.9rem;line-height:1.55}.references p{margin:.55rem 0;padding-left:1.4rem;text-indent:-1.4rem}
+/* wide equations scroll inside their own block */
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.2rem 0}
+/* figures drawn in code follow the page theme */
+figure.codefig svg,.figure svg{display:block;margin:0 auto;max-width:100%;height:auto;color:var(--ink)}
+.figure{margin:1.6rem 0;overflow-x:auto}
+/* line-plot rasters (white background) are recoloured in dark mode so axes and lines stay visible */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.plot{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
+:root[data-theme="dark"] img.plot{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.theme-btn{min-width:5.2rem}
+
+.site-bar .right{flex-wrap:nowrap}.site-bar .btn,.site-bar a{white-space:nowrap}
+@media(max-width:520px){.site-bar{padding:.5rem .75rem}.site-bar .btn{padding:.4rem .55rem}.site-bar #admin-toggle{display:none}}
+.theme-btn{min-width:4.6rem}

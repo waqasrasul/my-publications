@@ -1,5 +1,21 @@
 /* Shared reader behaviour: scroll-spy TOC, wide-table wrappers, slide mode, related simulations. */
 (function () {
+  // colour theme: auto -> light -> dark
+  var tb = document.getElementById('theme-toggle');
+  if (tb) {
+    var order = ['auto', 'light', 'dark'];
+    var cur = function () { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } };
+    var apply = function (m) {
+      if (m === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = m;
+      tb.textContent = '\u25d0 ' + m.charAt(0).toUpperCase() + m.slice(1);
+    };
+    apply(cur());
+    tb.addEventListener('click', function () {
+      var n = order[(order.indexOf(cur()) + 1) % 3];
+      try { if (n === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', n); } catch (e) {}
+      apply(n);
+    });
+  }
   var body = document.body;
   // wrap tables so they scroll sideways on phones
   document.querySelectorAll('article table').forEach(function (t) {

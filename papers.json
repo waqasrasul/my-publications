@@ -61,5 +61,12 @@
   "kind": "paper",
   "summary": "A numerical case study of Hurricane Katrina comparing two convection parameterisation schemes (revision in progress).",
   "figures": 23
+ },
+ {
+  "slug": "05-navier-stokes-existence-smoothness",
+  "title": "Navier–Stokes Existence and Smoothness",
+  "kind": "paper",
+  "summary": "Clay Millennium Prize problem: statement, proof structure and summary.",
+  "figures": 2
  }
 ]

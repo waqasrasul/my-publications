@@ -6,11 +6,12 @@
 <title>Internal Wave Attractors (Slides) — Waqas Rasul</title>
 <meta name="description" content="Applications include understanding oscillations in the Earth’s liquid core and the stability of a spinning spacecraft [ 1 ] .">
 <link rel="stylesheet" href="../../assets/site.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true,macros:{dag:'{\\dagger}',ddag:'{\\ddagger}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body data-slug="02s-internal-wave-attractors-slides" data-path="papers/02s-internal-wave-attractors-slides/index.html">
-<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" id="present-toggle" type="button">Present</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn theme-btn" id="theme-toggle" type="button" aria-label="Colour theme">&#9680; Auto</button><button class="btn" id="present-toggle" type="button">Present</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
 <div class="layout">
 <details class="toc" open><summary>Contents</summary><ol><li class="l2"><a href="#introduction">Introduction</a></li><li class="l3"><a href="#introduction-and-motivation">Introduction and motivation</a></li><li class="l3"><a href="#internal-gravity-waves">Internal gravity waves</a></li><li class="l3"><a href="#what-are-internal-gravity-waves">What are internal gravity waves?</a></li><li class="l3"><a href="#experiment">Experiment</a></li><li class="l3"><a href="#an-experiment">An experiment</a></li><li class="l2"><a href="#governing-equations">Governing equations</a></li><li class="l3"><a href="#governing-equation">Governing equation</a></li><li class="l2"><a href="#solution-in-arbitrary-domains">Solution in arbitrary domains</a></li><li class="l3"><a href="#a-general-solution">A general solution</a></li><li class="l3"><a href="#parabolic-basin">Parabolic basin</a></li><li class="l3"><a href="#some-definitions">Some definitions</a></li><li class="l3"><a href="#parabolic-basin-2">Parabolic basin</a></li><li class="l4"><a href="#limit-cycle">Limit cycle</a></li><li class="l3"><a href="#approach-toward-a-limit-cycle">Approach toward a limit cycle</a></li><li class="l4"><a href="#bifurcation-diagram">Bifurcation diagram</a></li><li class="l3"><a href="#bifurcation-diagram-2">Bifurcation diagram</a></li><li class="l4"><a href="#lyapunov-exponents">Lyapunov exponents</a></li><li class="l3"><a href="#lyapunov-exponents-2">Lyapunov exponents</a></li><li class="l3"><a href="#computing-the-lyapunov-exponents">Computing the Lyapunov exponents</a></li><li class="l4"><a href="#bifurcation-diagram-revisited">Bifurcation diagram revisited</a></li><li class="l3"><a href="#reassessing-the-bifurcation-diagram">Reassessing the bifurcation diagram</a></li><li class="l2"><a href="#conclusion">Conclusion</a></li><li class="l3"><a href="#summary-and-other-work">Summary and other work</a></li><li class="l2"><a href="#references">References</a></li><li class="l3"><a href="#references-2">References</a></li><li class="l2"><a href="#references-3">References</a></li></ol></details>
 <main>
@@ -110,7 +111,7 @@
 <li><p>Solution of equation () following characteristics passing through each successive surface intersection.</p></li>
 <li><p>The limit cycle is the wave attractor.</p></li>
 </ul><figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-webplot.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-webplot.png"/>
 <figcaption>The internal wave rays bounce off the boundary, contracting onto a 2-limit cycle. Figure taken from <span>[</span><a href="#ref-geometric">2</a><span>]</span>.</figcaption>
 </figure>
 </div>
@@ -123,10 +124,10 @@
 </ul>
 <div class="columns">
 <figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-figure_7a_tau09_x0_015.png" style="width:80.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-figure_7a_tau09_x0_015.png" style="width:80.0%"/>
 <figcaption>Characteristics approach the same limit cycle.</figcaption>
 </figure><figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-webplot.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-webplot.png"/>
 <figcaption>Figure taken from <span>[</span><a href="#ref-geometric">2</a><span>]</span>.</figcaption>
 </figure>
 </div>
@@ -140,7 +141,7 @@
 <li><p>The occurrence of an attractor can be analysed over a range of depth values.</p></li>
 <li><p>Regions of a high and low-period attractors are separted by explosive windows.</p></li>
 </ul><figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-poincare_figure8_redone.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-poincare_figure8_redone.png"/>
 <figcaption>A bifurcation plot with 1600 <span class="math inline">\(\tau\)</span> values used for an initial rightward moving characteristic with initial condition <span class="math inline">\(x_0=0.123456789\)</span>.</figcaption>
 </figure>
 </div>
@@ -158,10 +159,10 @@
 <h3 class="unnumbered" id="computing-the-lyapunov-exponents">Computing the Lyapunov exponents</h3>
 <div class="columns">
 <figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-lyapunov_lambdaplus_x0_012345.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-lyapunov_lambdaplus_x0_012345.png"/>
 <figcaption>Lyapunov exponent for <span class="math inline">\(x_0=0.12345\)</span>.</figcaption>
 </figure><figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-lyapunov_lambdaplus_x0_012345_range.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-lyapunov_lambdaplus_x0_012345_range.png"/>
 <figcaption>Enlargement of Figure between <span class="math inline">\(2/3\leq\tau\leq \sqrt{5}-3/2\)</span>.</figcaption>
 </figure>
 </div>
@@ -171,10 +172,10 @@
 <h3 class="unnumbered" id="reassessing-the-bifurcation-diagram">Reassessing the bifurcation diagram</h3>
 <div class="columns">
 <figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-figure9_poincare.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-figure9_poincare.png"/>
 <figcaption>Zooming in on Figure .</figcaption>
 </figure><figure>
-<img alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-poincare_figure8_redone.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/02s-internal-wave-attractors-slides-poincare_figure8_redone.png"/>
 <figcaption>A bifurcation plot with 1600 for <span class="math inline">\(x_0=0.123456789\)</span>.</figcaption>
 </figure>
 </div>

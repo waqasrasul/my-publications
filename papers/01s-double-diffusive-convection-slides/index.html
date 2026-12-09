@@ -6,11 +6,12 @@
 <title>Linear Stability of Rotating Double-Diffusive Convection (Slides) — Waqas Rasul</title>
 <meta name="description" content="">
 <link rel="stylesheet" href="../../assets/site.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]'],['$$','$$']],tags:'none',processEscapes:true,macros:{dag:'{\\dagger}',ddag:'{\\ddagger}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body data-slug="01s-double-diffusive-convection-slides" data-path="papers/01s-double-diffusive-convection-slides/index.html">
-<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn" id="present-toggle" type="button">Present</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
+<header class="site-bar"><a href="../../index.html">&larr; All publications</a><span class="right"><button class="btn theme-btn" id="theme-toggle" type="button" aria-label="Colour theme">&#9680; Auto</button><button class="btn" id="present-toggle" type="button">Present</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><button class="btn" id="admin-toggle" type="button">Admin</button></span></header>
 <div class="layout">
 <details class="toc" open><summary>Contents</summary><ol><li class="l3"><a href="#overview">Overview</a></li><li class="l3"><a href="#introduction">Introduction</a></li><li class="l3"><a href="#rotating-ddc">Rotating DDC</a></li><li class="l3"><a href="#equations-and-parameters">Equations and parameters</a></li><li class="l3"><a href="#stability-analysis">Stability analysis</a></li><li class="l3"><a href="#pr-dependence">\(Pr\) dependence</a></li><li class="l3"><a href="#summary">Summary</a></li><li class="l3"><a href="#references">References</a></li><li class="l2"><a href="#references-2">References</a></li></ol></details>
 <main>
@@ -119,7 +120,7 @@
 <ul>
 <li><p><span class="math inline">\(Ra_c\)</span> is the minimum <span class="math inline">\(Ra\)</span> for which instability will manifest.</p></li>
 </ul><figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_0.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_0.png"/>
 <figcaption>Plot of <span class="math inline">\(Ra\)</span> against wavenumbers for <span class="math inline">\(Rs=0\)</span> and <span class="math inline">\(Ta\)</span> from 0 to <span class="math inline">\(10^6\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
 </figure>
 </div>
@@ -127,10 +128,10 @@
 <div class="slide">
 <div class="columns">
 <figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-0.png" style="width:95.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-0.png" style="width:95.0%"/>
 <figcaption>Plot of <span class="math inline">\(\log Ra_c\)</span> against <span class="math inline">\(\log Ta\)</span> for <span class="math inline">\(Ta=0\)</span> to <span class="math inline">\(Ta=10^{13}\)</span> and <span class="math inline">\(Rs=0\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
 </figure><figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_kh_rs-0.png" style="width:95.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_kh_rs-0.png" style="width:95.0%"/>
 <figcaption>Plot of <span class="math inline">\(k_{H_c}\)</span> against <span class="math inline">\(\log Ta\)</span> for for <span class="math inline">\(Ta=0\)</span> to <span class="math inline">\(Ta=10^{13}\)</span> and <span class="math inline">\(Rs=0\)</span>. <span class="math inline">\(Pr=0.025\)</span>, <span class="math inline">\(\tau=0.1\)</span></figcaption>
 </figure>
 </div>
@@ -138,10 +139,10 @@
 <div class="slide">
 <div class="columns">
 <figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-2000.png" style="width:95.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-logta_lograc_rs-2000.png" style="width:95.0%"/>
 <figcaption>Plot of <span class="math inline">\(\log(Ra_c)\)</span> against <span class="math inline">\(\log{Ta}\)</span> for <span class="math inline">\(Rs=2000\)</span>.</figcaption>
 </figure><figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_1000.png" style="width:95.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-min_kh_ta_0to1e6_rs_1000.png" style="width:95.0%"/>
 <figcaption>Plot of wavenumber against Ra.</figcaption>
 </figure>
 </div>
@@ -159,14 +160,14 @@
 <ul>
 <li><p>Must determine <span class="math inline">\(Pr\)</span> for which critical <span class="math inline">\(Ra\)</span> is equal.</p></li>
 </ul><figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_0_ta_1e4_legend.png" style="width:90.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_0_ta_1e4_legend.png" style="width:90.0%"/>
 <figcaption><span class="math inline">\(Pr=0.51186\)</span> defines solutions where the critical Rayleigh values are equal.</figcaption>
 </figure>
 </div>
 </section>
 <div class="slide">
 <figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e4_legend.png" style="width:70.0%"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e4_legend.png" style="width:70.0%"/>
 <figcaption>The onset of instability for these values of <span class="math inline">\(Pr\)</span> is always oscillatory.</figcaption>
 </figure>
 </div>
@@ -178,7 +179,7 @@
             
 \end{aligned}\]</span></p></li>
 </ul><figure>
-<img alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e13_legend.png"/>
+<img class="plot" alt="" loading="lazy" src="figures/01s-double-diffusive-convection-slides-disposition_range_of_pr_rs_1e4_ta_1e13_legend.png"/>
 <figcaption>As <span class="math inline">\(Ta \to \infty\)</span> the critical <span class="math inline">\(Pr\)</span> is defined well by .</figcaption>
 </figure>
 </div>
