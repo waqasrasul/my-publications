@@ -41,17 +41,17 @@
         \mu(1-x), &amp;x\in(d, 1)\\
         \mu(1-d), &amp;x\in(-d,d)\\
         \mu(1+x), &amp;x\in(-1,-d)
-        \end{array}.\right \tag{3}\]</span> Compared to the width of the basin the bottom is flat. The relative size of the basin is <span class="math inline">\(d\)</span>, and does not change. Equation (3) is also defined by a second parameter <span class="math inline">\(\mu\)</span> which is the tangent of the angle of the sloping side wall <span>[</span><a href="#ref-geometric">1</a><span>]</span>. This parameter is restricted to an upper bound of <span class="math inline">\(\mu=1/(1-d)\)</span> which limits reflections at the bottom to at most two reflections prior to reaching the surface. The dimensionless depth is given by <span class="math inline">\(\tau=\mu(1-d)\)</span>. Finally, the bi-modal map for which we can construct the bifurcation (Poincaré) and Lyapunov plots can be summarised as <span class="math display">\[\mathbf{T}(x,s)= \left\{\begin{array}{lrl}
+        \end{array}\right. \tag{3}\]</span> Compared to the width of the basin the bottom is flat. The relative size of the basin is <span class="math inline">\(d\)</span>, and does not change. Equation (3) is also defined by a second parameter <span class="math inline">\(\mu\)</span> which is the tangent of the angle of the sloping side wall <span>[</span><a href="#ref-geometric">1</a><span>]</span>. This parameter is restricted to an upper bound of <span class="math inline">\(\mu=1/(1-d)\)</span> which limits reflections at the bottom to at most two reflections prior to reaching the surface. The dimensionless depth is given by <span class="math inline">\(\tau=\mu(1-d)\)</span>. Finally, the bi-modal map for which we can construct the bifurcation (Poincaré) and Lyapunov plots can be summarised as <span class="math display">\[\mathbf{T}(x,s)= \left\{\begin{array}{lrl}
         (X(x),s), &amp; \text{if }s=+1, &amp;-1\leq x\leq x_s\\
         (Y(x),-s), &amp; \text{if }s=+1, &amp;x_s\leq x\leq 1\\
         (-X(-x),s), &amp; \text{if }s=-1, &amp;-x_s\leq x\leq 1\\
         (-Y(-x),-s), &amp; \text{if }s=-1, &amp;-1\leq x\leq -x_s
-        \end{array}.\right \tag{4}\]</span> The rightward (leftward) map is defined for <span class="math inline">\(s=+1\:(-1)\)</span> and <span class="math display">\[\begin{align}
+        \end{array}\right. \tag{4}\]</span> The rightward (leftward) map is defined for <span class="math inline">\(s=+1\:(-1)\)</span> and <span class="math display">\[\begin{align}
     X(x)=x+2\mu(1-d). \tag{5} 
 \end{align}\]</span> Also, <span class="math display">\[Y(x)= \left\{\begin{array}{ll}
         \frac{1+\mu}{1-\mu}x + 2\mu\frac{d-\mu+d\mu}{\mu -2}, &amp;x\in(x_s,d(1+\mu)-\mu)\\
         \frac{1-\mu}{1+\mu}x-2\mu(1-d)+2\frac{\mu}{1+\mu}, &amp;x \in (d(1+\mu)-\mu,1)
-        \end{array},\right \tag{6}\]</span> and <span class="math display">\[\begin{align}
+        \end{array}\right., \tag{6}\]</span> and <span class="math display">\[\begin{align}
     x_s=1-2\mu(1-d) \tag{7} 
 \end{align}\]</span> is the point that is mapped onto the corner of the basin.</p>
 <p>If we begin iterating the map (4) in an initial rightward direction, <span class="math inline">\(s_0=+1\)</span>, then iteration in the rightward mode is continued until we obtain a value for <span class="math inline">\(x\in [x_s,1)\)</span>. Upon reaching this we shift to the leftward mode, <span class="math inline">\(s_0=+1\)</span>, until we reach an <span class="math inline">\(x\in(-1,-x_s]\)</span>. From here, we return to the rightward mode again. So, when in a rightward (leftward) mode, reflection is usually accompanied with sign changes of <span class="math inline">\(s\)</span>. This idea is key, and serves as the basis for the numerical implementation.</p>

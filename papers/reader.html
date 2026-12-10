@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publication Reader — Waqas Rasul</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     window.MathJax = {
-      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true, tags: 'none', macros: { dag: '{\\dagger}', ddag: '{\\ddagger}' } }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -20,7 +21,25 @@
       --border: #e2e8f0;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --box: #f8f9fa; --boxink: #1a365d; --hover: #f1f5f9; --kicker: #1e3a8a;
     }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1220; --surface: #111a2e; --ink: #e5ecf6; --muted: #a3b2c7; --border: #243049; --accent: #60a5fa; --accent-soft: #14233f;
+        --box: #16233d; --boxink: #bcd3ff; --hover: #1a2742; --kicker: #93b4ff; color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1220; --surface: #111a2e; --ink: #e5ecf6; --muted: #a3b2c7; --border: #243049; --accent: #60a5fa; --accent-soft: #14233f;
+      --box: #16233d; --boxink: #bcd3ff; --hover: #1a2742; --kicker: #93b4ff; color-scheme: dark;
+    }
+    #content a { color: var(--accent); overflow-wrap: anywhere; }
+    #content p, #content li, #content td, #content blockquote { overflow-wrap: anywhere; }
+    #content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
+    #content th, #content td { border: 1px solid var(--border); padding: .35rem .6rem; }
+    #content img { max-width: 100%; height: auto; }
+    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .2rem 0; }
+    .theme-btn { cursor: pointer; font: inherit; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -40,7 +59,7 @@
       font-weight: 600; font-size: 0.9rem; transition: all 0.15s ease;
     }
     .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .btn-ghost:hover { border-color: var(--border); background: var(--hover); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .paper-card {
@@ -70,8 +89,8 @@
     }
   
     .cup-abstract-box {
-      background: #f8f9fa;
-      border-left: 3px solid #1a365d;
+      background: var(--box);
+      border-left: 3px solid var(--boxink);
       padding: 1rem 1.25rem;
       margin: 1.5rem 0 2rem 0;
       font-size: 0.96rem;
@@ -83,7 +102,7 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #1a365d;
+      color: var(--boxink);
       margin-bottom: 0.5rem;
       display: block;
     }
@@ -94,12 +113,13 @@
   <div class="wrap">
     <div class="nav">
       <a class="btn btn-ghost" href="../index.html">&larr; All Publications</a>
+      <button class="btn btn-ghost theme-btn" id="theme-toggle" type="button" aria-label="Colour theme">&#9680; Auto</button>
       <a id="download-link" class="btn btn-primary" href="#" download>Download Full Document</a>
     </div>
     <div class="paper-card">
       <div id="meta" class="meta-bar">Loading publication...</div>
             <div id="article-header" style="border-bottom:2px solid var(--border);padding-bottom:1rem;margin-bottom:1.25rem;display:none;">
-        <div id="cup-kicker" style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1e3a8a;margin-bottom:0.35rem;">CAMBRIDGE-STYLE MONOGRAPH &amp; WORKING PAPER SERIES</div>
+        <div id="cup-kicker" style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--kicker);margin-bottom:0.35rem;">CAMBRIDGE-STYLE MONOGRAPH &amp; WORKING PAPER SERIES</div>
         <h1 id="article-title" style="font-family:Georgia,'Times New Roman',serif;font-size:1.55rem;line-height:1.25;margin:0 0 0.5rem;color:var(--ink);"></h1>
         <div id="article-byline" style="font-size:0.88rem;color:var(--muted);">Waqas Rasul · Independent Researcher · Nottingham, UK</div>
       </div>
@@ -107,6 +127,40 @@
     </div>
   </div>
   <script>
+
+    /* Keep LaTeX away from the Markdown parser (it would eat backslashes, underscores and ampersands). */
+    function protectMath(md) {
+      const store = [], keep = t => { store.push(t); return 'MJXPH' + (store.length - 1) + 'X'; };
+      const fixTags = t => {
+        if (!/\\tag\b/.test(t)) return t;
+        return t.replace(/^(\s*\$\$\s*|\s*\\\[\s*)\\begin\{(aligned|gathered)\}([\s\S]*)\\end\{\2\}(\s*\$\$\s*|\s*\\\]\s*)$/, (m, a, env, body, z) => a + '\\begin{' + (env === 'aligned' ? 'align' : 'gather') + '}' + body + '\\end{' + (env === 'aligned' ? 'align' : 'gather') + '}' + z);
+      };
+      const out = md.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((p, i) => i % 2 ? p : p
+        .replace(/\$\$[\s\S]+?\$\$/g, m => keep(fixTags(m)))
+        .replace(/\\\[[\s\S]+?\\\]/g, m => keep(fixTags(m)))
+        .replace(/\\\([\s\S]+?\\\)/g, m => keep(m))
+        .replace(/(^|[^\\$\w])\$(?![\s$])([^$\n]+?)(?<![\s\\])\$(?!\d)/g, (m, a, b) => a + keep('$' + b + '$'))).join('');
+      return { md: out, store };
+    }
+    function restoreMath(html, store) {
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return html.replace(/MJXPH(\d+)X/g, (m, i) => esc(store[+i]));
+    }
+    /* Wide display equations: shrink a little to fit (never below 78%), otherwise they scroll inside their own block. */
+    function fitMath(root) {
+      root.querySelectorAll('mjx-container[display="true"]').forEach(c => {
+        c.style.fontSize = ''; const w = c.clientWidth, sw = c.scrollWidth;
+        if (w && sw > w + 2) { const k = w / sw; if (k >= 0.78) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
+      });
+    }
+    window.addEventListener('resize', () => fitMath(document.getElementById('content')));
+    (function themeToggle() {
+      const b = document.getElementById('theme-toggle'), order = ['auto', 'light', 'dark'];
+      const cur = () => { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } };
+      const apply = m => { if (m === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = m; b.textContent = '◐ ' + m[0].toUpperCase() + m.slice(1); };
+      apply(cur());
+      b.addEventListener('click', () => { const n = order[(order.indexOf(cur()) + 1) % 3]; try { n === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', n); } catch (e) {} apply(n); });
+    })();
     const params = new URLSearchParams(window.location.search);
     const mdFile = params.get("md");
     const origFile = params.get("orig");
@@ -142,9 +196,10 @@
           const lines = md.split("\n").map(l => l.trim()).filter(Boolean);
           const heading = titleParam || (lines[0] ? lines[0].replace(/^#+\s*/, "").slice(0, 90) : "Publication");
           document.title = heading;
-          content.innerHTML = marked.parse(md);
+          const pm = protectMath(md);
+          content.innerHTML = restoreMath(marked.parse(pm.md), pm.store);
           if (window.MathJax && window.MathJax.typesetPromise) {
-            window.MathJax.typesetPromise([content]);
+            window.MathJax.typesetPromise([content]).then(() => fitMath(content));
           }
         })
         .catch(err => {

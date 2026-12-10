@@ -16,6 +16,17 @@
       apply(n);
     });
   }
+
+  // fit wide display equations after MathJax has typeset (never below 78%; otherwise they scroll inside their own block)
+  function fitMath() {
+    document.querySelectorAll('article mjx-container[display="true"]').forEach(function (c) {
+      c.style.fontSize = ''; var w = c.clientWidth, sw = c.scrollWidth;
+      if (w && sw > w + 2) { var k = w / sw; if (k >= 0.78) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
+    });
+  }
+  window.addEventListener('resize', fitMath);
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(fitMath);
+  window.addEventListener('load', function () { setTimeout(fitMath, 1500); });
   var body = document.body;
   // wrap tables so they scroll sideways on phones
   document.querySelectorAll('article table').forEach(function (t) {
