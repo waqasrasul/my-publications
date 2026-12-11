@@ -1,4 +1,4 @@
-:root{--bg:#fafaf9;--surface:#fff;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--accent:#1e3a8a;--accent-soft:#eef2ff;--code:#f5f5f4;--ok:#166534;--warn:#92400e}
+:root{--bg:#ffffff;--surface:#fff;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--accent:#1e3a8a;--accent-soft:#eef2ff;--code:#f5f5f4;--ok:#166534;--warn:#92400e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a09;--surface:#171412;--ink:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#93c5fd;--accent-soft:#1e293b;--code:#1c1917}}
 :root[data-theme="dark"]{--bg:#0c0a09;--surface:#171412;--ink:#f5f5f4;--muted:#a8a29e;--line:#292524;--accent:#93c5fd;--accent-soft:#1e293b;--code:#1c1917}
 :root[data-theme="light"]{color-scheme:light}
@@ -85,3 +85,14 @@ figure.codefig svg,.figure svg{display:block;margin:0 auto;max-width:100%;height
 .site-bar .right{flex-wrap:nowrap}.site-bar .btn,.site-bar a{white-space:nowrap}
 @media(max-width:520px){.site-bar{padding:.5rem .75rem}.site-bar .btn{padding:.4rem .55rem}.site-bar #admin-toggle{display:none}}
 .theme-btn{min-width:4.6rem}
+/* light mode: plots sit directly on the page (no grey or off-white frame) */
+:root:not([data-theme="dark"]) img.plot{mix-blend-mode:multiply;background:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.plot{mix-blend-mode:screen}}
+figure.codefig,.figure,.tplayer,.codefig svg{background:transparent}
+/* long lines never get clipped: reflow instead of cutting words at the edge */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+article,main{overflow-wrap:anywhere;min-width:0}
+article pre,article code{overflow-wrap:normal}
+article mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+details.orig-fig{margin:.8rem auto 0;text-align:left;font:.86rem/1.5 system-ui,sans-serif;color:var(--muted)}
+details.orig-fig summary{cursor:pointer;color:var(--accent)}details.orig-fig img{display:block;margin:.6rem auto;max-width:100%}
