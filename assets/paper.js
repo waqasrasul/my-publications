@@ -1,22 +1,18 @@
 /* Shared reader behaviour: scroll-spy TOC, wide-table wrappers, slide mode, related simulations. */
 (function () {
-  // colour theme: auto -> light -> dark
+  // colour theme: light <-> dark (defaults to the device setting until chosen)
   var tb = document.getElementById('theme-toggle');
   if (tb) {
-    var order = ['auto', 'light', 'dark'];
-    var cur = function () { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } };
-    var apply = function (m) {
-      if (m === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = m;
-      tb.textContent = '\u25d0 ' + m.charAt(0).toUpperCase() + m.slice(1);
-    };
+    var sys = function () { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
+    var cur = function () { try { return localStorage.getItem('theme') || sys(); } catch (e) { return sys(); } };
+    var apply = function (m) { document.documentElement.dataset.theme = m; tb.textContent = m === 'dark' ? '\u263E Dark' : '\u2600 Light'; };
     apply(cur());
     tb.addEventListener('click', function () {
-      var n = order[(order.indexOf(cur()) + 1) % 3];
-      try { if (n === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', n); } catch (e) {}
+      var n = cur() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', n); } catch (e) {}
       apply(n);
     });
   }
-
   // fit wide display equations after MathJax has typeset (never below 78%; otherwise they scroll inside their own block)
   function fitMath() {
     document.querySelectorAll('article mjx-container[display="true"]').forEach(function (c) {

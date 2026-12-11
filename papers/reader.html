@@ -113,7 +113,7 @@
   <div class="wrap">
     <div class="nav">
       <a class="btn btn-ghost" href="../index.html">&larr; All Publications</a>
-      <button class="btn btn-ghost theme-btn" id="theme-toggle" type="button" aria-label="Colour theme">&#9680; Auto</button>
+      <button class="btn btn-ghost theme-btn" id="theme-toggle" type="button" aria-label="Colour theme">&#9728; Light</button>
       <a id="download-link" class="btn btn-primary" href="#" download>Download Full Document</a>
     </div>
     <div class="paper-card">
@@ -155,11 +155,12 @@
     }
     window.addEventListener('resize', () => fitMath(document.getElementById('content')));
     (function themeToggle() {
-      const b = document.getElementById('theme-toggle'), order = ['auto', 'light', 'dark'];
-      const cur = () => { try { return localStorage.getItem('theme') || 'auto'; } catch (e) { return 'auto'; } };
-      const apply = m => { if (m === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = m; b.textContent = '◐ ' + m[0].toUpperCase() + m.slice(1); };
+      const b = document.getElementById('theme-toggle');
+      const sys = () => (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const cur = () => { try { return localStorage.getItem('theme') || sys(); } catch (e) { return sys(); } };
+      const apply = m => { document.documentElement.dataset.theme = m; b.textContent = m === 'dark' ? '\u263E Dark' : '\u2600 Light'; };
       apply(cur());
-      b.addEventListener('click', () => { const n = order[(order.indexOf(cur()) + 1) % 3]; try { n === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', n); } catch (e) {} apply(n); });
+      b.addEventListener('click', () => { const n = cur() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', n); } catch (e) {} apply(n); });
     })();
     const params = new URLSearchParams(window.location.search);
     const mdFile = params.get("md");
