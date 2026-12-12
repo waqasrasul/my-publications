@@ -40,7 +40,7 @@ def sphere_base():
     for fn in (lambda t: (math.cos(t), math.sin(t), 0), lambda t: (math.cos(t), 0, math.sin(t)), lambda t: (0, math.cos(t), math.sin(t))):
         b.append(pl(curve(fn, 0, 2 * math.pi, front=True), stroke='currentColor', stroke_width='1', stroke_opacity='.55'))
         b.append(pl(curve(fn, 0, 2 * math.pi, front=False), stroke='currentColor', stroke_width='1', stroke_opacity='.28', stroke_dasharray='3 3'))
-    for (v, lab, dx, dy) in (((1.28, 0, 0), 'x', 6, 4), ((0, 1.28, 0), 'y', 6, 4), ((0, 0, 1.28), 'z', 8, 0)):
+    for (v, lab, dx, dy) in (((1.28, 0, 0), 'x', 6, 4), ((0, 1.28, 0), 'y', -16, 12), ((0, 0, 1.28), 'z', 8, 0)):
         X1, Y1, _ = proj(v); X0, Y0, _ = proj((0, 0, 0))
         b.append(f'<line x1="{f(X0)}" y1="{f(Y0)}" x2="{f(X1)}" y2="{f(Y1)}" stroke="currentColor" stroke-width="1.2"/>')
         b.append(f'<text x="{f(X1+dx)}" y="{f(Y1+dy)}" font-size="15" font-style="italic">{lab}</text>')
@@ -58,19 +58,18 @@ def arrow(p, color, w=2.6):
             f'<polygon points="{" ".join(f(x)+","+f(y) for x,y in h)}" fill="{color}"/>')
 
 def fig_bloch():
-    th, ph = math.radians(52), math.radians(58)
+    th, ph = math.radians(50), math.radians(28)   # chosen so the state vector is not foreshortened in the 28-degree view
     p = (math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th))
     b = [sphere_base(), arrow(p, ACC2)]
     Xp, Yp, _ = proj((p[0], p[1], 0)); X0, Y0, _ = proj((0, 0, 0)); Xt, Yt, _ = proj(p)
     b.append(f'<line x1="{f(X0)}" y1="{f(Y0)}" x2="{f(Xp)}" y2="{f(Yp)}" stroke="{ACC2}" stroke-dasharray="4 3" stroke-width="1.3"/>')
     b.append(f'<line x1="{f(Xp)}" y1="{f(Yp)}" x2="{f(Xt)}" y2="{f(Yt)}" stroke="{ACC2}" stroke-dasharray="4 3" stroke-width="1.3"/>')
-    b.append(pl([[proj((0.0, 0.0, 0.0))[:2]] + [proj((0.35 * math.sin(t) * 0 + 0.0, 0, 0))[:2] for t in (0,)]], stroke='none'))
     arc_th = [proj((0.42 * math.sin(t) * math.cos(ph), 0.42 * math.sin(t) * math.sin(ph), 0.42 * math.cos(t)))[:2] for t in np.linspace(0, th, 20)]
     arc_ph = [proj((0.42 * math.cos(t), 0.42 * math.sin(t), 0))[:2] for t in np.linspace(0, ph, 20)]
     b.append(pl([arc_th], stroke=ACC2, stroke_width='1.5')); b.append(pl([arc_ph], stroke=ACC, stroke_width='1.5'))
-    tx, ty = arc_th[10]; b.append(f'<text x="{f(tx+8)}" y="{f(ty-3)}" font-size="15" fill="{ACC2}">θ</text>')
-    px_, py_ = arc_ph[12]; b.append(f'<text x="{f(px_+4)}" y="{f(py_+17)}" font-size="15" fill="{ACC}">φ</text>')
-    b.append(f'<text x="{f(Xt+10)}" y="{f(Yt-8)}" font-size="14" fill="{ACC2}">|ψ⟩</text>')
+    tx, ty = arc_th[10]; b.append(f'<text x="{f(tx+3)}" y="{f(ty-10)}" font-size="15" fill="{ACC2}">θ</text>')
+    px_, py_ = arc_ph[12]; b.append(f'<text x="{f(px_-4)}" y="{f(py_+26)}" font-size="15" fill="{ACC}">φ</text>')
+    b.append(f'<text x="{f(Xt+9)}" y="{f(Yt-9)}" font-size="14" fill="{ACC2}">|ψ⟩</text>')
     b.append('<text x="190" y="334" text-anchor="middle" font-size="13.5">|ψ⟩ = cos(θ/2)|0⟩ + e<tspan font-size="10" dy="-5">iφ</tspan><tspan dy="5"> sin(θ/2)|1⟩</tspan></text>')
     return svg(380, 345, ''.join(b), 'The Bloch sphere with a state vector at polar angle theta and azimuth phi')
 

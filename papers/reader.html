@@ -42,6 +42,11 @@
     #content th, #content td { border: 1px solid var(--border); padding: .35rem .6rem; }
     #content img { max-width: 100%; height: auto; }
     mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .2rem 0; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    #content, #content > * { max-width: 100%; }
+    #content table { min-width: 0; -webkit-overflow-scrolling: touch; }
+    #content th, #content td { hyphens: none; }
     .theme-btn { cursor: pointer; font: inherit; }
     * { box-sizing: border-box; }
     body {

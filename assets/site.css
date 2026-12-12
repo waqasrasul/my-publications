@@ -114,3 +114,20 @@ details.orig-fig summary{cursor:pointer;color:var(--accent)}details.orig-fig img
 .tsp-ctl button{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:.5rem;padding:.35rem .8rem;cursor:pointer}
 .tsp-ctl input[type=range]{flex:1 1 160px;min-width:120px}.tsp-read{color:var(--muted);min-width:7rem;text-align:right}
 .tsp-red{stroke:#dc2626;fill:#dc2626}.tsp-ink{stroke:currentColor;fill:currentColor}
+
+/* mobile hardening: no right-edge clipping, no mid-word breaks in tables */
+html,body{overflow-x:hidden;max-width:100%}
+*,*::before,*::after{box-sizing:border-box}
+article,main,.layout>*{max-width:100%}
+img,svg,video,canvas{max-width:100%;height:auto}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.table-wrap table{min-width:max-content;margin:0 auto}
+table th,table td{word-break:normal;overflow-wrap:normal;hyphens:none}
+.table-wrap th,.table-wrap td{min-width:5.5rem}
+.table-wrap td:first-child,.table-wrap th:first-child{min-width:4rem}
+@media (max-width:640px){.table-wrap th,.table-wrap td{padding:.35rem .5rem;font-size:.82rem}}
+article :not(pre)>code{overflow-wrap:anywhere;word-break:break-word}
+article pre{max-width:100%;overflow-x:auto}
+.hmplot{margin:1rem 0}.hmplot canvas{display:block;margin:0 auto;max-width:100%}
+.hmplot .tsp-ctl{display:flex;gap:.8rem;align-items:center;margin:.6rem 0}.hmplot .tsp-ctl input{flex:1;min-width:0}
+.tsp-obs{stroke:currentColor}
