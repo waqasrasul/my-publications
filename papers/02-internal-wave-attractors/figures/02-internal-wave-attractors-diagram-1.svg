@@ -19,7 +19,7 @@
 <path clip-rule="nonzero" d="M 96 0 L 237.96875 0 L 237.96875 125.675781 L 96 125.675781 Z M 96 0 "/>
 </clipPath>
 </defs>
-<path fill-rule="nonzero" fill="rgb(75%, 75%, 100%)" fill-opacity="0.3" d="M 6.433594 118.9375 L 6.433594 6.140625 L 232.023438 6.140625 L 232.023438 118.9375 Z M 6.433594 118.9375 "/>
+<path fill-rule="nonzero" fill="none" fill-opacity="0.3" d="M 6.433594 118.9375 L 6.433594 6.140625 L 232.023438 6.140625 L 232.023438 118.9375 Z M 6.433594 118.9375 "/>
 <path fill="none" stroke-width="0.3985" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-dasharray="4.98138 2.98883" stroke-miterlimit="10" d="M -0.00065613 113.38915 L -0.00065613 0.000331605 " transform="matrix(0.99478, 0, 0, -0.99478, 119.227215, 118.93783)"/>
 <g clip-path="url(#clip-0)">
 <path fill="none" stroke-width="1.59404" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(100%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00065613 0.000331605 L -110.244148 110.243823 " transform="matrix(0.99478, 0, 0, -0.99478, 119.227215, 118.93783)"/>

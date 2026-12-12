@@ -96,3 +96,11 @@ article pre,article code{overflow-wrap:normal}
 article mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
 details.orig-fig{margin:.8rem auto 0;text-align:left;font:.86rem/1.5 system-ui,sans-serif;color:var(--muted)}
 details.orig-fig summary{cursor:pointer;color:var(--accent)}details.orig-fig img{display:block;margin:.6rem auto;max-width:100%}
+.qed{float:right;margin-left:1rem;font-size:1.05em;line-height:1}
+.thm{overflow-x:auto;overflow-y:hidden}
+.thm mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.3rem 0}
+@media(max-width:640px){.thm mjx-container[display="true"]{font-size:90%}}
+/* figures drawn as plain SVG images adopt the page colours in dark mode */
+:root[data-theme="dark"] img.svgplot{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.svgplot{filter:invert(1) hue-rotate(180deg)}}
+.codefig svg{display:block;margin:0 auto;max-width:100%;height:auto;color:var(--ink)}
