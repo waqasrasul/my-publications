@@ -16,18 +16,37 @@ A power transformer is a critical component of an electrical grid but, like any 
 
 Transformers are reported to be a frequent point of failure in the Kashmir distribution network. The region's power infrastructure is described as facing multiple issues, including weather-related damage, chronic overloading and ageing equipment, which lead to frequent outages and financial losses.
 
-*Figure 1: Power transformer (figure not reproduced in this text).*
+<figure>
+<svg viewBox="0 0 520 330" role="img" aria-label="Schematic of a distribution power transformer: laminated core, primary and secondary windings, bushings, tap changer and tank" font-family="inherit" fill="currentColor">
+<rect x="70" y="60" width="380" height="230" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="80" y="50" font-size="13">Tank (oil-filled)</text>
+<rect x="170" y="100" width="180" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
+<rect x="215" y="124" width="90" height="102" fill="none" stroke="currentColor" stroke-width="3"/>
+<text x="260" y="263" font-size="12" text-anchor="middle">Laminated core</text>
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M182 130 q10 8 0 16 t0 16 t0 16 t0 16 t0 16"/><path d="M338 130 q-10 8 0 16 t0 16 t0 16 t0 16 t0 16"/></g>
+<g fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M198 124 q9 8 0 16 t0 16 t0 16 t0 16 t0 16"/><path d="M322 124 q-9 8 0 16 t0 16 t0 16 t0 16 t0 16"/></g>
+<text x="105" y="168" font-size="12">Low-voltage</text><text x="105" y="183" font-size="12">winding</text>
+<text x="373" y="168" font-size="12">High-voltage</text><text x="373" y="183" font-size="12">winding</text>
+<g stroke="currentColor" stroke-width="2.5"><line x1="150" y1="100" x2="150" y2="42"/><line x1="370" y1="100" x2="370" y2="42"/></g>
+<g fill="none" stroke="currentColor" stroke-width="2"><path d="M142 60 h16 M142 70 h16 M142 80 h16"/><path d="M362 60 h16 M362 70 h16 M362 80 h16"/></g>
+<text x="150" y="30" font-size="12" text-anchor="middle">LV bushing</text><text x="370" y="30" font-size="12" text-anchor="middle">HV bushing</text>
+<rect x="400" y="205" width="40" height="55" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="420" y="278" font-size="12" text-anchor="middle">Tap changer</text>
+<line x1="350" y1="232" x2="400" y2="232" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="260" y="312" font-size="12" text-anchor="middle" fill-opacity=".8">Schematic only; not to scale</text>
+</svg>
+<figcaption>Figure 1. Simplified schematic of an oil-filled distribution transformer: laminated core, low- and high-voltage windings, bushings, tap changer and tank. The source text referred to a figure that was not reproduced; this diagram was drawn for this briefing.</figcaption>
+</figure>
 
 ### 1.1 Weather-related damage
 
-Natural events such as floods and heavy rainfall continue to affect the power supply by damaging transformers and electric poles. Recent floods are reported to have disrupted supply by damaging infrastructure, which required restoration work [Items requiring verification, no. 1].
+Natural events such as floods and heavy rainfall continue to affect the power supply by damaging transformers and electric poles. Recent floods are reported to have disrupted supply by damaging infrastructure, which required restoration work.
 
 ### 1.2 Overloading and damage rates
 
 - Increased electricity demand for ordinary household use often overloads transformers beyond their capacity.
-- Reports of a substantial number of transformers damaged through insufficient capacity are described as not uncommon [Items requiring verification, no. 2].
+- Reports of a substantial number of transformers damaged through insufficient capacity are described as not uncommon.
 - Overloading is attributed to high consumption by individual households and by entire communities served from one transformer.
-- The source states that the cost of repairing or replacing a single transformer exceeds the average yearly wage for most people [Items requiring verification, no. 3].
+- The source states that the cost of repairing or replacing a single transformer exceeds the average yearly wage for most people.
 
 ### 1.3 Ageing infrastructure and supply constraints
 
@@ -37,7 +56,7 @@ Natural events such as floods and heavy rainfall continue to affect the power su
 
 ### 1.4 Seasonal pattern
 
-Demand is not uniform across the year. Winter sees a surge in demand for heating, while summer can also see failures owing to greater use of cooling appliances. Districts in both Pakistan-administered and Indian-administered Kashmir are reported to experience transformer failures leading to prolonged power cuts [Items requiring verification, no. 4].
+Demand is not uniform across the year. Winter sees a surge in demand for heating, while summer can also see failures owing to greater use of cooling appliances. Districts in both Pakistan-administered and Indian-administered Kashmir are reported to experience transformer failures leading to prolonged power cuts.
 
 ### 1.5 Remedial approach
 
@@ -53,7 +72,7 @@ Failures are broadly categorised as electrical, mechanical and thermal. The most
 
 ### 2.1 Windings (approximately 40% of failures)
 
-The windings are the most common failure point [Items requiring verification, no. 5].
+The windings are the most common failure point.
 
 - **Insulation degradation:** the paper and oil insulation around the copper windings can break down through age, overheating (from overloading) and moisture. This leads to turn-to-turn short circuits, in which electricity arcs between loops of the winding.
 - **Mechanical stress:** external short circuits or power surges can create large magnetic forces that deform, loosen or damage the windings, leading to immediate failure.
