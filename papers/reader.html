@@ -34,7 +34,10 @@
       --box: #16233d; --boxink: #bcd3ff; --hover: #1a2742; --kicker: #93b4ff; color-scheme: dark;
     }
     #content a { color: var(--accent); overflow-wrap: anywhere; }
-    #content p, #content li, #content td, #content blockquote { overflow-wrap: anywhere; }
+    #content p, #content li, #content blockquote { overflow-wrap: anywhere; }
+    #content td, #content th { overflow-wrap: normal; word-break: normal; min-width: 9rem; vertical-align: top; }
+    #content td:first-child, #content th:first-child { min-width: 7rem; }
+    #content figure { margin: 1.5rem 0; text-align: center; } #content figure svg { max-width: 100%; height: auto; color: var(--ink); } #content figcaption { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
     #content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
     #content th, #content td { border: 1px solid var(--border); padding: .35rem .6rem; }
     #content img { max-width: 100%; height: auto; }

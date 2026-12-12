@@ -104,3 +104,13 @@ details.orig-fig summary{cursor:pointer;color:var(--accent)}details.orig-fig img
 :root[data-theme="dark"] img.svgplot{filter:invert(1) hue-rotate(180deg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) img.svgplot{filter:invert(1) hue-rotate(180deg)}}
 .codefig svg{display:block;margin:0 auto;max-width:100%;height:auto;color:var(--ink)}
+/* interactive time-series figures (assets/tsplot.js) */
+.tsplot{margin:1rem auto;max-width:720px;color:var(--ink)}
+.tsp-svg{display:block;width:100%;height:auto;background:transparent}
+.tsp-s0{fill:#2563eb}.tsp-s1{fill:#d97706}.tsp-l0{stroke:#2563eb}.tsp-l1{stroke:#d97706}
+:root[data-theme="dark"] .tsp-s0{fill:#60a5fa}:root[data-theme="dark"] .tsp-s1{fill:#fbbf24}:root[data-theme="dark"] .tsp-l0{stroke:#60a5fa}:root[data-theme="dark"] .tsp-l1{stroke:#fbbf24}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tsp-s0{fill:#60a5fa}:root:not([data-theme="light"]) .tsp-s1{fill:#fbbf24}:root:not([data-theme="light"]) .tsp-l0{stroke:#60a5fa}:root:not([data-theme="light"]) .tsp-l1{stroke:#fbbf24}}
+.tsp-ctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.5rem 0 0;font:.85rem system-ui,sans-serif}
+.tsp-ctl button{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:.5rem;padding:.35rem .8rem;cursor:pointer}
+.tsp-ctl input[type=range]{flex:1 1 160px;min-width:120px}.tsp-read{color:var(--muted);min-width:7rem;text-align:right}
+.tsp-red{stroke:#dc2626;fill:#dc2626}.tsp-ink{stroke:currentColor;fill:currentColor}
