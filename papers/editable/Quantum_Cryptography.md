@@ -508,7 +508,7 @@ The BB84 protocol was the first QKD technique in quantum cryptography, developed
 
 A photon polariser is a machine that determines whether an incoming photon will get polarised, given some random basis.
 
-In more familiar linear algebra terminology, the orthogonal bases2 can be represented as B = {|0i, |1i} = {↑, →} and D = {|00 i, |10 i} = {%, &}. Where % and & are derived by taking a combination of the vectors from √ √ and |0i−|1i. This is represented basis B and normalising them giving |0i+|1i 2
+In more familiar linear algebra terminology, the orthogonal bases2 can be represented as B = {|0i, |1i} = {↑, →} and D = {|00 i, |10 i} = {{ '{' }}%, &}. Where % and & are derived by taking a combination of the vectors from √ √ and |0i−|1i. This is represented basis B and normalising them giving |0i+|1i 2
 
 as % and & respectively. |00 i
 
