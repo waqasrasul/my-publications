@@ -127,7 +127,7 @@ $$p,\,u \in C^{\infty}\!\left(\mathbb{R}^n \times [0,\infty)\right). \tag{11}$$
 
     - **a)** $\widehat{u}\  = \frac{\sqrt{x^{2} + y^{2} + z^{2}}}{t^{'} + \alpha}$, it follows that
 
-    - **b)** $\int_{}^{}{\left| \widehat{u} \right|^{2}{d\overline{x}}} = \int_{}^{}{{(u}^{2} + v^{2} + w^{2}){d\overline{x}}} = \ \int_{}^{}{3{\widehat{u}}^{2}{d\overline{x}}} = \frac{3}{\left( t^{'} + \alpha \right)^{2}}\int_{}^{}{\left| \overline{x} \right|^{2}d\overline{x}} = \frac{\left| \overline{x} \right|^{3}}{\left( t^{'} + \alpha \right)^{2}} = {\widehat{u}}^{3}\left( t^{'} + \alpha \right)$ over $\mathbb{R}^{3}$.
+    - **b)** $\int_{}^{}{\left| \widehat{u} \right|^{2}{d\overline{x}}} = \int_{}^{}{ {(u}^{2} + v^{2} + w^{2}){d\overline{x}}} = \ \int_{}^{}{3{\widehat{u}}^{2}{d\overline{x}}} = \frac{3}{\left( t^{'} + \alpha \right)^{2}}\int_{}^{}{\left| \overline{x} \right|^{2}d\overline{x}} = \frac{\left| \overline{x} \right|^{3}}{\left( t^{'} + \alpha \right)^{2}} = {\widehat{u}}^{3}\left( t^{'} + \alpha \right)$ over $\mathbb{R}^{3}$.
 
     - **c)** $\therefore$ the energy in the system will be bounded by $C\ \forall\ t' \geq 0$ IFF ${\widehat{u}}^{3} < \frac{C}{(t^{'} + \alpha)}$ in $\mathbb{R}^{3}$ and since $\widehat{u}$ cannot be negative then as $t^{'} \rightarrow \infty$ then  $\widehat{u} \rightarrow 0$.
 
@@ -137,7 +137,7 @@ $$p,\,u \in C^{\infty}\!\left(\mathbb{R}^n \times [0,\infty)\right). \tag{11}$$
 
     - **a)** $3 \times \frac{\sqrt{x^{2} + y^{2} + z^{2}}}{\left( t^{'} + \alpha \right)^{2}} = 0\  \Rightarrow x^{2} + y^{2} + z^{2} = 0,$
 
-    - **b)** $\frac{\sqrt{x^{2} + y^{2} + z^{2}}}{t^{'} + \alpha}x \times \frac{1}{{(t}^{'} + \alpha)\sqrt{x^{2} + y^{2} + z^{2}}} + \ldots + \frac{\sqrt{x^{2} + y^{2} + z^{2}}}{t^{'} + \alpha}z \times \frac{1}{{(t}^{'} + \alpha)\sqrt{x^{2} + y^{2} + z^{2}}} = 0 \Rightarrow x + y + z = 0$.
+    - **b)** $\frac{\sqrt{x^{2} + y^{2} + z^{2}}}{t^{'} + \alpha}x \times \frac{1}{ {(t}^{'} + \alpha)\sqrt{x^{2} + y^{2} + z^{2}}} + \ldots + \frac{\sqrt{x^{2} + y^{2} + z^{2}}}{t^{'} + \alpha}z \times \frac{1}{ {(t}^{'} + \alpha)\sqrt{x^{2} + y^{2} + z^{2}}} = 0 \Rightarrow x + y + z = 0$.
 
 8.  In both equations, the square roots and $t^{'} + \alpha$ are cancelled out.
 
@@ -173,7 +173,7 @@ $$p,\,u \in C^{\infty}\!\left(\mathbb{R}^n \times [0,\infty)\right). \tag{11}$$
 
     - **c)** $p(t) \in C^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)\ \text{but since }p\text{ is a constant}\ p(t) \in C^{\infty}\lbrack 0,\infty) \Rightarrow p(t) \in \lbrack 0,\infty)$.
 
-18. For $u$, C.L.Fefferman also notes in his paper that ${u^{0} = u}_{0}$ is a $C^{\infty}$ divergent vector field on $\mathbb{R}^{n}$. We know that $n = 3,$ so $u\left( \overline{x},t \right)$ must be a $C^{\infty}$ divergent vector field. It follows that ${{u^{0}(\overline{x}) \in C}^{\infty}\left( \mathbb{R}^{n} \right) \Longrightarrow u\left( \overline{x},t \right) \in C}^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)$.
+18. For $u$, C.L.Fefferman also notes in his paper that ${u^{0} = u}_{0}$ is a $C^{\infty}$ divergent vector field on $\mathbb{R}^{n}$. We know that $n = 3,$ so $u\left( \overline{x},t \right)$ must be a $C^{\infty}$ divergent vector field. It follows that ${ {u^{0}(\overline{x}) \in C}^{\infty}\left( \mathbb{R}^{n} \right) \Longrightarrow u\left( \overline{x},t \right) \in C}^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)$.
 
 19. $\therefore$ Conjecture A is false based on points **17.a)-17.c)** of this proof, as $\exists$ only one smooth function $u$ on $\mathbb{R}^{3} \times \lbrack 0,\infty)$<span id="_Ref159594542" class="anchor"></span> and one function $p \in \lbrack 0,\infty)$. Conjecture A will only be logically true IFF $p \in \mathbb{R}^{3} \times \lbrack 0,\infty)$.
 
@@ -242,7 +242,7 @@ and
 ## Summarising the results
 Since each component of velocity follows the same profile – see points 17.a) and 7 on pages [3](#_Ref160198083) and [4](#_Ref160198046) respectively, then for simplicity, and without losing any meaning, let $u(x,t) = \frac{n\sqrt{3}}{t + \alpha}$, where $x \in \mathbb{R}^{3}$ and $n \in \widehat{n}$, describe the horizontal and vertical velocities. I have provided solutions of these plots over time and shared on the [SGS channel.](https://www.youtube.com/@S.G.Solutions)
 
-Following this, assuming the velocity profile is sinusoidal, say $u \sim \cos{n\pi}$, which is $- / +$ when $n$ is odd/ even, then write $u(x,t) = \frac{{\sqrt{3}\cos}{n\pi}}{t + \alpha}$ such that the velocity is bounded between $\pm \frac{\sqrt{3}}{t + \alpha}$. It is worthwhile noting that at $t = 0$, the velocity is greater than the speed of light $C$ when $\alpha > \frac{\sqrt{3}}{C} \approx 5.78 \times \ 10^{- 9}$ upon neglecting the dimensions.
+Following this, assuming the velocity profile is sinusoidal, say $u \sim \cos{n\pi}$, which is $- / +$ when $n$ is odd/ even, then write $u(x,t) = \frac{ {\sqrt{3}\cos}{n\pi}}{t + \alpha}$ such that the velocity is bounded between $\pm \frac{\sqrt{3}}{t + \alpha}$. It is worthwhile noting that at $t = 0$, the velocity is greater than the speed of light $C$ when $\alpha > \frac{\sqrt{3}}{C} \approx 5.78 \times \ 10^{- 9}$ upon neglecting the dimensions.
 
 ## Extending the proof for imaginary solutions
 Point **15** only looked at real solutions. But if the equations allowed for complex solutions, then let $(x,y,z) \sim (a + ix,b + iy,\ c + iz)$ where $i$ is imaginary. Plugging this into point **14** of the proof and upon collecting the real and imaginary terms you find
