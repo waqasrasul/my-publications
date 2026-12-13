@@ -5,9 +5,10 @@
   function fitMath() {
     document.querySelectorAll('article mjx-container[display="true"]').forEach(function (c) {
       c.style.fontSize = ''; var w = c.clientWidth, sw = c.scrollWidth;
-      if (w && sw > w + 2) { var k = w / sw; if (k >= 0.78) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
+      if (w && sw > w + 2) { var k = w / sw, min = document.documentElement.classList.contains('reflow') ? 0.4 : 0.55; if (k >= min) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
     });
   }
+  window.__fitMath = fitMath;
   window.addEventListener('resize', fitMath);
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(fitMath);
   window.addEventListener('load', function () { setTimeout(fitMath, 1500); });

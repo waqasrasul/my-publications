@@ -12,42 +12,42 @@
 
 ## 1. Programme Context
 
-UK Aid Match is an ODA-funded programme. It provides grants to UK-based civil society organisations and charities for poverty reduction projects in developing countries [3].
+UK Aid Match is an ODA-funded programme. It provides grants to UK-based civil society organisations and charities for poverty reduction projects in developing countries ([source 3](#source-3)).
 
 ### 1.1 Related humanitarian appeals
 
 | Appeal | Amount raised | Status in source |
 |---|---|---|
-| 2022 Pakistan floods appeal [1] | £5 million | Described as active |
-| 2024 Middle East Humanitarian Appeal [2] | £10 million | Described as active |
+| 2022 Pakistan floods appeal ([source 1](#source-1)) | £5 million | Described as active |
+| 2024 Middle East Humanitarian Appeal ([source 2](#source-2)) | £10 million | Described as active |
 
-The status of each appeal is as stated in the source and may have changed [Items requiring verification, no. 1].
+The status of each appeal is as stated in the source and may have changed [Items requiring verification, number 1].
 
 ## 2. Client Circumstances (Author's Account)
 
-On the information provided, the author states that a client (referred to in the source as "wr") was subjected to torture, as evidenced by documentation referred to in the source, and was harassed for further information. The author also states that the client remains actively involved in supporting projects that contribute to poverty reduction. Neither the documentation nor the projects are identified in the source, and the account is recorded as an allegation [Items requiring verification, nos. 2 and 3].
+On the information provided, the author states that a client (referred to in the source as "wr") was subjected to torture, as evidenced by documentation referred to in the source, and was harassed for further information. The author also states that the client remains actively involved in supporting projects that contribute to poverty reduction. Neither the documentation nor the projects are identified in the source, and the account is recorded as an allegation [Items requiring verification, numbers 2 and 3].
 
-The source directs readers to the UK Aid Match page for further details [3].
+The source directs readers to the UK Aid Match page for further details ([source 3](#source-3)).
 
 ## 3. Author's Statements on Status and Concerns
 
-- The author states a hope that the achievements described are not undermined by groups seeking to dismantle systems of intergenerational wealth accumulation, regardless of background or ethnicity. No groups or actions are identified [Items requiring verification, no. 4].
-- For the awareness of HMCTS and other bodies involved in civil-legal matters, the author states that he or she is currently on expatriate duties undertaking official government business, which the author considers takes precedence over contrary opinions. The nature of the duties is not specified [Items requiring verification, no. 5].
-- The author alleges that some UK-based individuals who create independent systems of wealth and governance meet hostility from counterparts who depend on the state. This is a general assertion without named parties or evidence [Items requiring verification, no. 6].
-- The author states that he or she has the continuing support of the Ministry of Justice (MoJ), independent of departments and groups within changing organisations [Items requiring verification, no. 7].
+- The author states a hope that the achievements described are not undermined by groups seeking to dismantle systems of intergenerational wealth accumulation, regardless of background or ethnicity. No groups or actions are identified [Items requiring verification, number 4].
+- For the awareness of HMCTS and other bodies involved in civil-legal matters, the author states that he or she is currently on expatriate duties undertaking official government business, which the author considers takes precedence over contrary opinions. The nature of the duties is not specified [Items requiring verification, number 5].
+- The author alleges that some UK-based individuals who create independent systems of wealth and governance meet hostility from counterparts who depend on the state. This is a general assertion without named parties or evidence [Items requiring verification, number 6].
+- The author states that he or she has the continuing support of the Ministry of Justice (MoJ), independent of departments and groups within changing organisations [Items requiring verification, number 7].
 
 ## 4. Courts of Protection and Claims for Money
 
 The source lists the following UK Government resources relating to strengthened protection and to valid legal claims for money:
 
-- Court of Protection forms [4]
-- Making a court claim for money [5]
+- Court of Protection forms ([source 4](#source-4))
+- Making a court claim for money ([source 5](#source-5))
 
 ## 5. Standard of Proof in Dismissal Matters (Author's Contention)
 
 The source reproduces a challenge addressed to a reader, asking for the whole meaning of the author's essays in a single non-probabilistic sentence and for proof that the reader can know more than a small fraction of events separate from itself. The source states that the first request had already been met by the headings of the document, and that the second is answered by the author never having claimed to know anything.
 
-The substantive contention is as follows. The author states, by reference to the author's legal work with the MoJ concerning an unfair dismissal across virtual learning environments, that a dismissal is lawful under local, national and international law only if it is fair and legal. The author further contends that the premise of the licensed works published requires absolute certainty in language and communication when any falsifiable claim is made against an individual [Items requiring verification, no. 8]. The source expresses this as "Legal before a wise decision (LBW)".
+The substantive contention is as follows. The author states, by reference to the author's legal work with the MoJ concerning an unfair dismissal across virtual learning environments, that a dismissal is lawful under local, national and international law only if it is fair and legal. The author further contends that the premise of the licensed works published requires absolute certainty in language and communication when any falsifiable claim is made against an individual [Items requiring verification, number 8]. The source expresses this as "Legal before a wise decision (LBW)".
 
 ## 6. UK Vision
 
@@ -57,8 +57,8 @@ The source reproduces the following UK Government vision statement, without a ci
 
 The author alleges the following. None is supported by evidence in the source, and all are recorded as allegations rather than findings.
 
-- Persons using MoJ letterhead, in documents other than this one, have sought to oppose the vision linked to the UN SDGs, while stating that they support it [Items requiring verification, no. 9].
-- Decision-makers within the Chief Operating Officer Group (COO Group) have sought to inflate poverty levels within the UK. The author describes this as "probably" an attempt to reduce the impact of those involved in official MoJ business who foster compliance with international governing regulations through strategic alliances, among other means [Items requiring verification, no. 10].
+- Persons using MoJ letterhead, in documents other than this one, have sought to oppose the vision linked to the UN SDGs, while stating that they support it [Items requiring verification, number 9].
+- Decision-makers within the Chief Operating Officer Group (COO Group) have sought to inflate poverty levels within the UK. The author describes this as "probably" an attempt to reduce the impact of those involved in official MoJ business who foster compliance with international governing regulations through strategic alliances, among other means [Items requiring verification, number 10].
 
 ### 6.2 Work cited in support of the SDGs
 
@@ -72,7 +72,7 @@ The source states that links to work supporting the UN SDGs (pursuit of free unl
 4. GOV.UK, 'Court of Protection forms': [https://www.gov.uk/government/collections/court-of-protection-forms](https://www.gov.uk/government/collections/court-of-protection-forms)
 5. GOV.UK, 'Make a court claim for money': [https://www.gov.uk/make-court-claim-for-money](https://www.gov.uk/make-court-claim-for-money)
 
-Titles are taken from the link labels in the source and have not been checked against the linked pages. The UN SDG vision statement in section 6 has no cited source.
+Titles are taken from the link labels in the source and have not been checked against the linked pages. The UN SDG vision statement in [section 6](#section-6) has no cited source.
 
 ### Items requiring verification
 

@@ -44,7 +44,7 @@ def sphere_base():
         X1, Y1, _ = proj(v); X0, Y0, _ = proj((0, 0, 0))
         b.append(f'<line x1="{f(X0)}" y1="{f(Y0)}" x2="{f(X1)}" y2="{f(Y1)}" stroke="currentColor" stroke-width="1.2"/>')
         b.append(f'<text x="{f(X1+dx)}" y="{f(Y1+dy)}" font-size="15" font-style="italic">{lab}</text>')
-    for p, lab, dx, dy in (((0, 0, 1), '|0⟩', 10, -6), ((0, 0, -1), '|1⟩', 10, 14), ((1, 0, 0), '|+⟩', 12, 16), ((-1, 0, 0), '|−⟩', -44, 4)):
+    for p, lab, dx, dy in (((0, 0, 1), '|0⟩', 12, -16), ((0, 0, -1), '|1⟩', 12, 26), ((1, 0, 0), '|+⟩', 10, 26), ((-1, 0, 0), '|−⟩', -44, 4)):
         X, Y, _ = proj(p)
         b.append(f'<circle cx="{f(X)}" cy="{f(Y)}" r="3" />')
         b.append(f'<text x="{f(X+dx)}" y="{f(Y+dy)}" font-size="14">{lab}</text>')

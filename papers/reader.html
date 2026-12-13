@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,minimum-scale=1" />
   <title>Publication Reader — Waqas Rasul</title>
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -204,6 +204,11 @@
           document.title = heading;
           const pm = protectMath(md);
           content.innerHTML = restoreMath(marked.parse(pm.md), pm.store);
+          content.querySelectorAll('h2,h3').forEach(h => { const m = h.textContent.trim().match(/^(\d+(?:\.\d+)*)\.?\s/); if (m) h.id = 'section-' + m[1].replace(/\./g, '-'); else if (!h.id) h.id = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+          const srcH = [...content.querySelectorAll('h2')].find(h => /^sources/i.test(h.textContent.trim()));
+          if (srcH) { let n = srcH.nextElementSibling; while (n && n.tagName !== 'OL') n = n.nextElementSibling; if (n) [...n.children].forEach((li, i) => li.id = 'source-' + (i + 1)); }
+          if (window.initFinCharts) window.initFinCharts(content);
+          if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
           if (window.MathJax && window.MathJax.typesetPromise) {
             window.MathJax.typesetPromise([content]).then(() => fitMath(content));
           }
