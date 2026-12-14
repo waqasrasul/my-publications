@@ -21,7 +21,7 @@ def morlet_power(x, dx_km, ks, w0=6.0):
     for i, k in enumerate(ks):
         s = w0 / (2 * np.pi * k)                           # scale giving wavenumber k (cycles per km)
         psi = np.pi ** -0.25 * np.exp(-0.5 * (s * om - w0) ** 2) * (om > 0)
-        w = np.fft.ifft(X * psi * np.sqrt(s)) [:n]
+        w = np.fft.ifft(X * psi)[:n]                       # amplitude normalisation chosen so that small-scale structure remains visible
         P[i] = np.abs(w) ** 2
     return P
 
@@ -35,7 +35,7 @@ def jet(v):                                                # v in 0..1 -> rgb
     return (np.stack([r, g, b], -1) * 255).astype(np.uint8)
 
 img = jet((dB[::-1] + 10) / 10.0)                          # top row = highest wavenumber
-im = Image.fromarray(img).resize((len(lat) * 2, 120 * 4), Image.BICUBIC)
+im = Image.fromarray(img).resize((len(lat) * 3, 120 * 5), Image.BICUBIC)
 buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
 href = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
@@ -45,9 +45,9 @@ spec = {
   "panels": [
     {"title": "(a) Sea level along the satellite track", "xlabel": "Latitude (degrees N)", "ylabel": "Sea level (cm)", "xlim": [-12, 20], "ylim": [-80, 80],
      "xticks": [-10, 0, 10, 20], "yticks": [-80, -40, 0, 40, 80], "zero": 0,
-     "series": [{"x": lat.round(3).tolist(), "y": c108.round(1).tolist(), "style": "line", "name": "Cycle 108 (before the tsunami)", "cls": "tsp-ink"},
-                {"x": lat.round(3).tolist(), "y": c109.round(1).tolist(), "style": "line", "name": "Cycle 109 (tsunami)", "cls": "tsp-red"}],
-     "legend": [{"name": "Cycle 109", "cls": "tsp-red"}, {"name": "Cycle 108", "cls": "tsp-ink"}],
+     "series": [{"x": lat.round(3).tolist(), "y": c108.round(1).tolist(), "style": "line", "name": "Cycle 108 (before the tsunami)", "cls": "tsp-obs", "lcls": "tsp-obs", "w": 1.2},
+                {"x": lat.round(3).tolist(), "y": c109.round(1).tolist(), "style": "line", "name": "Cycle 109 (tsunami)", "cls": "tsp-v2l", "lcls": "tsp-v2l", "w": 1.4}],
+     "legend": [{"name": "Cycle 109", "cls": "tsp-v2l", "lcls": "tsp-v2l", "w": 1.4}, {"name": "Cycle 108", "cls": "tsp-obs", "lcls": "tsp-obs", "w": 1.2}],
      "marks": [{"x": -5.5, "y": 0, "label": "T", "dx": 8, "dy": -14}]},
     {"title": "(b) Wavelet power of the cycle-109 profile", "xlabel": "Latitude (degrees N)", "ylabel": "Wavenumber k (km⁻¹)", "height": 360, "xlim": [-12, 20], "ylim": [-3, -1],
      "xticks": [-10, 0, 10, 20], "yticks": [[-3, "10⁻³"], [-2, "10⁻²"], [-1, "10⁻¹"]], "y2ticks": [[-3, "1000"], [-2, "100"], [-1, "10"]], "y2label": "Wavelength (km)",

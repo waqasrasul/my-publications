@@ -29,15 +29,15 @@ mslp = next(c for c in fig2 if 'Minimum' in c['label'])['panels'][0]['series'][0
 off = (dt.datetime(2005, 8, 28, 6) - T0).total_seconds() / 3600       # hours from best-track origin to 06 UTC 28 Aug
 ob = [(h - off + 1, r) for h, r in zip(H, rows)]; ob = [(x, r) for x, r in ob if 0 <= x <= 46]
 ox = [round(x, 2) for x, r in ob]
-cfgB = {'autolabel': True, 'responsive': True, 'label': 'Simulated and observed intensity', 'duration': 10, 'unit': 'h', 'tlabel': 'Time', 'scrub': [1, 43], 'panelHeight': 300,
+cfgB = {'autolabel': True, 'responsive': True, 'label': 'Simulated and observed intensity', 'duration': 10, 'unit': 'h', 'tlabel': 'Time', 'scrub': [1, 43], 'panelHeight': 280, 'tight': True,
         'panels': [{'title': 'Minimum sea level pressure', 'xlabel': 'Hours from 06:00 UTC, 28 Aug', 'ylabel': 'Pressure (hPa)', 'xlim': [0, 45], 'ylim': [900, 965],
                     'xticks': [0, 10, 20, 30, 40], 'yticks': [900, 920, 940, 960],
                     'legend': [{'cls': 'tsp-obs', 'name': 'Best track (observed)'}, {'cls': 'tsp-v2l', 'name': 'Simulation'}],
-                    'series': [{'x': ox, 'y': [r['pres_mb'] for x, r in ob], 'style': 'line', 'cls': 'tsp-obs'}, {'x': mslp['x'], 'y': mslp['y'], 'style': 'dots', 'cls': 'tsp-v2'}]},
+                    'series': [{'x': ox, 'y': [r['pres_mb'] for x, r in ob], 'style': 'line', 'cls': 'tsp-obs', 'smooth': True, 'w': 2}, {'x': mslp['x'], 'y': mslp['y'], 'style': 'dots', 'cls': 'tsp-v2', 'r': 2.2}]},
                    {'title': 'Maximum wind speed', 'xlabel': 'Hours from 06:00 UTC, 28 Aug', 'ylabel': 'Wind speed (m s⁻¹)', 'xlim': [0, 45], 'ylim': [20, 85],
                     'xticks': [0, 10, 20, 30, 40], 'yticks': [20, 40, 60, 80],
                     'legend': [{'cls': 'tsp-obs', 'name': 'Best track (observed)'}, {'cls': 'tsp-v2l', 'name': 'Simulation'}],
-                    'series': [{'x': ox, 'y': [round(r['wind_kt'] * KT, 1) for x, r in ob], 'style': 'line', 'cls': 'tsp-obs'}, {'x': wsp['x'], 'y': wsp['y'], 'style': 'dots', 'cls': 'tsp-v2'}]}]}
+                    'series': [{'x': ox, 'y': [round(r['wind_kt'] * KT, 1) for x, r in ob], 'style': 'line', 'cls': 'tsp-obs', 'smooth': True, 'w': 2}, {'x': wsp['x'], 'y': wsp['y'], 'style': 'dots', 'cls': 'tsp-v2', 'r': 2.2}]}]}
 fig = lambda i, c, cap: '<figure id="%s"><div class="tsplot viz"><script type="application/json">%s</script></div><figcaption><strong class="cap-label">%s</strong> %s</figcaption></figure>' % (i, json.dumps(c, ensure_ascii=False), cap[0], cap[1])
 html = ('<!--BEST-TRACK-START--><p>For context, Figures 2(c) and 2(d) show the observed evolution of Katrina in the National Hurricane Center best track <span>[</span><a href="#ref-10">10</a><span>]</span>, <span>[</span><a href="#ref-11">11</a><span>]</span>. '
         'These are observational records and are not output of the Betts–Miller or Kain–Fritsch simulations.</p><div class="figgroup">'

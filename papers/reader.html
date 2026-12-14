@@ -208,6 +208,7 @@
           const srcH = [...content.querySelectorAll('h2')].find(h => /^sources/i.test(h.textContent.trim()));
           if (srcH) { let n = srcH.nextElementSibling; while (n && n.tagName !== 'OL') n = n.nextElementSibling; if (n) [...n.children].forEach((li, i) => li.id = 'source-' + (i + 1)); }
           if (window.initFinCharts) window.initFinCharts(content);
+          if (window.initTransformerDiag) window.initTransformerDiag(content);
           if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
           if (window.MathJax && window.MathJax.typesetPromise) {
             window.MathJax.typesetPromise([content]).then(() => fitMath(content));
@@ -239,6 +240,8 @@
       }
     })();
     </script>
+  <script src="../assets/fincharts.js"></script>
+  <script src="../assets/transformer-diag.js"></script>
   <script src="../assets/theme.js"></script>
 </body>
 </html>

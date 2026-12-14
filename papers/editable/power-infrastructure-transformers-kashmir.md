@@ -17,24 +17,8 @@ A power transformer is a critical component of an electrical grid but, like any 
 Transformers are reported to be a frequent point of failure in the Kashmir distribution network. The region's power infrastructure is described as facing multiple issues, including weather-related damage, chronic overloading and ageing equipment, which lead to frequent outages and financial losses.
 
 <figure>
-<svg viewBox="0 0 520 330" role="img" aria-label="Schematic of a distribution power transformer: laminated core, primary and secondary windings, bushings, tap changer and tank" font-family="inherit" fill="currentColor">
-<rect x="70" y="60" width="380" height="230" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
-<text x="80" y="50" font-size="13">Tank (oil-filled)</text>
-<rect x="170" y="100" width="180" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
-<rect x="215" y="124" width="90" height="102" fill="none" stroke="currentColor" stroke-width="3"/>
-<text x="260" y="263" font-size="12" text-anchor="middle">Laminated core</text>
-<g fill="none" stroke="currentColor" stroke-width="2"><path d="M182 130 q10 8 0 16 t0 16 t0 16 t0 16 t0 16"/><path d="M338 130 q-10 8 0 16 t0 16 t0 16 t0 16 t0 16"/></g>
-<g fill="none" stroke="#2563eb" stroke-width="2.2"><path d="M198 124 q9 8 0 16 t0 16 t0 16 t0 16 t0 16"/><path d="M322 124 q-9 8 0 16 t0 16 t0 16 t0 16 t0 16"/></g>
-<text x="105" y="168" font-size="12">Low-voltage</text><text x="105" y="183" font-size="12">winding</text>
-<text x="373" y="168" font-size="12">High-voltage</text><text x="373" y="183" font-size="12">winding</text>
-<g stroke="currentColor" stroke-width="2.5"><line x1="150" y1="100" x2="150" y2="42"/><line x1="370" y1="100" x2="370" y2="42"/></g>
-<g fill="none" stroke="currentColor" stroke-width="2"><path d="M142 60 h16 M142 70 h16 M142 80 h16"/><path d="M362 60 h16 M362 70 h16 M362 80 h16"/></g>
-<text x="150" y="30" font-size="12" text-anchor="middle">LV bushing</text><text x="370" y="30" font-size="12" text-anchor="middle">HV bushing</text>
-<rect x="400" y="205" width="40" height="55" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="420" y="278" font-size="12" text-anchor="middle">Tap changer</text>
-<line x1="350" y1="232" x2="400" y2="232" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text x="260" y="312" font-size="12" text-anchor="middle" fill-opacity=".8">Schematic only; not to scale</text>
-</svg>
-<figcaption>Figure 1. Simplified schematic of an oil-filled distribution transformer: laminated core, low- and high-voltage windings, bushings, tap changer and tank. The source text referred to a figure that was not reproduced; this diagram was drawn for this briefing.</figcaption>
+<div class="xfmr-diag"></div>
+<figcaption>Figure 1. Simplified schematic of an oil-filled distribution transformer: laminated core, low- and high-voltage windings, bushings, tap changer and tank. The source text referred to a figure that was not reproduced; this diagram was drawn for this briefing. Select a part of the schematic (or a button) to see how it fails, how it is tested and how it is repaired.</figcaption>
 </figure>
 
 ### 1.1 Weather-related damage
