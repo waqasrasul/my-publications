@@ -105,7 +105,7 @@ def fig_qft2():
     for y, l in zip(ys, labs): b.append(f'<text x="62" y="{y+5}" text-anchor="end" font-size="15">{l}</text>')
     for y, l in zip(ys, outs): b.append(f'<text x="478" y="{y+5}" font-size="15">{l}</text>')
     b += [box(115, 60, 'H'), ctrl(185, 130, 60, 'R₂'), box(255, 130, 'H'), swap(335, 60, 130)]
-    b.append('<text x="270" y="190" text-anchor="middle" font-size="13.5">R₂ = diag(1, i) = diag(1, e<tspan font-size="10" dy="-5">2πi/4</tspan><tspan dy="5">)</tspan></text>')
+    b.append('<text x="270" y="190" text-anchor="middle" font-size="13.5">R₂ = phase shift by e<tspan font-size="10" dy="-5">iπ/2</tspan><tspan dy="5"> (matrix [1 0; 0 e</tspan><tspan font-size="10" dy="-5">iπ/2</tspan><tspan dy="5">])</tspan></text>')
     return svg(540, 205, ''.join(b), 'Quantum Fourier transform on two qubits: Hadamard, controlled phase, Hadamard, swap')
 
 def fig_qftm(m=4):
@@ -122,7 +122,7 @@ def fig_qftm(m=4):
             b.append(ctrl(x, ys[k], ys[i], f'R<tspan font-size="10" dy="3">{k-i+1}</tspan>')); x += step
     for i in range(m // 2):
         b.append(swap(x + 10 + 28 * i, ys[i], ys[m - 1 - i]))
-    b.append(f'<text x="{W/2}" y="{ys[-1]+46}" text-anchor="middle" font-size="13.5">R<tspan font-size="10" dy="3">k</tspan><tspan dy="-3"> = diag(1, e</tspan><tspan font-size="10" dy="-5">2\u03c0i/2</tspan><tspan font-size="8" dy="-3">k</tspan><tspan dy="8">);  drawn for m = {m}, the same pattern extends to any m</tspan></text>')
+    b.append(f'<text x="{W/2}" y="{ys[-1]+46}" text-anchor="middle" font-size="13.5">R<tspan font-size="10" dy="3">k</tspan><tspan dy="-3"> = phase shift by e</tspan><tspan font-size="10" dy="-5">2\u03c0i/2</tspan><tspan font-size="8" dy="-3">k</tspan><tspan dy="8">);  drawn for m = {m}, the same pattern extends to any m</tspan></text>')
     return svg(W, ys[-1] + 66, ''.join(b), f'Quantum Fourier transform on a general m-qubit register, drawn for m={m}')
 
 # ---------- Fig 6: |g(c)| from Shor's example (n = 21, a = 11, 2^9 = 512, measured value 2 -> x = 5 mod 6) ----------

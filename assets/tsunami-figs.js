@@ -37,7 +37,7 @@
       var L = narrow ? 40 : 54, R = 10, pw = W - L - R, X = function (xk) { return L + xk / N * pw; }, fs = narrow ? 11 : 12;
       var aT = 12, aH = narrow ? 140 : 160, ymin = -2, ymax = 4, YA = function (v) { return aT + (ymax - v) / (ymax - ymin) * aH; };
       ctx.font = fs + 'px system-ui,sans-serif'; ctx.fillStyle = C.ink; ctx.strokeStyle = C.ink; ctx.lineWidth = 1;
-      ctx.strokeStyle = C.grid; [-2, 0, 2, 4].forEach(function (v) { ctx.beginPath(); ctx.moveTo(L, YA(v)); ctx.lineTo(L + pw, YA(v)); ctx.stroke(); });
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.strokeRect(L, aT, pw, aH);
       ctx.fillStyle = C.ink; ctx.textAlign = 'right'; [-2, 0, 2, 4].forEach(function (v) { ctx.fillText(v, L - 6, YA(v) + 4); });
       ctx.save(); ctx.translate(narrow ? 10 : 12, aT + aH / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText('Surface elevation (m)', 0, 0); ctx.restore();
       ctx.strokeStyle = C.c1; ctx.lineWidth = 2.2; ctx.beginPath(); for (var i = 0; i < N; i++) { var x = X(i + .5), y = YA(Math.max(ymin, Math.min(ymax, f[i]))); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();

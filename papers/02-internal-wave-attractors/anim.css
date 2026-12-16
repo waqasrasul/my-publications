@@ -5,8 +5,14 @@
 .wa-ctl button{font:600 .8rem system-ui,sans-serif;padding:.35rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}.wa-ctl button:hover{border-color:var(--accent)}
 .wa-scrub{flex:1 1 140px;min-width:120px;accent-color:var(--accent)}
 .wa-ro{font:.8rem ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted);min-width:14ch;text-align:right;white-space:pre}
-.wa-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.3rem .9rem;margin-top:.4rem}
+.wa-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.3rem .9rem;margin-top:.4rem}
 .wa-params label{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted);flex-wrap:wrap}.wa-params input[type=range]{flex:1 1 90px;min-width:80px;accent-color:var(--accent)}.wa-val{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);min-width:5ch}
 .wa-loading{color:var(--muted);font:.85rem system-ui,sans-serif}
 .wa-pair{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;justify-content:center}.wa-pair>*{flex:1 1 300px;min-width:0}.wa-pair img{max-width:100%;height:auto}
 @media(max-width:640px){.wa-box{padding:.5rem}.wa-ro{min-width:0;flex:1 0 100%;text-align:left}}
+.wa-lab,.wa-params label,.wa-title{font-family:"STIX Two Text","STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",Georgia,serif}
+.wa-params label{font-size:.98rem}.wa-lab i,.wa-ro i,.wa-title i{font-style:italic}
+.wa-title{margin:.1rem 0 .5rem;font-size:1.02rem;font-weight:600;color:var(--ink);text-align:center}
+.wa-ro i.m{font-family:"STIX Two Text","STIX Two Math","Cambria Math",Georgia,serif;font-size:1.05em}
+.wa-ctl{max-width:100%}.wa-box{max-width:100%;overflow:hidden}
+.wa-photo-cap{font:600 .9rem "STIX Two Text",Georgia,serif;text-align:center;margin:.3rem 0 .5rem;color:var(--ink)}

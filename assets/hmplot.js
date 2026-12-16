@@ -35,25 +35,25 @@
       cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var col = ink(), fs = narrow ? 12 : 12; ctx.fillStyle = col; ctx.strokeStyle = col;
       ctx.drawImage(off, L, T, pw, ph); ctx.lineWidth = 1; ctx.strokeRect(L, T, pw, ph);
-      ctx.font = 'bold ' + (narrow ? 13 : 14) + 'px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.font = 'bold ' + (narrow ? 13 : 14) + 'px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif'; ctx.textAlign = 'center';
       ctx.fillText(narrow ? 'Surface elevation after ' + t + ' min' : 'Surface elevation after ' + t + ' min (Storegga landslide tsunami)', L + pw / 2, narrow ? 20 : 22);
-      ctx.font = fs + 'px system-ui,sans-serif';
+      ctx.font = fs + 'px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif';
       var xt = narrow ? [-400, -200, 0, 200] : [-400, -300, -200, -100, 0, 100, 200], yt = narrow ? [0, 200, 400] : [0, 100, 200, 300, 400, 500];
       xt.forEach(function (v) { var px = L + (v - ex[0]) / (ex[1] - ex[0]) * pw; ctx.beginPath(); ctx.moveTo(px, T + ph); ctx.lineTo(px, T + ph + 5); ctx.stroke(); ctx.fillText(v, px, T + ph + 19); });
       ctx.textAlign = 'right'; yt.forEach(function (v) { var py = T + ph - (v - ex[2]) / (ex[3] - ex[2]) * ph; ctx.beginPath(); ctx.moveTo(L - 5, py); ctx.lineTo(L, py); ctx.stroke(); ctx.fillText(v, L - 9, py + 4); });
-      ctx.textAlign = 'center'; ctx.font = 'italic ' + (narrow ? 12 : 13) + 'px system-ui,sans-serif'; ctx.fillText('Distance east (km)', L + pw / 2, T + ph + 40);
+      ctx.textAlign = 'center'; ctx.font = 'italic ' + (narrow ? 12 : 13) + 'px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif'; ctx.fillText('Distance east (km)', L + pw / 2, T + ph + 40);
       ctx.save(); ctx.translate(narrow ? 11 : 14, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Distance north (km)', 0, 0); ctx.restore();
       (D.slide_km || []).forEach(function (s) { var px = L + (s[0] - ex[0]) / (ex[1] - ex[0]) * pw, py = T + ph - (s[1] - ex[2]) / (ex[3] - ex[2]) * ph; ctx.beginPath(); ctx.arc(px, py, 4, 0, 6.3); ctx.fill(); });
       /* colourbar: vertical beside the map on wide screens, horizontal beneath it on phones */
-      ctx.font = '11px system-ui,sans-serif'; var ticks = [-15, -10, -5, 0, 5, 10, 15];
+      ctx.font = '11px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif'; var ticks = [-15, -10, -5, 0, 5, 10, 15];
       if (!narrow) { var cx = L + pw + 22, cw = 14; for (var k = 0; k < ph; k += 1) { var cc = cmap((1 - k / ph) * 2 - 1); ctx.fillStyle = 'rgb(' + cc.map(Math.round) + ')'; ctx.fillRect(cx, T + k, cw, 1.5); }
         ctx.fillStyle = col; ctx.strokeRect(cx, T, cw, ph); ctx.textAlign = 'left';
         ticks.forEach(function (v) { var py = T + ph - (v + vmax) / (2 * vmax) * ph; ctx.beginPath(); ctx.moveTo(cx + cw, py); ctx.lineTo(cx + cw + 4, py); ctx.stroke(); ctx.fillText(v, cx + cw + 7, py + 4); });
-        ctx.save(); ctx.translate(cx + cw + 46, T + ph / 2); ctx.rotate(Math.PI / 2); ctx.textAlign = 'center'; ctx.font = 'italic 12px system-ui,sans-serif'; ctx.fillText('Elevation (m)', 0, 0); ctx.restore();
+        ctx.save(); ctx.translate(cx + cw + 46, T + ph / 2); ctx.rotate(Math.PI / 2); ctx.textAlign = 'center'; ctx.font = 'italic 12px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif'; ctx.fillText('Elevation (m)', 0, 0); ctx.restore();
       } else { var by = T + ph + 56, bh = 12, bx = L + 6, bw = pw - 12; for (var k2 = 0; k2 < bw; k2 += 1) { var c2 = cmap((k2 / bw) * 2 - 1); ctx.fillStyle = 'rgb(' + c2.map(Math.round) + ')'; ctx.fillRect(bx + k2, by, 1.5, bh); }
         ctx.fillStyle = col; ctx.strokeRect(bx, by, bw, bh); ctx.textAlign = 'center';
         [-15, -10, -5, 0, 5, 10, 15].forEach(function (v) { var px = bx + (v + vmax) / (2 * vmax) * bw; ctx.beginPath(); ctx.moveTo(px, by + bh); ctx.lineTo(px, by + bh + 4); ctx.stroke(); ctx.fillText(v, px, by + bh + 16); });
-        ctx.font = 'italic 12px system-ui,sans-serif'; ctx.fillText('Elevation (m)', bx + bw / 2, by + bh + 32); }
+        ctx.font = 'italic 12px "STIX Two Text","Latin Modern Roman","Cambria Math","Times New Roman",serif'; ctx.fillText('Elevation (m)', bx + bw / 2, by + bh + 32); }
       sl.value = t; lab.textContent = 'Time = ' + ('   ' + t).slice(-3) + ' min';
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; pb.textContent = 'Play'; } }

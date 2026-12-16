@@ -14,7 +14,7 @@
     var lo = Math.min.apply(null, all.concat(0)), hi = Math.max.apply(null, all.concat(0)); if (hi - lo < 1e-9) hi = lo + 1; var pad = (hi - lo) * .06; lo -= pad; hi += pad;
     var X = function (v) { return m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r); }, Y = function (v) { return H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b); };
     function nice(a, b, n) { var st = (b - a) / n, p = Math.pow(10, Math.floor(Math.log10(st))), f = st / p; st = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; var r = []; for (var v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) r.push(+v.toFixed(8)); return r; }
-    nice(lo, hi, 5).forEach(function (v) { el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': v === 0 ? .55 : .12 }, svg); el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor' }, svg, o.yfmt ? o.yfmt(v) : v); });
+    nice(lo, hi, 5).forEach(function (v) { if (v === 0) el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': .55 }, svg); el('text', { x: m.l - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor' }, svg, o.yfmt ? o.yfmt(v) : v); });
     nice(x0, x1, 6).forEach(function (v) { el('text', { x: X(v), y: H - m.b + 15, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor' }, svg, o.xfmt ? o.xfmt(v) : v); });
     el('text', { x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 12, fill: 'currentColor' }, svg, o.xlabel);
     var yl = el('text', { transform: 'rotate(-90)', x: -(H - m.b + m.t) / 2, y: 13, 'text-anchor': 'middle', 'font-size': 12, fill: 'currentColor' }, svg, o.ylabel);

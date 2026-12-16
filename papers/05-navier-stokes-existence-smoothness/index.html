@@ -24,7 +24,7 @@
 <h2 id="background">Background</h2>
 <p>To tackle the problem outlined in point A of the conjecture, we carefully considered the physical components, constraints and assumptions detailed in point A of the conjecture and governing equations. Based on these constraints, I give the underlying rationale in <strong>Table 1</strong>. Any other assumptions not clearly outlined by the conjecture or information surrounding the paper are explained in the proof. I believe my methods against conjecture A could also be adapted to tackle conjectures B, C and D, thus defining a complete mathematical proof against (5), (8), (9), (10) and (11) – all of which can be found in CLF’s paper.</p>
 <h2 id="explanation">Explanation</h2>
-<p>The figure below shows a diagram of the process for solving the set of partial differential equations described by the NS problem. After the natural time limit is imposed on the governing equations, you find there are simple solutions to the equations as time tends towards infinity on <span class="math inline">\(\mathbb{R}^{n}\)</span> where <span class="math inline">\(n = 3\)</span>. Thus, after this paper was released, following my spell of absence from the field many years ago, I followed the classic approach in logic to resolving the Millennium prize problem outlined in Paper <strong>(</strong><strong>)</strong>.</p>
+<p>The figure below shows a diagram of the process for solving the set of partial differential equations described by the NS problem. After the natural time limit is imposed on the governing equations, you find there are simple solutions to the equations as time tends towards infinity on <span class="math inline">\(\mathbb{R}^{n}\)</span> where <span class="math inline">\(n = 3\)</span>.</p>
 <h2 id="the-problem-as-stated-by-fefferman-clay-mathematics-institute">The problem as stated by Fefferman (Clay Mathematics Institute)</h2>
 <p><em>Reproduced in typeset form from C. L. Fefferman, "Existence and smoothness of the Navier–Stokes equation", <a href="https://www.claymath.org/millennium/navier-stokes-equation/">Clay Mathematics Institute</a> (the numbering below follows that statement).</em></p>
 <p>The Navier–Stokes equations for an incompressible fluid filling <span class="math inline">\(\mathbb{R}^n\)</span> (<span class="math inline">\(n = 2\)</span> or <span class="math inline">\(3\)</span>) are</p>
@@ -50,31 +50,24 @@
 <li><strong>(D) Breakdown on <span class="math inline">\(\mathbb{R}^3/\mathbb{Z}^3\)</span>.</strong> There exist a smooth, divergence-free <span class="math inline">\(u^{\circ}\)</span> and a smooth <span class="math inline">\(f\)</span> satisfying (8), (9), for which there exist no solutions <span class="math inline">\((p,u)\)</span> of (1), (2), (3), (10), (11).</li>
 </ul>
 <h2 id="assumptions-definitions-and-rationale">Assumptions, definitions, and rationale</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr class="header">
-<th><span class="math inline">\(\frac{\partial}{\partial(x,y,z,t)}\)</span> = partial derivative</th>
-<th><span class="math display">\[\widehat{u} = \ (u,v,w)\]</span></th>
-<th><span class="math inline">\(\nu\)</span> = kinematic viscosity</th>
-<th><span class="math inline">\(p\  =\)</span> pressure</th>
-<th><span class="math inline">\(\nabla^{2}\)</span> = Laplacian</th>
-</tr>
-</thead>
+<div class="table-wrap def-table"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td><span class="math inline">\(\nabla\)</span> = divergence operator</td>
-<td><span class="math inline">\(f_{i}(x,t) = f_{i} = \widehat{0}\)</span></td>
-<td><span class="math inline">\(\mathbb{R}^{3}\)</span> is in 3 dimensions</td>
-<td><span class="math inline">\(t\  =\)</span> time</td>
-<td><span class="math inline">\(u^{0}\)</span> is a given</td>
-</tr>
-<tr class="even">
-<td><span class="math display">\[\frac{\partial p}{\partial x_{i}}\  = \frac{\partial p}{\partial(x,y,z)}\]</span></td>
-<td><span class="math display">\[n\  = \ 3\]</span></td>
-<td><span class="math display">\[t&#39;\  = \ limit(t)\]</span></td>
-<td><span class="math inline">\(\frac{\partial^{2}}{\partial x^{2}}\)</span> second partial derivative</td>
-<td><span class="math display">\[C\  = \ \text{constant}\]</span></td>
-</tr>
+<tr><td><span class="math inline">\(\frac{\partial}{\partial(x,y,z,t)}\)</span></td><td>partial derivative</td></tr>
+<tr><td><span class="math inline">\(\widehat{u} = (u,v,w)\)</span></td><td>velocity vector</td></tr>
+<tr><td><span class="math inline">\(\nu\)</span></td><td>kinematic viscosity</td></tr>
+<tr><td><span class="math inline">\(p\)</span></td><td>pressure</td></tr>
+<tr><td><span class="math inline">\(\nabla^{2}\)</span></td><td>Laplacian</td></tr>
+<tr><td><span class="math inline">\(\nabla\)</span></td><td>differential (del) operator; the divergence is \(\nabla\cdot\widehat{u}\)</td></tr>
+<tr><td><span class="math inline">\(f_{i}(x,t) = f_{i} = \widehat{0}\)</span></td><td>external force taken to be zero</td></tr>
+<tr><td><span class="math inline">\(\mathbb{R}^{3}\)</span></td><td>three-dimensional space</td></tr>
+<tr><td><span class="math inline">\(t\)</span></td><td>time</td></tr>
+<tr><td><span class="math inline">\(u^{0}\)</span></td><td>the given initial velocity field</td></tr>
+<tr><td><span class="math inline">\(\frac{\partial p}{\partial x_{i}} = \frac{\partial p}{\partial(x,y,z)}\)</span></td><td>pressure gradient</td></tr>
+<tr><td><span class="math inline">\(n = 3\)</span></td><td>number of spatial dimensions</td></tr>
+<tr><td><span class="math inline">\(t' = \mathrm{limit}(t)\)</span></td><td>time limit introduced in the proof</td></tr>
+<tr><td><span class="math inline">\(\frac{\partial^{2}}{\partial x^{2}}\)</span></td><td>second partial derivative</td></tr>
+<tr><td><span class="math inline">\(C\)</span></td><td>a constant</td></tr>
 </tbody>
 </table></div>
 <p><strong>Table 1</strong> Assumptions and definitions used in this paper.</p>
@@ -100,8 +93,7 @@
 <path d="M58.0 200.0 L60.7 218.2 L63.4 229.8 L66.2 231.5 L68.9 224.7 L71.6 214.5 L74.3 207.0 L77.0 205.4 L79.8 208.9 L82.5 213.5 L85.2 214.3 L87.9 209.0 L90.6 199.3 L93.4 190.1 L96.1 186.6 L98.8 191.6 L101.5 203.0 L104.2 215.2 L107.0 221.6 L109.7 218.2 L112.4 205.7 L115.1 189.2 L117.8 175.4 L120.6 169.3 L123.3 171.6 L126.0 179.0 L128.7 186.1 L131.4 188.8 L134.2 186.9 L136.9 183.7 L139.6 184.1 L142.3 191.5 L145.0 205.2 L147.8 220.6 L150.5 231.3 L153.2 232.6 L155.9 224.0 L158.6 209.6 L161.4 196.4 L164.1 190.1 L166.8 192.8 L169.5 201.8 L172.2 211.6 L175.0 216.7 L177.7 215.1 L180.4 208.7 L183.1 202.3 L185.8 200.3 L188.6 204.0 L191.3 210.6 L194.0 214.7 L196.7 211.5 L199.4 199.8 L202.2 182.7 L204.9 166.9 L207.6 158.8 L210.3 161.5 L213.0 173.1 L215.8 188.2 L218.5 200.1 L221.2 205.1 L223.9 203.5 L226.6 199.5 L229.4 198.1 L232.1 202.0 L234.8 210.2 L237.5 218.2 L240.2 220.9 L243.0 215.9 L245.7 204.7 L248.4 192.9 L251.1 186.7 L253.8 190.0 L256.6 201.8 L259.3 216.9 L262.0 228.6 L264.7 231.6 L267.4 225.4 L270.2 213.6 L272.9 202.0 L275.6 195.3 L278.3 194.4 L281.0 196.4 L283.8 196.6 L286.5 191.5 L289.2 181.2 L291.9 169.8 L294.6 163.3 L297.4 165.9 L300.1 178.0 L302.8 195.1 L305.5 210.3 L308.2 217.7 L311.0 215.3 L313.7 206.1 L316.4 195.7 L319.1 190.2 L321.8 191.8 L324.6 199.0 L327.3 206.8 L330.0 210.6" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
 <path d="M330.0 210.6 L333.2 221.4 L336.3 229.2 L339.5 235.1 L342.7 239.7 L345.8 243.3 L349.0 246.4 L352.2 248.9 L355.3 251.0 L358.5 252.9 L361.7 254.4 L364.8 255.8 L368.0 257.1 L371.2 258.2 L374.3 259.2 L377.5 260.0 L380.7 260.8 L383.8 261.6 L387.0 262.2 L390.2 262.9 L393.3 263.4 L396.5 263.9 L399.7 264.4 L402.8 264.9 L406.0 265.3 L409.2 265.7 L412.3 266.0 L415.5 266.4 L418.7 266.7 L421.8 267.0 L425.0 267.3 L428.2 267.6 L431.3 267.8 L434.5 268.0 L437.7 268.3 L440.8 268.5 L444.0 268.7 L447.2 268.9 L450.3 269.1 L453.5 269.3 L456.7 269.4 L459.8 269.6 L463.0 269.8 L466.2 269.9 L469.3 270.1 L472.5 270.2 L475.7 270.3 L478.8 270.5 L482.0 270.6 L485.2 270.7 L488.3 270.8 L491.5 270.9 L494.7 271.0 L497.8 271.1 L501.0 271.2 L504.2 271.3 L507.3 271.4 L510.5 271.5 L513.7 271.6 L516.8 271.7 L520.0 271.8 L523.2 271.8 L526.3 271.9 L529.5 272.0 L532.7 272.1 L535.8 272.1 L539.0 272.2 L542.2 272.3 L545.3 272.3 L548.5 272.4 L551.7 272.5 L554.8 272.5 L558.0 272.6 L561.2 272.6 L564.3 272.7 L567.5 272.7 L570.7 272.8 L573.8 272.8 L577.0 272.9 L580.2 272.9 L583.3 273.0 L586.5 273.0 L589.7 273.1 L592.8 273.1 L596.0 273.2 L599.2 273.2 L602.3 273.3 L605.5 273.3 L608.7 273.3 L611.8 273.4 L615.0 273.4 L618.2 273.4 L621.3 273.5 L624.5 273.5 L627.7 273.6 L630.8 273.6 L634.0 273.6 L637.2 273.7 L640.3 273.7 L643.5 273.7 L646.7 273.8 L649.8 273.8 L653.0 273.8 L656.2 273.8 L659.3 273.9 L662.5 273.9 L665.7 273.9 L668.8 274.0 L672.0 274.0 L675.2 274.0 L678.3 274.0 L681.5 274.1 L684.7 274.1 L687.8 274.1 L691.0 274.1 L694.2 274.2 L697.3 274.2 L700.5 274.2 L703.7 274.2 L706.8 274.2 L710.0 274.3" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
 <line x1="330" y1="120" x2="330" y2="285" stroke="currentColor" stroke-dasharray="5 4" stroke-opacity=".7"/>
-<text x="336" y="136" font-size="12.5" fill="currentColor">t′ = limit(t)</text>
-<text x="190.0" y="277" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity=".85">coupled terms (illustrative)</text>
+<text x="336" y="136" font-size="12.5" fill="currentColor">t′ = limit(<tspan font-style="italic">t</tspan>)</text>
 <text x="700" y="231" text-anchor="end" font-size="12.5" fill="#3b82f6">u = √3 / (t′ + α)</text>
 </svg>
 </div>
@@ -228,14 +220,34 @@
 <p><span class="math inline">\(u,v,w = \frac{\sqrt{3/2}\text{exp}(in\pi/4)}{t + \alpha} = \frac{\sqrt{3/2}}{t + \alpha}\left[ \cos\frac{n\pi}{4} + i\sin\frac{n\pi}{4} \right]\)</span>,</p>
 <p>where <span class="math inline">\(n\mathbb{\in Z}\)</span>. Again, the solutions for <span class="math inline">\(u\)</span> describe the motion for horizontal and vertical velocities. One can convince themselves of this result since, in the absence of no external forces i.e. no gravity, horizontal and vertical velocities on <span class="math inline">\(\mathbb{R}^{3}\)</span> follow the same behaviour. Thus, the solutions below are an extremely small fraction of all the potential solutions.</p>
 <h2 id="where-to-next">Where to next</h2>
-<p>The final step of the proof shows that the solution presented is the simplest resolution of the governing equations under the conditions of the Millennium Problem statement. The analysis solves the Navier&ndash;Stokes equations in the form posed in the original problem description, and the author's position is that this was achieved by direct analytical means: the fundamental properties of the equations, together with ordinary logic and the physical facts they describe, were sufficient. This raises several questions for the field. Which factors have been considered in earlier approaches, and which have not? Is the underlying problem tractable by computation at all? Many alternative methods can reasonably be applied to fluid-flow equations of this type, but an approach that relies on logical shortcuts neither resolves the conjecture nor the fundamental problem in complete terms. A competing treatment should therefore be tested against the same criteria used here: uniqueness, smoothness, and validity in <span class="math inline">\(\mathbb{R}^{3}\ \forall\ \text{time}\)</span>. Each step of the derivation should also be checked independently, since the correctness of the result depends on applying the appropriate corrections at every stage.</p>
-<p>A question that arises naturally from this work is whether the solutions are unique. The solutions found satisfy the governing equations in full, and against all of the conditions of conjecture A in the problem statement, in their non-linear partial-differential form; uniqueness is discussed in the proof above and remains a point for further analysis. The wording of the conjecture and the assumptions on which it rests may have discouraged some researchers from attempting a direct analytical solution, and this paper argues that those assumptions deserve re-examination.</p>
+<p>The final step of the proof shows that the solution presented is the simplest resolution of the governing equations under the conditions of the Millennium Problem statement. The equations are treated in the form posed in the original problem description, and the author's position is that the fundamental properties of the equations, together with ordinary logic and the physical facts they describe, were sufficient to solve them analytically. Three questions follow for the field:</p>
+<ul>
+<li>Which factors were considered in earlier approaches, and which were not?</li>
+<li>Is the underlying problem tractable by computation at all?</li>
+<li>Do the assumptions in the conjecture's wording deserve re-examination? They may have discouraged direct analytical attempts.</li>
+</ul>
+<p>Any competing treatment should be tested against the same criteria used here: uniqueness, smoothness, and validity in <span class="math inline">\(\mathbb{R}^{3}\)</span> for all time. Each step of the derivation should also be checked independently, because the result depends on applying the appropriate corrections at every stage. The solutions found satisfy the governing equations in their full non-linear form and meet all the conditions of conjecture A; uniqueness is discussed in the proof above and remains a point for further analysis.</p>
 <h2 id="the-end--error">Limitations and Open Questions</h2>
-<p>The interpretation of the proof depends on the reader following the stated assumptions precisely, and on the reader's confidence in how a natural process is described mathematically; automated or heuristic tools used to read the argument should not be relied on as a substitute for checking the derivation.</p>
-<p>The solutions presented are not the only solutions of the governing equations, and they do not imply that time is infinite in <span class="math inline">\(\mathbb{R}^{3}\)</span>. The proof yields real-valued roots, and imaginary solutions have also been explored. The fundamental equations contain many unknowns, and dimensions higher than three were not considered. It remains unknown, and cannot be verified computationally, whether the resulting equations model the exact behaviour of fluid motion, although they provide a reasonable approximation when compared with experimental results. The scientific method is a sound basis for objectively verifying aspects of the physical world in motion, but the underlying science, intuition and mathematics must continue to be rigorously re-analysed and reviewed. A further question is what follows for the field. Because the correctness of the solution presented here can be checked directly, it should also be possible to solve the problem within current computational limits. On the author's reading, this bears directly on the <span class="math inline">\(\text{P vs NP}\)</span> problem, which is addressed in the <strong>Proof Summary</strong>.</p>
+<p>The argument depends on the reader following the stated assumptions precisely. Automated or heuristic tools used to read it are no substitute for checking the derivation.</p>
+<p>The scope of the result is limited in the following ways:</p>
+<ul>
+<li>The solutions presented are not the only solutions of the governing equations, and they do not imply that time is infinite in <span class="math inline">\(\mathbb{R}^{3}\)</span>.</li>
+<li>The proof yields real-valued roots; imaginary solutions have been explored separately.</li>
+<li>Dimensions higher than three were not treated in the proof.</li>
+<li>It is not known whether the resulting equations reproduce the exact behaviour of fluid motion, although they give a reasonable approximation when compared with experimental results.</li>
+</ul>
+<p>The <span class="math inline">\(P \neq NP\)</span> statement in the <a href="#proof-summary">Proof Summary</a> is a consequence of this proof for the problem treated here, namely the existence and smoothness of solutions of the Navier&ndash;Stokes equations in <span class="math inline">\(\mathbb{R}^{3}\)</span>. It is not a general resolution of the P versus NP problem, and it holds only if the proof itself is correct. Because the proposed solution can be checked directly, it should be possible to verify it within current computational limits.</p>
 <h2 id="final-remarks">Final Remarks</h2>
-<p>This work was prepared to address a problematic conjecture posed by the Clay Mathematics Institute, and the results have been shared online (for example through the <a href="https://waqasrasul.github.io/fluid-research/">fluid-research</a> repository) for that purpose alone. Other solution methods in the field commonly involve unstable solutions and computational breakdown, particularly in the limit <span class="math inline">\(\lim_{t\to\infty}\)</span>; the results presented here do not exhibit those limitations. The method also has potential relevance to a range of disciplines, including logic, computation, physics, geophysical fluid dynamics and the environmental sciences, and to applications such as transportation, interstellar cloud formation, planetary orbits and gravity.</p>
+<p>This work was prepared to address a problematic conjecture posed by the Clay Mathematics Institute, and the results have been shared online for that purpose alone. Other solution methods in the field commonly involve unstable solutions and computational breakdown, particularly in the limit <span class="math inline">\(\lim_{t\to\infty}\)</span>; the results presented here do not exhibit those limitations. The method also has potential relevance to logic, computation, physics, geophysical fluid dynamics and the environmental sciences, and to applications such as transportation, interstellar cloud formation, planetary orbits and gravity.</p>
 <p>The work began in February and was completed with the aim of supporting the academic rigour needed to address critical problems in the field. It also extends to rotating double-diffusive convection, on which smooth global solutions have been published separately.</p>
+<h3 id="related-simulations">Related simulations in the fluid-research repository</h3>
+<p>The <a href="https://github.com/waqasrasul/fluid-research">fluid-research</a> repository (<a href="https://waqasrasul.github.io/fluid-research/">interactive site</a>) holds numerical and analytical studies of related fluid systems. They illustrate the families of solutions discussed above for neighbouring problems; they are not themselves proofs or solutions of the Millennium Problem. The modules that currently exist are:</p>
+<ul class="solution-families">
+<li><strong>Double-diffusive flow:</strong> Module 10, Double-Diffusive Salt Fingers (pseudo-spectral solver).</li>
+<li><strong>Wave attractors and limit cycles:</strong> Module 02, Wave Attractor Limit Cycle in a Parabolic Channel; Module 03, Parameter Space Bifurcation Diagram &amp; Domain Structure; Module 04, High-Resolution Fractal Space Expansion Zoom; Module 05, Trapezoidal Basin Convergence Landscape.</li>
+<li><strong>Stability and streamfunctions:</strong> Module 15, Lyapunov Exponents across Three Nested Parameter Windows; Module 16, Parabolic Attractor Streamfunction; Module 23, Caustic Streamfunction Suite and Benchmark Comparison.</li>
+<li><strong>Surface waves and dispersion:</strong> Module 06, Symmetric Deep-Water Wave Dispersion; Module 07, Pebble-Drop Waves.</li>
+</ul>
 <!--ARTICLE-END--></article>
 <script>window.__ARTICLE_SOURCE=document.getElementById('paper-body').innerHTML.replace(/<!--ARTICLE-(START|END)-->/g,'').replace(/^\n|\n$/g,'');</script>
 <aside class="related" id="related"></aside>
