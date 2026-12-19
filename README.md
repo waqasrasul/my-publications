@@ -2,6 +2,8 @@
 
 Consolidated portfolio of applied mathematics studies, computational modelling papers, reproducible simulation scripts, and technical briefings.
 
+AI & LLM assistance: Large language models supported the drafting, formatting, and verification of parts of the reproducible simulation scripts, web presentation, and technical documentation in this portfolio. All mathematical formulations, analyses, and final reviews were conducted by the author.
+
 - **Live Portal (GitHub Pages):** https://waqasrasul.github.io/my-publications/
 - **Companion Interactive Simulation Portfolio (`fluid-research`):** https://waqasrasul.github.io/fluid-research/
 
