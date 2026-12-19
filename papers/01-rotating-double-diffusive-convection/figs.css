@@ -11,8 +11,8 @@
 .p1-rl{font:.82rem ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted);min-width:9.5em}
 .p1-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}.p1-tabs button{padding:.2rem .55rem;font:.88rem var(--math)}
 .p1-read{font:.82rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted);min-height:4.4em;white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0}
-.p1-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:.95rem var(--math);color:var(--ink);margin:.3rem 0}.p1-leg.c{justify-content:center}
-.p1-leg span{display:inline-flex;align-items:center;gap:.4rem}.p1-leg b{display:inline-block}
+.p1-leg{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font:.95rem var(--math);color:var(--ink);margin:.3rem 0}.p1-leg.c{justify-content:center}
+.p1-leg span{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.p1-leg em{font-style:normal;white-space:nowrap}.p1-leg b{display:inline-block;flex:none}
 .p1-leg .sw{width:1.4rem;height:0;border-top:3px solid currentColor}.p1-leg .dot{width:.75rem;height:.75rem;border-radius:50%;background:currentColor}
 .p1 .k{color:var(--c-k)}.p1 .r{color:var(--c-r)}.p1 .g{color:var(--c-g)}.p1 .b{color:var(--c-b)}
 .p1 .pr1{color:var(--pr1)}.p1 .pr2{color:var(--pr2)}.p1 .pr3{color:var(--pr3)}.p1 .pr4{color:var(--pr4)}.p1 .pr5{color:var(--pr5)}
@@ -30,3 +30,6 @@
 .p1-note{font-size:.82rem;color:var(--muted);margin:.3rem 0 0}
 .p1 canvas.p1-cv{display:block;width:100%;height:auto;border-radius:8px;background:#0b1220}
 @media (max-width:560px){.p1-read{min-height:5.8em}.p1-rl{min-width:7.5em}}
+.p1-modes{display:flex;gap:.35rem;margin:.2rem 0 .3rem}.p1-modes button{padding:.2rem .6rem;font-size:.85rem}
+.p1 .pr6{color:var(--pr6)}.p1 .c-pr6{stroke:var(--pr6)}.p1 .f-pr6{fill:var(--pr6)}.p1{--pr6:#cc79a7}:root[data-theme="sepia"] .p1{--pr6:#9b4a77}:root[data-theme="dark"] .p1{--pr6:#f0a5d0}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .p1{--pr6:#f0a5d0}}
+.p1 svg path.ln,.p1 svg line{shape-rendering:geometricPrecision}.p1 svg .ax{shape-rendering:crispEdges}

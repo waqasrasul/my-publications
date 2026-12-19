@@ -13,7 +13,7 @@
 .thx-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}.thx-tabs button{padding:.2rem .55rem;font:.88rem var(--math)}
 .thx-read{font:.82rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted);min-height:4.4em;white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0}
 .thx-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font:.95rem var(--math);color:var(--ink);margin:.3rem 0}.thx-leg.c{justify-content:center}
-.thx-leg span{display:inline-flex;align-items:center;gap:.4rem}.thx-leg .sw{display:inline-block;width:1.4rem;height:0;border-top:2.5px solid currentColor}.thx-leg em{font-style:normal}
+.thx-leg span{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.thx-leg .sw{flex:none;display:inline-block;width:1.4rem;height:0;border-top:2.5px solid currentColor}.thx-leg em{font-style:normal}
 .thx .lg-st,.thx .lg-un{display:inline-block;width:.7rem;height:.7rem}.thx .lg-st{border-radius:50%;background:var(--c-st)}.thx .lg-un{background:var(--c-un);transform:rotate(45deg) scale(.9)}
 .thx .ss{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1;margin-left:.05em}.thx .ss sup,.thx .ss sub{position:static;line-height:1.05;font-size:100%}
 .thx sub,.thx sup{font-size:.7em;line-height:0}
