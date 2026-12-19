@@ -160,17 +160,23 @@
     }
     /* Wide display equations: scale each to fit the column (no sideways scrolling); floor 30%. */
     function fitMath(root) {
+      const vw = document.documentElement.clientWidth;
       root.querySelectorAll('mjx-container[display="true"]').forEach(c => {
         c.style.fontSize = '';
-        for (let pass = 0; pass < 3; pass++) {
-          const w = c.clientWidth, m = c.firstElementChild, sw = Math.max(c.scrollWidth, m ? m.scrollWidth : 0);
-          if (!w || sw <= w + 1) break;
-          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (w / sw) * 0.985 / 100);
+        for (let pass = 0; pass < 4; pass++) {
+          const cr = c.getBoundingClientRect(), avail = Math.min(c.clientWidth || cr.width, vw - 2 * Math.max(6, cr.left));
+          let mn = Infinity, mx = -Infinity;
+          c.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } });
+          if (!isFinite(mn) || avail < 40) break;
+          const need = Math.max(mx - mn, c.scrollWidth, mx - cr.left);
+          if (need <= avail + 1) break;
+          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (avail / need) * 0.97 / 100);
           c.style.fontSize = (k * 100).toFixed(1) + '%';
           if (k <= 0.3) break;
         }
       });
     }
+    [800, 2000, 5000].forEach(t => setTimeout(() => fitMath(document.getElementById('content')), t));
     window.addEventListener('orientationchange', () => setTimeout(() => fitMath(document.getElementById('content')), 300));
     window.addEventListener('resize', () => fitMath(document.getElementById('content')));
 
