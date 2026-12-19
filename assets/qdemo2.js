@@ -350,7 +350,7 @@
     function updStats() { stats.textContent = mode === 'live' ? (nr ? 'sent ' + sent + ' · matched ' + sifted + ' · errors ' + errs + ' · error rate ' : 'photons sent ' + sent + ' · bases matched ' + sifted + ' · bit errors ' + errs + ' · error rate ') + (sifted ? (100 * errs / sifted).toFixed(0) + '%' : '–') : ''; }
     var eveFlash = 0;
     function frame(now) {
-      if (!svg.isConnected) return; requestAnimationFrame(frame); var dt = (now - last) / 1000; last = now; if (mode !== 'live' || !vis()) return; if (playing) t += Math.min(dt, .1) * speed;
+      if (!svg.isConnected) return; requestAnimationFrame(frame); var dt = (now - last) / 1000; last = now; if (mode !== 'live' || !vis()) return; if (playing) t += Math.max(0, Math.min(dt, .1)) * speed;
       evOn = le.checked; eveG.style.display = evOn ? '' : 'none';
       if (playing) { if (t - spA > .75) { spA = t; spawnPhoton(); } if (t - spM > 2.8) { spM = t; spawnMsg(); } }
       items = items.filter(function (it) {

@@ -144,7 +144,7 @@ var WA = (function () {
     }
     function draw() { size(); ctx.clearRect(0, 0, W, H); var C = colours(); try { o.draw(ctx, W, H, st.p, C, st); } catch (e) { if (window.console) console.error(e); } ro.innerHTML = o.ro ? o.ro(st.p, st) : ''; sc.value = Math.round(st.p * 1000); }
     function changed() { if (o.onparam) o.onparam(st); draw(); }
-    function tick(t) { if (!st.playing) return; var dt = Math.min((t - last) / 1000, .1); last = t; st.p = Math.min(1, st.p + dt / (o.dur || 8)); draw(); if (st.p >= 1) stop(); else raf = requestAnimationFrame(tick); }
+    function tick(t) { if (!st.playing) return; var dt = Math.max(0, Math.min((t - last) / 1000, .1)); last = t; st.p = Math.min(1, st.p + dt / (o.dur || 8)); draw(); if (st.p >= 1) stop(); else raf = requestAnimationFrame(tick); }
     function stop() { st.playing = false; play.innerHTML = '&#9654; Play'; cancelAnimationFrame(raf); }
     play.addEventListener('click', function () { if (st.playing) { stop(); return; } if (st.p >= 1) st.p = 0; st.playing = true; play.innerHTML = '&#10073;&#10073; Pause'; last = performance.now(); raf = requestAnimationFrame(tick); });
     reset.addEventListener('click', function () { stop(); defs.forEach(function (f) { f(); }); st.p = 0; if (o.onparam) o.onparam(st); draw(); });

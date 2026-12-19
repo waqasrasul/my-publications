@@ -98,7 +98,7 @@
         read.textContent = (here.length ? 'R = ' + fmt(r0, 3) : 'R = ' + fmt(rcur, 3)) + '   ' + (S.extra ? S.extra(r0, choices[ci].arg) + '\n' : '') + (here.length ? here.map(function (p) { return 'w = ' + fmt(p[1], 3) + ' (' + (p[2] ? 'stable' : 'unstable') + ')'; }).join('\n') : 'no real fixed point in range');
         if (S.cubic) { var c = S.cubic.f(r0, choices[ci].arg), wr = cub.wr, d = ''; for (var j = 0; j <= 160; j++) { var w = wr[0] + (wr[1] - wr[0]) * j / 160, v = 0; for (var q = 0; q < c.length; q++) v = v * w + c[q]; v /= (1 + r0 * r0); d += (j ? 'L' : 'M') + cub.X(w).toFixed(1) + ' ' + cub.Y(Math.max(-9, Math.min(9, v))).toFixed(1); } cub.path.setAttribute('d', d); cub.g.innerHTML = ''; here.forEach(function (p) { marker(cub.g, cub.X(p[1]), cub.Y(0), p[2], 4.5); }); }
       }
-      function frame(now) { if (!playing) return; var dt = Math.min((now - last) / 1000, .1); last = now; var nr = rcur + S.rmax * dt / (S.dur || 7); if (nr >= S.rmax) { setR(S.rmax); stop(); if (cyc) { ci = (ci + 1) % choices.length; build(); setR(0, true); start(); } return; } setR(nr); raf = requestAnimationFrame(frame); }
+      function frame(now) { if (!playing) return; var dt = Math.max(0, Math.min((now - last) / 1000, .1)); last = now; var nr = rcur + S.rmax * dt / (S.dur || 7); if (nr >= S.rmax) { setR(S.rmax); stop(); if (cyc) { ci = (ci + 1) % choices.length; build(); setR(0, true); start(); } return; } setR(nr); raf = requestAnimationFrame(frame); }
       function start() { if (rcur >= S.rmax - 1e-6) setR(0, true); playing = true; play.textContent = 'Pause ❚❚'; last = performance.now(); raf = requestAnimationFrame(frame); }
       function stop() { playing = false; play.textContent = 'Play ▶'; cancelAnimationFrame(raf); }
       play.addEventListener('click', function () { playing ? stop() : start(); });
@@ -147,7 +147,7 @@
       info.textContent = 'step n = ' + pad(e, 5) + '/' + N + '  t = ' + pad((e * dt).toFixed(2), 6) + '\n' + S.series.map(function (s) { return s.plain + ' = ' + pad(fmt(sim[0][e * 5 + s.i], 3), 7); }).join('   ') + (S.panels.length > 1 ? '   (top panel)' : '') + '\n' + (K ? 'RK4 increments for w:  K1 ' + pad(fmt(K[0][0], 5), 9) + '  K2 ' + pad(fmt(K[1][0], 5), 9) + '  K3 ' + pad(fmt(K[2][0], 5), 9) + '  K4 ' + pad(fmt(K[3][0], 5), 9) + '\nnext w = w + (K1 + 2K2 + 2K3 + K4)/6 = ' + fmt(sim[0][(e + 1) * 5], 5) : 'final step reached');
       sl.value = e;
     }
-    function frame(now) { if (!playing) return; var dtm = Math.min((now - last) / 1000, .1); last = now; n += N / (S.dur || 9) * speed * dtm; if (n >= N) { n = N; draw(); stop(); return; } draw(); raf = requestAnimationFrame(frame); }
+    function frame(now) { if (!playing) return; var dtm = Math.max(0, Math.min((now - last) / 1000, .1)); last = now; n += N / (S.dur || 9) * speed * dtm; if (n >= N) { n = N; draw(); stop(); return; } draw(); raf = requestAnimationFrame(frame); }
     function start() { if (n >= N) n = 0; playing = true; play.textContent = 'Pause ❚❚'; last = performance.now(); raf = requestAnimationFrame(frame); }
     function stop() { playing = false; play.textContent = 'Play ▶'; cancelAnimationFrame(raf); }
     play.addEventListener('click', function () { playing ? stop() : start(); });

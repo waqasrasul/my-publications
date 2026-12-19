@@ -103,13 +103,19 @@ for fi in range(1, a.frames + 1):
 
 def gray(arr, lo, hi):
     return Image.fromarray((np.clip((arr - lo) / (hi - lo), 0, 1) * 255 + 0.5).astype(np.uint8), "L")
+def flim(x):
+    m = float(np.max(np.abs(x)))
+    return 0.0 if m < 1e-12 else max(float(np.percentile(np.abs(x), 99.7)), 0.02 * m)
 wlim = float(np.percentile(np.abs(np.stack(keep["W"][-20:])), 99.7))
-vlim = float(np.percentile(np.abs(np.stack(keep["V"][-20:])), 99.7)) or 1.0
+vlim = float(np.percentile(np.abs(np.stack(keep["V"][-20:])), 99.7))
+# omega and w each use a per-frame symmetric range (stored in the diagnostics as wl, vl), so early, weak frames stay visible
 for i in range(a.frames):
-    gray(keep["S"][i], 0, 1).save(os.path.join(a.out_dir, "S", f"f{i:02d}.jpg"), quality=90)
-    gray(keep["T"][i], 0, 1).save(os.path.join(a.out_dir, "T", f"f{i:02d}.jpg"), quality=90)
-    gray(keep["W"][i], -wlim, wlim).save(os.path.join(a.out_dir, "W", f"f{i:02d}.jpg"), quality=90)
-    gray(keep["V"][i], -vlim, vlim).save(os.path.join(a.out_dir, "V", f"f{i:02d}.jpg"), quality=90)
+    wl, vl = flim(keep["W"][i]), flim(keep["V"][i])
+    diag[i]["wl"] = round(wl, 5); diag[i]["vl"] = round(vl, 6)
+    gray(keep["S"][i], 0, 1).save(os.path.join(a.out_dir, "S", f"f{i:02d}.jpg"), quality=85)
+    gray(keep["T"][i], 0, 1).save(os.path.join(a.out_dir, "T", f"f{i:02d}.jpg"), quality=85)
+    gray(keep["W"][i], -(wl or 1), (wl or 1)).save(os.path.join(a.out_dir, "W", f"f{i:02d}.jpg"), quality=85)
+    gray(keep["V"][i], -(vl or 1), (vl or 1)).save(os.path.join(a.out_dir, "V", f"f{i:02d}.jpg"), quality=85)
 for i, d_ in enumerate(diag):
     lo, hi = max(0, i - 4), min(len(diag) - 1, i + 4)
     d_["g"] = round((diag[hi]["h"] - diag[lo]["h"]) / max(1e-9, diag[hi]["t"] - diag[lo]["t"]), 4)

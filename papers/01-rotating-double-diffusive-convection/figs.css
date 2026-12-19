@@ -6,7 +6,7 @@
 .p1-head{font:600 1rem var(--math);margin:.2rem 0}.p1-head i,.p1 .p1-leg i,.p1-note i{font-style:italic}
 .p1-ctl{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;margin:.4rem 0}
 .p1 button{font:inherit;padding:.3rem .65rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.p1 button:hover,.p1 button[aria-pressed=true]{border-color:var(--accent)}.p1 button[aria-pressed=true]{background:var(--accent-soft)}
+.p1 button[aria-pressed=true]{border-color:var(--accent)}@media (hover:hover){.p1 button:hover{border-color:var(--accent)}}.p1-sub{font-size:.88rem;margin:.5rem 0 .1rem;opacity:.85}.p1 button[aria-pressed=true]{background:var(--accent-soft)}
 .p1 input[type=range]{flex:1 1 150px;min-width:110px;accent-color:var(--accent)}
 .p1-rl{font:.82rem ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--muted);min-width:9.5em}
 .p1-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}.p1-tabs button{padding:.2rem .55rem;font:.88rem var(--math)}

@@ -128,7 +128,7 @@
     function spawnPhoton() { var g = el('g', {}, svg); var c = el('circle', { r: 10, fill: 'var(--viz-2,#d55e00)', 'fill-opacity': .22, stroke: 'var(--viz-2,#d55e00)' }, g); var a = el('text', { 'text-anchor': 'middle', y: 5, 'font-size': 14, 'font-weight': 700 }, g, arrows[Math.floor(Math.random() * 4)]); items.push({ g: g, c: c, kind: 'p', t0: t, dur: 5.5, y: yQ, dir: 1, hit: false }); nph++; }
     function spawnMsg() { var m = msgs[nms++ % msgs.length], g = el('g', {}, svg), w = m[0].length * 7 + 14; el('rect', { x: -w / 2, y: -11, width: w, height: 22, rx: 11, fill: 'var(--surface,transparent)', stroke: 'var(--viz-1,#0072b2)', 'stroke-width': 1.4 }, g); el('text', { 'text-anchor': 'middle', y: 4, 'font-size': 12 }, g, m[0]); items.push({ g: g, kind: 'm', t0: t, dur: 6, y: yC + (m[1] > 0 ? -15 : 15), dir: m[1] }); }
     function frame(now) {
-      var dt = (now - last) / 1000; last = now; if (playing) t += Math.min(dt, .1);
+      var dt = (now - last) / 1000; last = now; if (playing) t += Math.max(0, Math.min(dt, .1));
       var evOn = root.querySelector('.ch-eve').checked; eve.style.display = evOn ? '' : 'none';
       if (playing) { if (t - (frame.sp || 0) > .7) { frame.sp = t; spawnPhoton(); } if (t - (frame.sm || 0) > 2.6) { frame.sm = t; spawnMsg(); } }
       items = items.filter(function (it) { var u = (t - it.t0) / it.dur; if (u > 1) { svg.removeChild(it.g); return false; } var x = it.dir > 0 ? x0 + (x1 - x0) * u : x1 - (x1 - x0) * u; it.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + it.y + ')');

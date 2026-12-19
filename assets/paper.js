@@ -3,13 +3,20 @@
   // colour theme switcher lives in assets/theme.js (Light / Kindle / Dark)
   // fit wide display equations after MathJax has typeset (never below 78%; otherwise they scroll inside their own block)
   function fitMath() {
-    document.querySelectorAll('article mjx-container[display="true"]').forEach(function (c) {
-      c.style.fontSize = ''; var w = c.clientWidth, sw = c.scrollWidth;
-      if (w && sw > w + 2) { var k = w / sw, min = document.documentElement.classList.contains('reflow') ? 0.4 : 0.55; if (k >= min) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
+    /* scale each display equation so that it fits the column (no sideways scrolling); floor 0.3 */
+    document.querySelectorAll('article mjx-container[display="true"],#content mjx-container[display="true"]').forEach(function (c) {
+      c.style.fontSize = '';
+      for (var pass = 0; pass < 3; pass++) {
+        var w = c.clientWidth, m = c.firstElementChild, sw = Math.max(c.scrollWidth, m ? m.scrollWidth : 0);
+        if (!w || sw <= w + 1) break;
+        var cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (w / sw) * 0.985 / 100);
+        c.style.fontSize = (k * 100).toFixed(1) + '%';
+        if (k <= 0.3) break;
+      }
     });
   }
   window.__fitMath = fitMath;
-  window.addEventListener('resize', fitMath);
+  window.addEventListener('resize', fitMath); window.addEventListener('orientationchange', function () { setTimeout(fitMath, 300); }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fitMath, 200); });
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(fitMath);
   window.addEventListener('load', function () { setTimeout(fitMath, 1500); });
   var body = document.body;

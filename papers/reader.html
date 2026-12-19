@@ -42,10 +42,10 @@
     #content td, #content th { overflow-wrap: normal; word-break: normal; min-width: 9rem; vertical-align: top; }
     #content td:first-child, #content th:first-child { min-width: 7rem; }
     #content figure { margin: 1.5rem 0; text-align: center; } #content figure svg { max-width: 100%; height: auto; color: var(--ink); } #content figcaption { font-size: .88rem; color: var(--muted); margin-top: .4rem; }
-    #content table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; }
+    #content table { display: table; width: 100%; max-width: 100%; border-collapse: collapse; } #content td, #content th { overflow-wrap: break-word; } @media (max-width:640px){ #content table { font-size: .78rem; table-layout: fixed; } #content td, #content th { padding: .3rem .3rem; } }
     #content th, #content td { border: 1px solid var(--border); padding: .35rem .6rem; }
     #content img { max-width: 100%; height: auto; }
-    mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .2rem 0; }
+    mjx-container[display="true"] { overflow: visible; max-width: 100%; padding: .2rem 0; }
     html, body { overflow-x: hidden; max-width: 100%; }
     *, *::before, *::after { box-sizing: border-box; }
     #content, #content > * { max-width: 100%; }
@@ -158,13 +158,20 @@
       const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       return html.replace(/MJXPH(\d+)X/g, (m, i) => esc(store[+i]));
     }
-    /* Wide display equations: shrink a little to fit (never below 78%), otherwise they scroll inside their own block. */
+    /* Wide display equations: scale each to fit the column (no sideways scrolling); floor 30%. */
     function fitMath(root) {
       root.querySelectorAll('mjx-container[display="true"]').forEach(c => {
-        c.style.fontSize = ''; const w = c.clientWidth, sw = c.scrollWidth;
-        if (w && sw > w + 2) { const k = w / sw; if (k >= 0.78) c.style.fontSize = (k * 100 - 1).toFixed(1) + '%'; }
+        c.style.fontSize = '';
+        for (let pass = 0; pass < 3; pass++) {
+          const w = c.clientWidth, m = c.firstElementChild, sw = Math.max(c.scrollWidth, m ? m.scrollWidth : 0);
+          if (!w || sw <= w + 1) break;
+          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (w / sw) * 0.985 / 100);
+          c.style.fontSize = (k * 100).toFixed(1) + '%';
+          if (k <= 0.3) break;
+        }
       });
     }
+    window.addEventListener('orientationchange', () => setTimeout(() => fitMath(document.getElementById('content')), 300));
     window.addEventListener('resize', () => fitMath(document.getElementById('content')));
 
     const params = new URLSearchParams(window.location.search);
