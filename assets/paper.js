@@ -8,7 +8,7 @@
     (function walk(n) { for (var e = n.firstElementChild; e; e = e.nextElementSibling) { if (e.tagName === 'MJX-ASSISTIVE-MML') continue; var r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } walk(e); } })(c);
     return isFinite(mn) ? { l: mn, r: mx } : null;
   }
-  var MINK = 0.62;
+  var MINK = 0.85;
   function fitMath() {
     /* scale each display equation to fit the visible column; never below MINK (readable); anything still wider scrolls inside its own block */
     var vw = document.documentElement.clientWidth;
@@ -17,7 +17,7 @@
       for (var pass = 0; pass < 4; pass++) {
         var cr = c.getBoundingClientRect(), avail = Math.min(c.clientWidth || cr.width, vw - 2 * Math.max(6, cr.left));
         var sp = span(c); if (!sp || avail < 40) break;
-        var need = Math.max(sp.r - sp.l, sp.r - cr.left);
+        var need = Math.max(sp.r - sp.l, sp.r - cr.left, c.scrollWidth);
         if (need <= avail + 1) break;
         var cur = parseFloat(c.style.fontSize) || 100, k = Math.max(MINK, cur * (avail / need) * 0.97 / 100);
         c.style.fontSize = (k * 100).toFixed(1) + '%';

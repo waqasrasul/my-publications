@@ -38,3 +38,7 @@
 .p1 text.dl{font:600 12px var(--math);stroke:var(--surface,#fff);stroke-width:3.2px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .p1-views{margin-top:.1rem}.p1-vl{font:.8rem var(--math);opacity:.75;align-self:center;margin-right:.2rem}
 .p1-read{overflow-wrap:break-word;word-break:normal}.p1-rl{display:inline-block;white-space:nowrap}
+
+/* earlier-Ta curves: stationary dashed, oscillatory solid, fading in with recency so that they can be told apart */
+.p1 .ghost.gh-s{stroke-dasharray:6 4;stroke-width:1.5;opacity:1}.p1 .ghost.gh-o{stroke-dasharray:none;stroke-width:1.6;opacity:1}
+.p1 .shade{fill:currentColor;opacity:.07;stroke:none;pointer-events:none}.p1 .base{stroke:currentColor;stroke-width:1.6;stroke-dasharray:7 5;opacity:.75;fill:none;pointer-events:none}
