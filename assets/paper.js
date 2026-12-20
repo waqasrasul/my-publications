@@ -3,24 +3,32 @@
   // colour theme switcher lives in assets/theme.js (Light / Kindle / Dark)
   // fit wide display equations after MathJax has typeset (never below 78%; otherwise they scroll inside their own block)
   function span(c) {
-    /* horizontal extent of everything inside a display equation (robust for tagged equations and overflowing inline-blocks) */
-    var mn = Infinity, mx = -Infinity, els = c.getElementsByTagName('*');
-    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (!r.width && !r.height) continue; if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; }
+    /* horizontal extent of everything visible inside a display equation (ignores the hidden assistive MathML) */
+    var mn = Infinity, mx = -Infinity;
+    (function walk(n) { for (var e = n.firstElementChild; e; e = e.nextElementSibling) { if (e.tagName === 'MJX-ASSISTIVE-MML') continue; var r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } walk(e); } })(c);
     return isFinite(mn) ? { l: mn, r: mx } : null;
   }
+  var MINK = 0.62;
   function fitMath() {
-    /* scale each display equation so that it fits the visible column (no sideways scrolling, no clipping); floor 0.3 */
+    /* scale each display equation to fit the visible column; never below MINK (readable); anything still wider scrolls inside its own block */
     var vw = document.documentElement.clientWidth;
     document.querySelectorAll('article mjx-container[display="true"],#content mjx-container[display="true"]').forEach(function (c) {
-      c.style.fontSize = '';
+      c.style.fontSize = ''; c.classList.remove('mjx-wide');
       for (var pass = 0; pass < 4; pass++) {
         var cr = c.getBoundingClientRect(), avail = Math.min(c.clientWidth || cr.width, vw - 2 * Math.max(6, cr.left));
         var sp = span(c); if (!sp || avail < 40) break;
-        var need = Math.max(sp.r - sp.l, c.scrollWidth, sp.r - cr.left);
+        var need = Math.max(sp.r - sp.l, sp.r - cr.left);
         if (need <= avail + 1) break;
-        var cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (avail / need) * 0.97 / 100);
+        var cur = parseFloat(c.style.fontSize) || 100, k = Math.max(MINK, cur * (avail / need) * 0.97 / 100);
         c.style.fontSize = (k * 100).toFixed(1) + '%';
-        if (k <= 0.3) break;
+        if (k <= MINK) { c.classList.add('mjx-wide'); break; }
+      }
+    });
+    /* keep closing punctuation with the inline maths before it */
+    document.querySelectorAll('article mjx-container:not([display="true"]),#content mjx-container:not([display="true"])').forEach(function (c) {
+      var t = c.nextSibling; if (c.parentNode.classList && c.parentNode.classList.contains('nw')) return;
+      if (t && t.nodeType === 3 && /^[.,;:)\]?!]/.test(t.nodeValue)) {
+        var sp = document.createElement('span'); sp.className = 'nw'; c.parentNode.insertBefore(sp, c); sp.appendChild(c); sp.appendChild(document.createTextNode(t.nodeValue.charAt(0))); t.nodeValue = t.nodeValue.slice(1);
       }
     });
   }

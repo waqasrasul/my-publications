@@ -166,13 +166,13 @@
         for (let pass = 0; pass < 4; pass++) {
           const cr = c.getBoundingClientRect(), avail = Math.min(c.clientWidth || cr.width, vw - 2 * Math.max(6, cr.left));
           let mn = Infinity, mx = -Infinity;
-          c.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } });
+          c.querySelectorAll('*').forEach(e => { if (e.closest('mjx-assistive-mml')) return; const r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } });
           if (!isFinite(mn) || avail < 40) break;
-          const need = Math.max(mx - mn, c.scrollWidth, mx - cr.left);
+          const need = Math.max(mx - mn, mx - cr.left);
           if (need <= avail + 1) break;
-          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.3, cur * (avail / need) * 0.97 / 100);
+          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.62, cur * (avail / need) * 0.97 / 100);
           c.style.fontSize = (k * 100).toFixed(1) + '%';
-          if (k <= 0.3) break;
+          if (k <= 0.62) { c.style.overflowX = 'auto'; break; }
         }
       });
     }
