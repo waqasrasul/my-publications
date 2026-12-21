@@ -170,9 +170,9 @@
           if (!isFinite(mn) || avail < 40) break;
           const need = Math.max(mx - mn, mx - cr.left, c.scrollWidth);
           if (need <= avail + 1) break;
-          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(0.85, cur * (avail / need) * 0.97 / 100);
+          const cur = parseFloat(c.style.fontSize) || 100, k = Math.max(1, cur * (avail / need) * 0.97 / 100);
           c.style.fontSize = (k * 100).toFixed(1) + '%';
-          if (k <= 0.85) { c.style.overflowX = 'auto'; break; }
+          if (k <= 1) { c.style.overflowX = 'auto'; break; }
         }
       });
     }

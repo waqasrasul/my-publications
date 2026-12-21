@@ -42,3 +42,14 @@
 /* earlier-Ta curves: stationary dashed, oscillatory solid, fading in with recency so that they can be told apart */
 .p1 .ghost.gh-s{stroke-dasharray:6 4;stroke-width:1.5;opacity:1}.p1 .ghost.gh-o{stroke-dasharray:none;stroke-width:1.6;opacity:1}
 .p1 .shade{fill:currentColor;opacity:.07;stroke:none;pointer-events:none}.p1 .base{stroke:currentColor;stroke-width:1.6;stroke-dasharray:7 5;opacity:.75;fill:none;pointer-events:none}
+
+/* update19: distinct line styles, tap-to-reveal marker, curve chooser */
+.p1 .ln.c-r:not(.ghost){stroke-dasharray:10 5;stroke-linecap:butt}
+.p1 .ln.c-g{stroke-dasharray:2 5;stroke-linecap:round}
+.p1 .tipc{fill:none;stroke:currentColor;stroke-width:2.2}
+.p1 svg{touch-action:pan-y}
+.p1-chips button{display:inline-flex;align-items:center;gap:.3rem}
+.p1-chips button{white-space:nowrap}.p1-chips span{white-space:nowrap}
+.p1-chips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.p1-chips button{padding:.3rem .55rem;font-size:.85rem;min-width:0;flex:0 0 auto}
+[data-p1=f9] .ln.c-k,[data-p1=f10] .ln.c-k,[data-p1=f11] .ln.c-k{stroke-width:1.7;stroke-dasharray:8 4;stroke-linecap:butt}

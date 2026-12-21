@@ -109,13 +109,41 @@
     play.type = rst.type = 'button'; rs.type = 'range'; rs.min = 0; rs.max = 1000; rs.value = 1000; rs.setAttribute('aria-label', S.sliderLabel || 'sweep parameter');
     if (S.modes) { var mw = h('div', 'p1-modes', null, root); mw.setAttribute('role', 'group'); mw.setAttribute('aria-label', 'curve style'); S.modes.forEach(function (t, i) { var b = h('button', null, t, mw); b.type = 'button'; b.addEventListener('click', function () { mode = i; draw(); }); mb.push(b); }); }
     if (S.alts) { var vw = h('div', 'p1-modes p1-views', null, root); vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'alternative view'); h('span', 'p1-vl', 'View:', vw); ['Standard'].concat(S.alts).forEach(function (t, i) { var b = h('button', null, t, vw); b.type = 'button'; b.addEventListener('click', function () { view = i; draw(); }); vb.push(b); }); }
+    if (S.chips) {
+      var cw = h('div', 'p1-modes p1-chips', null, root); cw.setAttribute('role', 'group'); cw.setAttribute('aria-label', 'curves shown'); h('span', 'p1-vl', S.chips.label, cw);
+      var cb = [];
+      (function mk() { S.chips.items().forEach(function (it, i) { var b = h('button', null, '<svg width="12" height="12" aria-hidden="true"><circle class="f-' + it.cls + '" cx="6" cy="6" r="5"/></svg><span>' + it.t + '</span>', cw); b.type = 'button'; b.setAttribute('aria-pressed', it.on ? 'true' : 'false'); b.addEventListener('click', function () { if (!S.chips.toggle(i)) return; cb.forEach(function (x, j) { x.setAttribute('aria-pressed', S.chips.items()[j].on ? 'true' : 'false'); }); draw(); }); cb.push(b); }); })();
+      var ba = h('button', null, 'All', cw); ba.type = 'button'; ba.addEventListener('click', function () { S.chips.all(true); cb.forEach(function (x) { x.setAttribute('aria-pressed', 'true'); }); draw(); });
+    }
     if (S.legend) h('div', 'p1-leg c', S.legend, root);
     var host = h('div', null, null, root), read = h('div', 'p1-read', '', root);
     if (S.note) h('p', 'p1-note', S.note, root);
     function build() {
       W = Math.max(290, Math.min(660, root.clientWidth || 600)); var narrow = W < 470, Hh = Math.round(W * (S.aspect || (narrow ? .78 : .62))), m = narrow ? { l: 46, r: 10, t: 10, b: 38 } : { l: 52, r: 14, t: 12, b: 42 };
       host.innerHTML = ''; svgEl = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': S.title || S.heading }, host);
-      geo = { W: W, H: Hh, m: m, narrow: narrow, clip: clipRect(svgEl, m, W, Hh) }; gax = el('g', {}, svgEl); g = el('g', {}, svgEl); reserve(); draw();
+      geo = { W: W, H: Hh, m: m, narrow: narrow, clip: clipRect(svgEl, m, W, Hh) }; gax = el('g', {}, svgEl); g = el('g', {}, svgEl); gtip = el('g', { 'class': 'tip' }, svgEl); svgEl.addEventListener('pointerdown', tipAt); svgEl.addEventListener('pointermove', function (e) { if (e.buttons || e.pointerType === 'mouse') tipAt(e); }); reserve(); draw();
+    }
+    var gtip = null;
+    function defName(c) { return { k: 'stationary', r: 'oscillatory' }[c.replace(/^c-/, '')] || c; }
+    function tipAt(ev) {
+      /* tap or drag on a curve: reveal its name and the value under the finger */
+      if (!gtip || !geo.X) return; if (playing) stop();
+      var r = svgEl.getBoundingClientRect(), sc = geo.W / r.width, px = (ev.clientX - r.left) * sc, py = (ev.clientY - r.top) * sc, m = geo.m, best = null;
+      gtip.textContent = '';
+      if (px < m.l - 4 || px > geo.W - m.r + 4 || py < m.t - 4 || py > geo.H - m.b + 4) return;
+      g.querySelectorAll('path.ln').forEach(function (pa) {
+        if (/ghost/.test(pa.getAttribute('class'))) return; var len; try { len = pa.getTotalLength(); } catch (e) { return; } if (!(len > 0) || !isFinite(len)) return;
+        var stp = Math.max(2, len / 900), cls = (pa.getAttribute('class').match(/c-\w+/) || ['c-k'])[0];
+        for (var l = 0; l <= len; l += stp) { var q; try { q = pa.getPointAtLength(l); } catch (e) { return; } if (q.x < m.l || q.x > geo.W - m.r || q.y < m.t || q.y > geo.H - m.b) continue; var d = Math.hypot(q.x - px, q.y - py); if (d < 26 && (!best || d < best.d)) best = { d: d, x: q.x, y: q.y, cls: cls }; }
+      });
+      if (!best) return;
+      var xr = geo.xr, yr = geo.yr, x0 = geo.X(xr[0]), x1 = geo.X(xr[1]), y0 = geo.Y(yr[0]), y1 = geo.Y(yr[1]);
+      var xv = xr[0] + (best.x - x0) / (x1 - x0) * (xr[1] - xr[0]), yv = yr[0] + (best.y - y0) / (y1 - y0) * (yr[1] - yr[0]);
+      function f(v) { var a = Math.abs(v); return a !== 0 && (a >= 1e5 || a < 1e-3) ? v.toExponential(3) : String(+v.toPrecision(4)); }
+      var name = (S.nameOf || defName)(best.cls), ytxt = geo.yfmt ? geo.yfmt(yv) : f(yv), txt = name + ': x = ' + f(xv) + ', y = ' + ytxt;
+      el('circle', { cx: best.x, cy: best.y, r: 6, 'class': 'tipc' }, gtip);
+      var w = txt.length * 6.3, tx = best.x + 10, ty = best.y - 12; if (tx + w > geo.W - m.r) tx = Math.max(m.l + 2, best.x - 10 - w); if (ty < m.t + 12) ty = best.y + 20;
+      var t = el('text', { x: tx, y: ty, 'class': 'dl f-' + best.cls.replace('c-', '') }, gtip); t.textContent = txt;
     }
     function reserve() {
       /* reserve the height of the longest readout over the whole sweep so nothing below the chart moves during playback */
@@ -128,7 +156,7 @@
       while (gax.firstChild) gax.removeChild(gax.firstChild); while (g.firstChild) g.removeChild(g.firstChild);
       var vc = view && S.vcfg ? S.vcfg(view, p, D) : {}, xr = vc.xr || S.xr, yr = vc.yr || (S.dyn ? S.dyn(p, D) : S.yr), ys = vc.yr ? vc.ys : S.ys, yl = vc.yl || S.yl;
       if (!vc.yr && S.dyn && S.dynUnit) { var e = Math.floor(Math.log10(yr[1])); ys = Math.pow(10, e); yl = S.yl + (e ? ' (\u00d710' + sup(e) + ')' : ''); }
-      var a = axes(gax, W, geo.H, geo.m, xr, yr, vc.xt || S.xt || nice(xr[0], xr[1], 6), (vc.yt || S.yt || nice(yr[0], yr[1], 6)).filter(function (v) { return v >= yr[0] - 1e-9 && v <= yr[1] + 1e-9; }), { xl: vc.xl || S.xl, yl: yl, xs: vc.xs !== undefined ? vc.xs : S.xs, ys: ys, yfmt: vc.yr ? vc.yfmt : S.yfmt }); geo.X = a.X; geo.Y = a.Y; geo.yr = yr;
+      var a = axes(gax, W, geo.H, geo.m, xr, yr, vc.xt || S.xt || nice(xr[0], xr[1], 6), (vc.yt || S.yt || nice(yr[0], yr[1], 6)).filter(function (v) { return v >= yr[0] - 1e-9 && v <= yr[1] + 1e-9; }), { xl: vc.xl || S.xl, yl: yl, xs: vc.xs !== undefined ? vc.xs : S.xs, ys: ys, yfmt: vc.yr ? vc.yfmt : S.yfmt }); geo.X = a.X; geo.Y = a.Y; geo.yr = yr; geo.xr = xr; geo.yfmt = vc.yr ? vc.yfmt : S.yfmt; if (gtip) gtip.textContent = '';
       geo.playing = playing; S.paint(g, geo, p, D, mode, view); rs.value = Math.round(p * 1000); lab.textContent = S.label(p, D); read.textContent = S.readout ? S.readout(p, D) : '';
       mb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode ? 'true' : 'false'); }); vb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === view ? 'true' : 'false'); });
     }
@@ -149,14 +177,15 @@
     /* labels appear only while the figure is at rest (paused, scrubbed or finished) and are placed in open space, clear of every drawn curve and marker */
     if (geo.playing || !items.length) return;
     var m = geo.m, L = m.l + 3, R = geo.W - m.r - 3, T = m.t + 4, B = geo.H - m.b - 3, ob = [], placed = [];
-    g.querySelectorAll('path').forEach(function (pa) { var len; try { len = pa.getTotalLength(); } catch (e) { return; } if (!(len > 0) || !isFinite(len)) return; var stp = Math.max(4, len / 700); for (var l = 0; l <= len; l += stp) { var q; try { q = pa.getPointAtLength(l); } catch (e) { return; } if (q.x >= L - 6 && q.x <= R + 6 && q.y >= T - 6 && q.y <= B + 6) ob.push(q); } });
+    g.querySelectorAll('path').forEach(function (pa) { var len; try { len = pa.getTotalLength(); } catch (e) { return; } if (!(len > 0) || !isFinite(len)) return; var stp = Math.max(3, len / 900); for (var l = 0; l <= len; l += stp) { var q; try { q = pa.getPointAtLength(l); } catch (e) { return; } if (q.x >= L - 6 && q.x <= R + 6 && q.y >= T - 6 && q.y <= B + 6) ob.push(q); } });
+    g.querySelectorAll('line').forEach(function (ln) { var x1 = +ln.getAttribute('x1'), x2 = +ln.getAttribute('x2'), y1 = +ln.getAttribute('y1'), y2 = +ln.getAttribute('y2'); if (![x1, x2, y1, y2].every(isFinite)) return; for (var t = 0; t <= 1; t += .01) ob.push({ x: x1 + t * (x2 - x1), y: y1 + t * (y2 - y1) }); });
     g.querySelectorAll('circle').forEach(function (c) { var cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r') || 4; for (var a = 0; a < 6.3; a += 1.05) ob.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }); ob.push({ x: cx, y: cy }); });
-    function hits(x0, x1, y0, y1) { var n = 0; for (var i = 0; i < ob.length; i++) { var q = ob[i]; if (q.x > x0 - 3 && q.x < x1 + 3 && q.y > y0 - 3 && q.y < y1 + 3) n++; } return n; }
+    function hits(x0, x1, y0, y1) { var n = 0; for (var i = 0; i < ob.length; i++) { var q = ob[i]; if (q.x > x0 - 4 && q.x < x1 + 4 && q.y > y0 - 4 && q.y < y1 + 4) n++; } return n; }
     function overlaps(x0, x1, y0, y1) { return placed.some(function (q) { return q.x0 < x1 + 4 && x0 < q.x1 + 4 && q.y0 < y1 + 2 && y0 < q.y1 + 2; }); }
     var order = items.slice().sort(function (a, b) { return a.y - b.y; });
     order.forEach(function (it) {
-      var w = it.t.length * 6.3 + 2, best = null;
-      for (var r = 0; r <= 90 && !(best && best.n === 0); r += (r < 30 ? 8 : 14)) {
+      var w = it.t.length * 7.0 + 4, best = null;
+      for (var r = 0; r <= 150 && !(best && best.n === 0); r += (r < 30 ? 8 : 14)) {
         for (var k = 0; k < (r ? 16 : 1); k++) {
           var ang = k * Math.PI / 8, ex = it.x + r * Math.cos(ang), ey = it.y + r * Math.sin(ang);
           [it.a || 'start', (it.a === 'end' ? 'start' : 'end')].forEach(function (an) {
@@ -213,16 +242,17 @@
         return { L: L };
       },
       label: function (p) { return 'Rs\u2032 = ' + sci(o.xr[0] + (o.xr[1] - o.xr[0]) * p, 3); },
+      nameOf: function (c) { var i = CLS.indexOf(c.replace('c-', '')); return CNAME[i] || c; },
       alts: ['Offset from stationary'],
       vcfg: function (v, p, D) { var a = []; D.L.forEach(function (ln, li) { if (li) ln.forEach(function (q) { var d = Math.abs(q.y - (1 + Ta + q.x / tau)); if (isFinite(d)) a.push(d); }); }); a.sort(function (x, y) { return x - y; }); var h = a.length ? a[Math.floor(a.length * .9)] * 1.3 : 1; h = niceMax(Math.max(h, 1e-6)); return { yr: [-h, h], ys: o.ys, yl: '(*Ra*\u2032 \u2212 *Ra*\u2032_{stat})' + (o.ys ? ' (\u00d710' + sup(Math.round(Math.log10(o.ys))) + ')' : '') }; },
       paint: function (g, geo, p, D, mode, view) {
         var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, X = geo.X, ends = [], Y0 = geo.Y, YY = function (x, y) { return view ? Y0(y - (1 + Ta + x / tau)) : Y0(y); };
         if (view) { el('line', { x1: geo.m.l, x2: geo.W - geo.m.r, y1: Y0(0), y2: Y0(0), 'class': 'base' }, g); }
         var segs = {}; D.L.forEach(function (line, li) {
-          for (var i = 1; i < line.length; i++) { var a = line[i - 1], b = line[i]; if (Math.abs(b.x - a.x) > (o.xr[1] - o.xr[0]) / 150 && !(b.x > a.x)) continue; if (b.x - a.x > (o.xr[1] - o.xr[0]) / 40) continue; if (a.x > xc) break; var bx = b.x, by = b.y; if (bx > xc) { var t = (xc - a.x) / (bx - a.x || 1); bx = xc; by = a.y + t * (b.y - a.y); } var c = b.c; (segs[c] = segs[c] || []).push('M' + X(a.x).toFixed(2) + ' ' + YY(a.x, a.y).toFixed(2) + 'L' + X(bx).toFixed(2) + ' ' + YY(bx, by).toFixed(2)); }
+          for (var i = 1; i < line.length; i++) { var a = line[i - 1], b = line[i]; if (Math.abs(b.x - a.x) > (o.xr[1] - o.xr[0]) / 150 && !(b.x > a.x)) continue; if (b.x - a.x > (o.xr[1] - o.xr[0]) / 40) continue; if (a.x > xc) break; var bx = b.x, by = b.y; if (bx > xc) { var t = (xc - a.x) / (bx - a.x || 1); bx = xc; by = a.y + t * (b.y - a.y); } var c = b.c; var sa = X(a.x).toFixed(2) + ' ' + YY(a.x, a.y).toFixed(2), sb = X(bx).toFixed(2) + ' ' + YY(bx, by).toFixed(2); (segs[c] = segs[c] || []).push((ends[c] === sa ? '' : 'M' + sa) + 'L' + sb); ends[c] = sb; }
         });
         [3, 2, 0, 1].forEach(function (cl) { if (segs[cl]) el('path', { d: segs[cl].join(''), 'class': 'ln c-' + CLS[cl], 'clip-path': geo.clip }, g); });
-        for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); if (!pt) continue; var cx = Math.max(geo.m.l + 5, Math.min(geo.W - geo.m.r - 5, X(pt.x))), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, YY(pt.x, pt.y))); if (!isFinite(cy)) continue; el('circle', { cx: cx, cy: cy, r: 4.4, 'class': 'f-' + CLS[pt.c] }, g); el('circle', { cx: cx, cy: cy, r: 4.4, 'class': 'ring' }, g); }
+        for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); if (!pt) continue; var cx = Math.max(geo.m.l + 5, Math.min(geo.W - geo.m.r - 5, X(pt.x))), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, YY(pt.x, pt.y))); if (!isFinite(cy)) continue; }
         var NM = ['zero growth rate, other roots stable', 'zero growth rate, unstable root present', 'complex roots, non-zero growth rate', 'all roots real'], pool = [[], [], [], []], items = [];
         D.L.forEach(function (ln) { for (var i = 1; i < ln.length; i++) { var b = ln[i]; if (b.x <= xc && !b.j) { var yy = YY(b.x, b.y); if (yy > geo.m.t + 4 && yy < geo.H - geo.m.b - 4) pool[b.c].push(b); } } });
         pool.forEach(function (arr, cl) { if (arr.length < 10) return; var b = arr[Math.floor(arr.length / 2)], px = X(b.x), py = YY(b.x, b.y), right = px > (geo.m.l + geo.W - geo.m.r) / 2; items.push({ x: px + (right ? -8 : 8), y: py + (cl === 3 ? 16 : -9), t: NM[cl], c: CLS[cl], a: right ? 'end' : 'start' }); });
@@ -267,7 +297,7 @@
             var A = D.M[ix_(Tc)[0]][a[0]], B = D.M[ix_(Tc)[1]][a[0]], f = ix_(Tc)[2], lead = null;
             if (A && B && Tc >= 10) { var kk = A.k + (B.k - A.k) * f, rr = A.Ra + (B.Ra - A.Ra) * f; lead = [Math.log10(Tc), view === 1 ? kk : Math.log10(rr)]; pts.push(lead); }
             var d = pathOf(pts, geo.X, geo.Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-' + a[1], 'clip-path': geo.clip }, g);
-            if (lead) { var cx = geo.X(lead[0]), cy = geo.Y(lead[1]); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'f-' + a[1] }, g); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'ring' }, g); items.push({ x: cx - 8, y: cy + (a[0] === 's' ? -9 : 17), t: a[2], c: a[1], a: 'end' }); }
+            if (lead) { var cx = geo.X(lead[0]), cy = geo.Y(lead[1]); items.push({ x: cx - 8, y: cy + (a[0] === 's' ? -9 : 17), t: a[2], c: a[1], a: 'end' }); }
           });
           ann(g, geo, items); return;
         }
@@ -276,7 +306,7 @@
         LAD.forEach(function (Tl, i) { if (Tl <= T) { vi++; var cc = D.lad[i], op = (.3 + .6 * vi / Math.max(1, nv)).toFixed(2); el('path', { d: pathOf(pts(cc.s), geo.X, geo.Y, 1e9), 'class': 'ln c-k ghost gh-s', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g); el('path', { d: pathOf(pts(cc.o), geo.X, geo.Y, 1e9), 'class': 'ln c-r ghost gh-o', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g); } });
         el('path', { d: pathOf(pts(c.s), geo.X, geo.Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g); el('path', { d: pathOf(pts(c.o), geo.X, geo.Y, 1e9), 'class': 'ln c-r', 'clip-path': geo.clip }, g);
         var m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], labs = [];
-        [['s', 'k'], ['o', 'r']].forEach(function (a) { var A = m0[a[0]], B = m1[a[0]]; if (!A || !B) return; var Ra = A.Ra + (B.Ra - A.Ra) * f, kk = A.k + (B.k - A.k) * f; var cyy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Ra))); if (isFinite(cyy)) { el('circle', { cx: geo.X(kk), cy: cyy, r: 4.2, 'class': 'f-' + a[1] + ' ring2' }, g); labs.push({ x: geo.X(kk) + 9, y: cyy + (a[0] === 's' ? -8 : 15), t: a[0] === 's' ? 'stationary' : 'oscillatory', c: a[1], a: 'start' }); } }); ann(g, geo, labs);
+        [['s', 'k'], ['o', 'r']].forEach(function (a) { var A = m0[a[0]], B = m1[a[0]]; if (!A || !B) return; var Ra = A.Ra + (B.Ra - A.Ra) * f, kk = A.k + (B.k - A.k) * f; var cyy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Ra))); if (isFinite(cyy)) { labs.push({ x: geo.X(kk) + 9, y: cyy + (a[0] === 's' ? -8 : 15), t: a[0] === 's' ? 'stationary' : 'oscillatory', c: a[1], a: 'start' }); } }); ann(g, geo, labs);
       },
       readout: function (p, D) { var ix = idxOf(TaOf(p)), m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], r = function (k) { var A = m0[k], B = m1[k]; return A && B ? sci(A.Ra + (B.Ra - A.Ra) * f, 4) + ' at k_H = ' + (A.k + (B.k - A.k) * f).toFixed(2) : 'none'; }; return 'stationary: Ra\u1d9c = ' + r('s') + '\noscillatory: Ra\u1d9c = ' + r('o'); }
     });
@@ -312,13 +342,13 @@
           dense.forEach(function (q) { if (q.s && q.o && q.lt >= firstOsc - 1e-9 && q.lt <= up) { pts.push([q.lt, rat(q)]); last = q; } else if (q.lt <= up) pts.push(null); });
           var d = pathOf(pts, geo.X, geo.Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-r', 'clip-path': geo.clip }, g);
           if (mode === 1) dots.forEach(function (q) { if (q.s && q.o && q.lt <= up + 1e-9 && q.lt >= firstOsc - 1e-9) el('circle', { cx: geo.X(q.lt), cy: geo.Y(rat(q)), r: 3.4, 'class': 'f-r' }, g); });
-          if (last) { var cx = geo.X(last.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(rat(last)))); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'f-r' }, g); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'ring' }, g); ann(g, geo, [{ x: cx - 8, y: cy - 9, t: 'oscillatory', c: 'r', a: 'end' }, { x: geo.m.l + 8, y: y0 + 16, t: 'oscillatory onset lower', c: 'r', a: 'start' }, { x: geo.m.l + 8, y: y0 - 6, t: 'equal onset (stationary)', c: 'k', a: 'start' }]); }
+          if (last) { var cx = geo.X(last.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(rat(last)))); ann(g, geo, [{ x: cx - 8, y: cy - 9, t: 'oscillatory', c: 'r', a: 'end' }, { x: geo.m.l + 8, y: y0 + 16, t: 'oscillatory onset lower', c: 'r', a: 'start' }, { x: geo.m.l + 8, y: y0 - 6, t: 'equal onset (stationary)', c: 'k', a: 'start' }]); }
           return;
         }
         if (mode === 0) { [['s', 'k'], ['o', 'r']].forEach(function (a) { var d = polyline(dense, a[0], up, geo.X, geo.Y); if (d) el('path', { d: d, 'class': 'ln c-' + a[1], 'clip-path': geo.clip }, g); }); }
         var vis = dots.filter(function (q) { return q.lt <= up + 1e-9 && q.lt >= firstOsc - 1e-9; });
         if (mode === 1) vis.forEach(function (q) { [['s', 'k'], ['o', 'r']].forEach(function (a) { var r = q[a[0]]; if (r) el('circle', { cx: geo.X(q.lt), cy: geo.Y(Yv(r)), r: 3.4, 'class': 'f-' + a[1] }, g); }); });
-        var q = null, labs = []; dense.forEach(function (d) { if (d.lt <= up) q = d; }); if (q) { [['s', 'k', 'stationary'], ['o', 'r', 'oscillatory']].forEach(function (a) { var r = q[a[0]]; if (r) { var cx = geo.X(q.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Yv(r)))); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'f-' + a[1] }, g); el('circle', { cx: cx, cy: cy, r: 4.6, 'class': 'ring' }, g); labs.push({ x: cx - 9, y: cy, c: a[1], t: a[2], a: 'end', up: a[0] }); } }); if (labs.length === 2) { var hiI = labs[0].y <= labs[1].y ? 0 : 1; labs[hiI].y -= 9; labs[1 - hiI].y += 16; } else if (labs.length) labs[0].y -= 9; ann(g, geo, labs); };
+        var q = null, labs = []; dense.forEach(function (d) { if (d.lt <= up) q = d; }); if (q) { [['s', 'k', 'stationary'], ['o', 'r', 'oscillatory']].forEach(function (a) { var r = q[a[0]]; if (r) { var cx = geo.X(q.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Yv(r)))); labs.push({ x: cx - 9, y: cy, c: a[1], t: a[2], a: 'end', up: a[0] }); } }); if (labs.length === 2) { var hiI = labs[0].y <= labs[1].y ? 0 : 1; labs[hiI].y -= 9; labs[1 - hiI].y += 16; } else if (labs.length) labs[0].y -= 9; ann(g, geo, labs); };
       },
       readout: function (p) { var up = cur(p), q = dense[0]; dense.forEach(function (d) { if (d.lt <= up) q = d; }); var f = function (r, bad) { return r ? 'Ra\u1d9c = ' + sci(r.Ra, 4) + ', k_Hc = ' + r.k.toFixed(2) : bad ? 'none (only an isolated branch at k_H = ' + bad.k.toFixed(0) + ', Ra = ' + sci(bad.Ra, 2) + ')' : 'none'; }; return 'ln Ta = ' + q.lt.toFixed(2) + '\nstationary: ' + f(q.s) + '\noscillatory: ' + f(q.o, q.bad); }
     });
@@ -335,31 +365,28 @@
     function bis(target) { var lo = 0.02, hi = Pc; for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2, m = omin(mid); if (m && m.Ra < target) lo = mid; else hi = mid; } return (lo + hi) / 2; }
     var p1 = 0.1, p2, p3, gap; if (!o.prs) { var d1 = (Rc - Rlow) / 3; p2 = bis(Rlow + d1); p3 = bis(Rlow + 2 * d1); gap = Math.min(Pc - p3, (0.95 - Pc) / 2); }
     if (o.prs) prs = o.prs.slice(); else { prs = [p1, p2, p3, Pc, Pc + gap, Pc + 2 * gap].map(function (v) { return +v.toPrecision(3); }); prs[3] = Pc; }
-    var cu = prs.map(function (Pr) { var pts = KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }); return { Pr: Pr, pts: pts, mn: omin(Pr) }; }), np = cu.length;
+    var cu = prs.map(function (Pr) { var pts = KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }); return { Pr: Pr, pts: pts, mn: omin(Pr) }; }); cu.forEach(function (c, i) { c.id = i; }); var ALL = cu.slice(), sel = ALL.map(function (c, i) { return i === 0 || i === ALL.length - 1; }), np;
+    function applySel() { cu = ALL.filter(function (c, i) { return sel[i]; }); np = cu.length; } applySel();
     function topOf(c) { var v = c.mn ? c.mn.Ra : Rc; return o.prs ? v * 2.2 : Math.min(v * 2.1, Math.max(v * 1.4, Rc * 1.7)); }
     make(root, {
       heading: o.heading, title: o.title, xr: o.xr, yr: [0, o.prs ? 5e4 : Rc * 2], dyn: function (p) { var u = p * np, cur = Math.min(np - 1, Math.floor(u)), fr = p >= 1 ? 1 : u - cur, m = o.prs ? 0 : Rc * 1.7; cu.forEach(function (c, i) { if (i < cur) m = Math.max(m, topOf(c)); }); var t = topOf(cu[cur]); m = Math.max(m, m + (t - m) * ease(fr)); return [0, niceMax(m)]; }, dynUnit: true, xl: '*k*_{H}', yl: '*Ra*', sliderLabel: 'Prandtl number', dur: 11000,
       legendOff: leg([{ c: 'k', t: 'stationary' }].concat(cu.map(function (c, i) { return { c: 'pr' + (i + 1), t: '<i>Pr</i> = ' + c.Pr + (c.Pr === Pc ? ' (crit.)' : '') }; }))),
       note: o.note + ' ' + (o.prs ? 'The <i>Pr</i> values differ from the manuscript\u2019s: they are doubled each time (0.1 to 3.2), because for these values of <i>Ta</i> and <i>Rs</i> there is no critical <i>Pr</i> at which the oscillatory and stationary minima meet. The oscillatory minimum rises with <i>Pr</i> but levels off near Ra ≈ 1.6×10<sup>4</sup>, well below the stationary minimum (Ra ≈ 1.05×10<sup>5</sup>), so the curves converge to a limit rather than onto the stationary curve. ' : 'The <i>Pr</i> values differ from the manuscript\u2019s: the critical value (' + Pc + ') is kept, three smaller values are chosen so that the oscillatory minima are equally spaced between the lowest and the stationary minimum, and two larger values mirror the step in <i>Pr</i> below the critical value. ') + 'The vertical axis rescales as each curve is drawn.',
+      nameOf: function (c) { var k = c.replace('c-pr', ''); return c === 'c-k' ? 'stationary' : 'Pr = ' + (ALL[+k - 1] ? ALL[+k - 1].Pr : ''); },
+      chips: { label: 'Show:', items: function () { return ALL.map(function (c, i) { return { t: '<i>Pr</i> = ' + c.Pr, cls: 'pr' + (i + 1), on: sel[i] }; }); }, toggle: function (i) { var n = sel.filter(Boolean).length; if (sel[i] && n === 1) return false; sel[i] = !sel[i]; applySel(); return true; }, all: function (v) { sel = ALL.map(function () { return v; }); if (!v) sel[0] = true; applySel(); } },
       label: function (p) { var u = p * np, i = Math.min(np - 1, Math.floor(u)); return 'Pr = ' + cu[i].Pr; },
       alts: ['Normalised to stationary'],
       vcfg: function (v, p, D) { return { yr: [0, 3], ys: 1, yl: '*Ra* / *Ra*_{stat,min}' }; },
       paint: function (g, geo, p, D, mode, view) {
         var sc = view ? 1 / smin.Ra : 1, Y = function (v) { return geo.Y(v * sc); }, items = [], inY = function (y) { return y >= geo.m.t + 2 && y <= geo.H - geo.m.b - 2; };
         if (view) { var yb = Y(smin.Ra); el('rect', { x: geo.m.l, y: yb, width: geo.W - geo.m.l - geo.m.r, height: Math.max(0, geo.H - geo.m.b - yb), 'class': 'shade' }, g); el('line', { x1: geo.m.l, x2: geo.W - geo.m.r, y1: yb, y2: yb, 'class': 'base' }, g); items.push({ x: geo.m.l + 8, y: yb + 16, t: 'below the stationary minimum', c: 'k', a: 'start' }); }
-        el('path', { d: pathOf(st, geo.X, Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g);
+        var stp0 = el('path', { d: pathOf(st, geo.X, Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g);
         var ks = Math.min(o.xr[1] * .93, smin.k * 1.45), sy = Y(stat(ks * ks, Rs, Ta, tau)); if (inY(sy)) items.push({ x: geo.X(ks) + 7, y: sy - 8, t: 'stationary', c: 'k', a: 'start' });
         var u = p * np, cur = Math.min(np - 1, Math.floor(u)), frac = p >= 1 ? 1 : u - cur;
         cu.forEach(function (c, i) {
-          if (i > cur) return; var upto = i < cur ? 1e9 : Math.floor(frac * n), d = pathOf(c.pts, geo.X, Y, upto); if (d) el('path', { d: d, 'class': 'ln c-pr' + (i + 1), 'clip-path': geo.clip }, g);
-          var cls = 'f-pr' + (i + 1) + ' ring2', done = i < cur || frac > .999, px = null, py = null;
-          if (done && c.mn) { px = geo.X(c.mn.k); py = Y(c.mn.Ra); }
-          else if (!done) { /* leading marker: follows the curve and is removed once the curve meets the stationary curve */
-            var tp = null; for (var z = Math.min(upto, c.pts.length - 1); z >= 0; z--) if (c.pts[z] && isFinite(c.pts[z][1])) { tp = c.pts[z]; break; }
-            if (tp && tp[1] < stat(tp[0] * tp[0], Rs, Ta, tau) * .995) { px = geo.X(tp[0]); py = Y(tp[1]); }
-          }
-          if (px != null && inY(py)) { el('circle', { cx: px, cy: py, r: 3.8, 'class': cls }, g); items.push({ x: px + 8, y: py + 14, t: 'Pr = ' + c.Pr, c: 'pr' + (i + 1), a: 'start' }); }
+          if (i > cur) return; var upto = i < cur ? 1e9 : Math.floor(frac * n), d = pathOf(c.pts, geo.X, Y, upto); if (d) el('path', { d: d, 'class': 'ln c-pr' + (c.id + 1), 'clip-path': geo.clip }, g);
         });
+        g.appendChild(stp0);
         ann(g, geo, items);
       },
       readout: function (p) { var u = p * np, i = Math.min(np - 1, Math.floor(u)), c = cu[i]; return 'Pr = ' + c.Pr + '\noscillatory minimum: ' + (c.mn ? 'Ra = ' + sci(c.mn.Ra, 4) + ' at k_H = ' + c.mn.k.toFixed(2) : 'none in range') + '\nstationary minimum: Ra = ' + sci(smin.Ra, 4) + ' at k_H = ' + smin.k.toFixed(2); }

@@ -8,7 +8,7 @@
     (function walk(n) { for (var e = n.firstElementChild; e; e = e.nextElementSibling) { if (e.tagName === 'MJX-ASSISTIVE-MML') continue; var r = e.getBoundingClientRect(); if (r.width || r.height) { if (r.left < mn) mn = r.left; if (r.right > mx) mx = r.right; } walk(e); } })(c);
     return isFinite(mn) ? { l: mn, r: mx } : null;
   }
-  var MINK = 0.85;
+  var MINK = 1; /* equations keep one consistent size: wrapped in the source, never scaled */
   function fitMath() {
     /* scale each display equation to fit the visible column; never below MINK (readable); anything still wider scrolls inside its own block */
     var vw = document.documentElement.clientWidth;
