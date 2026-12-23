@@ -145,6 +145,11 @@
       var w = txt.length * 6.3, tx = best.x + 10, ty = best.y - 12; if (tx + w > geo.W - m.r) tx = Math.max(m.l + 2, best.x - 10 - w); if (ty < m.t + 12) ty = best.y + 20;
       var t = el('text', { x: tx, y: ty, 'class': 'dl f-' + best.cls.replace('c-', '') }, gtip); t.textContent = txt;
     }
+    /* readout lines are coloured to match the curves they describe (update22) */
+    function setRead(txt, pp) {
+      var cl = S.readCls ? S.readCls(pp, D) : null; if (!cl) { read.textContent = txt; return; }
+      read.innerHTML = txt.split('\n').map(function (l, i) { var e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return cl[i] ? '<span class="' + cl[i] + '">' + e + '</span>' : e; }).join('\n');
+    }
     function reserve() {
       /* reserve the height of the longest readout over the whole sweep so nothing below the chart moves during playback */
       if (!S.readout) return; var keep = read.textContent, mx = 0; read.style.minHeight = '0';
@@ -157,7 +162,7 @@
       var vc = view && S.vcfg ? S.vcfg(view, p, D) : {}, xr = vc.xr || S.xr, yr = vc.yr || (S.dyn ? S.dyn(p, D) : S.yr), ys = vc.yr ? vc.ys : S.ys, yl = vc.yl || S.yl;
       if (!vc.yr && S.dyn && S.dynUnit) { var e = Math.floor(Math.log10(yr[1])); ys = Math.pow(10, e); yl = S.yl + (e ? ' (\u00d710' + sup(e) + ')' : ''); }
       var a = axes(gax, W, geo.H, geo.m, xr, yr, vc.xt || S.xt || nice(xr[0], xr[1], 6), (vc.yt || S.yt || nice(yr[0], yr[1], 6)).filter(function (v) { return v >= yr[0] - 1e-9 && v <= yr[1] + 1e-9; }), { xl: vc.xl || S.xl, yl: yl, xs: vc.xs !== undefined ? vc.xs : S.xs, ys: ys, yfmt: vc.yr ? vc.yfmt : S.yfmt }); geo.X = a.X; geo.Y = a.Y; geo.yr = yr; geo.xr = xr; geo.yfmt = vc.yr ? vc.yfmt : S.yfmt; if (gtip) gtip.textContent = '';
-      geo.playing = playing; S.paint(g, geo, p, D, mode, view); rs.value = Math.round(p * 1000); lab.textContent = S.label(p, D); read.textContent = S.readout ? S.readout(p, D) : '';
+      geo.playing = playing; S.paint(g, geo, p, D, mode, view); rs.value = Math.round(p * 1000); lab.textContent = S.label(p, D); setRead(S.readout ? S.readout(p, D) : '', p);
       mb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode ? 'true' : 'false'); }); vb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === view ? 'true' : 'false'); });
     }
     function stop() { var was = playing; playing = false; cancelAnimationFrame(raf); play.textContent = 'Play \u25b6'; if (was && geo) draw(); }
@@ -169,12 +174,13 @@
     build(); watchWidth(root, function () { build(); });
     onVisible(root, function () { if (!reduce) { p = 0; start(); } });
   }
-  function leg(items) { return items.map(function (i) { return '<span><b class="' + (i.dot ? 'dot ' : 'sw ') + i.c + '"></b><em>' + i.t + '</em></span>'; }).join(''); }
+  function leg(items) { return items.map(function (i) { return '<span><b class="' + (i.dot ? 'dot ' : 'sw ') + i.c + '"></b><em class="' + i.c + '">' + i.t + '</em></span>'; }).join(''); }
   function pathOf(pts, X, Y, upto) { var d = '', pen = false; for (var i = 0; i < pts.length && i <= upto; i++) { var v = pts[i]; if (v == null || !isFinite(v[1])) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(v[0]).toFixed(1) + ' ' + Y(v[1]).toFixed(1); pen = true; } return d; }
   function niceMax(v) { var e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * e; }
   /* direct on-chart labels: items {x, y, t, c, a} in pixel coordinates; nudged apart vertically and kept inside the plot frame */
   function ann(g, geo, items) {
     /* labels appear only while the figure is at rest (paused, scrubbed or finished) and are placed in open space, clear of every drawn curve and marker */
+    return; /* update22: inline plot labels removed; names live in the colour-matched legend below the chart and in the tap-to-reveal tooltip */
     if (geo.playing || !items.length) return;
     var m = geo.m, L = m.l + 3, R = geo.W - m.r - 3, T = m.t + 4, B = geo.H - m.b - 3, ob = [], placed = [];
     g.querySelectorAll('path').forEach(function (pa) { var len; try { len = pa.getTotalLength(); } catch (e) { return; } if (!(len > 0) || !isFinite(len)) return; var stp = Math.max(3, len / 900); for (var l = 0; l <= len; l += stp) { var q; try { q = pa.getPointAtLength(l); } catch (e) { return; } if (q.x >= L - 6 && q.x <= R + 6 && q.y >= T - 6 && q.y <= B + 6) ob.push(q); } });
@@ -259,6 +265,7 @@
         if (view) items.push({ x: geo.m.l + 8, y: Y0(0) - 6, t: 'stationary line (baseline)', c: 'k', a: 'start' });
         ann(g, geo, items);
       },
+      readCls: function (p) { var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, out = []; for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); out.push(pt ? CLS[pt.c] : 'k'); } return out; },
       readout: function (p) { var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, names = o.cubic ? ['stationary line', 'oscillatory line'] : ['stationary line', 'oscillatory line 1', 'oscillatory line 2']; var out = []; for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); out.push(pt ? names[k] + ': Ra\u2032 = ' + sci(pt.y, 4) + ' \u2192 ' + CNAME[pt.c] : names[k] + ': no real solution'); } return out.join('\n'); }
     });
   }
@@ -308,6 +315,7 @@
         var m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], labs = [];
         [['s', 'k'], ['o', 'r']].forEach(function (a) { var A = m0[a[0]], B = m1[a[0]]; if (!A || !B) return; var Ra = A.Ra + (B.Ra - A.Ra) * f, kk = A.k + (B.k - A.k) * f; var cyy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Ra))); if (isFinite(cyy)) { labs.push({ x: geo.X(kk) + 9, y: cyy + (a[0] === 's' ? -8 : 15), t: a[0] === 's' ? 'stationary' : 'oscillatory', c: a[1], a: 'start' }); } }); ann(g, geo, labs);
       },
+      readCls: function () { return ['k', 'r']; },
       readout: function (p, D) { var ix = idxOf(TaOf(p)), m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], r = function (k) { var A = m0[k], B = m1[k]; return A && B ? sci(A.Ra + (B.Ra - A.Ra) * f, 4) + ' at k_H = ' + (A.k + (B.k - A.k) * f).toFixed(2) : 'none'; }; return 'stationary: Ra\u1d9c = ' + r('s') + '\noscillatory: Ra\u1d9c = ' + r('o'); }
     });
   }
@@ -350,6 +358,7 @@
         if (mode === 1) vis.forEach(function (q) { [['s', 'k'], ['o', 'r']].forEach(function (a) { var r = q[a[0]]; if (r) el('circle', { cx: geo.X(q.lt), cy: geo.Y(Yv(r)), r: 3.4, 'class': 'f-' + a[1] }, g); }); });
         var q = null, labs = []; dense.forEach(function (d) { if (d.lt <= up) q = d; }); if (q) { [['s', 'k', 'stationary'], ['o', 'r', 'oscillatory']].forEach(function (a) { var r = q[a[0]]; if (r) { var cx = geo.X(q.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Yv(r)))); labs.push({ x: cx - 9, y: cy, c: a[1], t: a[2], a: 'end', up: a[0] }); } }); if (labs.length === 2) { var hiI = labs[0].y <= labs[1].y ? 0 : 1; labs[hiI].y -= 9; labs[1 - hiI].y += 16; } else if (labs.length) labs[0].y -= 9; ann(g, geo, labs); };
       },
+      readCls: function () { return [null, 'k', 'r']; },
       readout: function (p) { var up = cur(p), q = dense[0]; dense.forEach(function (d) { if (d.lt <= up) q = d; }); var f = function (r, bad) { return r ? 'Ra\u1d9c = ' + sci(r.Ra, 4) + ', k_Hc = ' + r.k.toFixed(2) : bad ? 'none (only an isolated branch at k_H = ' + bad.k.toFixed(0) + ', Ra = ' + sci(bad.Ra, 2) + ')' : 'none'; }; return 'ln Ta = ' + q.lt.toFixed(2) + '\nstationary: ' + f(q.s) + '\noscillatory: ' + f(q.o, q.bad); }
     });
   }
@@ -389,6 +398,7 @@
         g.appendChild(stp0);
         ann(g, geo, items);
       },
+      readCls: function (p) { var i = Math.min(np - 1, Math.floor(p * np)); return ['pr' + (i + 1), 'pr' + (i + 1), 'k']; },
       readout: function (p) { var u = p * np, i = Math.min(np - 1, Math.floor(u)), c = cu[i]; return 'Pr = ' + c.Pr + '\noscillatory minimum: ' + (c.mn ? 'Ra = ' + sci(c.mn.Ra, 4) + ' at k_H = ' + c.mn.k.toFixed(2) : 'none in range') + '\nstationary minimum: Ra = ' + sci(smin.Ra, 4) + ' at k_H = ' + smin.k.toFixed(2); }
     });
   }

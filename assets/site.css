@@ -196,6 +196,7 @@ article p,article li,article td,article th,article figcaption,#content p,#conten
 article table td,article table th{overflow-wrap:break-word;word-break:normal}
 /* reflow ("reading mode"): text scales with the visible width and wraps at word boundaries; updates are cheap CSS-variable changes */
 html.reflow article,html.reflow #content{font-size:clamp(15px,calc(var(--vvw,100vw)*.046),20px);line-height:1.62}
+/* (phones: overridden by the update22 zoom-out block at the end of this file) */
 html.reflow body{min-width:0}
 html.reflow .site-bar,html.reflow .site-bar .right{flex-wrap:wrap}
 html.reflow .site-bar{max-width:100vw;box-sizing:border-box;position:sticky;top:0}
@@ -225,3 +226,17 @@ html.reflow .site-bar{width:var(--vvw,100%);max-width:var(--vvw,100vw);margin-le
 html.reflow .site-bar .btn,html.reflow .site-bar a{white-space:normal;text-align:center}
 html.reflow .site-bar .right{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:.3rem}
 @media(max-width:520px){html.reflow .site-bar .btn{flex:1 1 auto}}
+
+/* ===== update22: ONE global phone zoom-out =====
+   On phones the root font size follows the viewport width, so body text, headings, captions and display equations all shrink at exactly the same ratio
+   (equations are never scaled separately). --phone-k is the single knob: 3.0 = about 13px body text on a 390px-wide phone; raise it for larger text, lower it to fit more of each line. */
+@media (max-width:640px){
+  :root{--phone-k:3.0}
+  html{font-size:calc(var(--phone-k) * 1vw)}
+  body{font-size:1.125rem}
+  html.reflow article,html.reflow #content{font-size:clamp(11px,calc(var(--vvw,100vw) * var(--phone-k) * .01125),20px);line-height:1.62}
+  .layout{padding:1rem .75rem 4rem}
+  /* equation labels: always inside the column, vertically centred on their equation */
+  article mjx-container[display="true"],#content mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.25em 0}
+  mjx-container[display="true"] mjx-labels{white-space:nowrap}
+}
