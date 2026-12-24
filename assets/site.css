@@ -235,8 +235,23 @@ html.reflow .site-bar .right{width:100%;justify-content:flex-start;flex-wrap:wra
   html{font-size:calc(var(--phone-k) * 1vw)}
   body{font-size:1.125rem}
   html.reflow article,html.reflow #content{font-size:clamp(11px,calc(var(--vvw,100vw) * var(--phone-k) * .01125),20px);line-height:1.62}
-  .layout{padding:1rem .75rem 4rem}
+  .layout{padding:1rem .6rem 4rem}
   /* equation labels: always inside the column, vertically centred on their equation */
   article mjx-container[display="true"],#content mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.25em 0}
   mjx-container[display="true"] mjx-labels{white-space:nowrap}
 }
+
+/* ===== update23: numbered equations as row/table components (label inline at the right, nothing can clip) ===== */
+.eqrow{display:flex;align-items:center;gap:.3em;margin:.85em 0;max-width:100%}
+.eqrow .eqb{flex:1 1 auto;min-width:0;overflow-x:auto}
+.eqrow .eqb mjx-container[display="true"]{margin:0!important;text-align:left!important;padding:.15em 0}
+.eqrow.c .eqb mjx-container[display="true"]{text-align:center!important}
+.eqrow .eqn{flex:none;white-space:nowrap}
+@media (min-width:641px){.eqrow .eqb mjx-container[display="true"]{text-align:center!important}}
+.eqt{overflow-x:auto;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:.35em;align-items:center;margin:.85em 0;max-width:100%}
+.eqt .l{grid-column:1;text-align:right;white-space:nowrap}
+.eqt .e{grid-column:2;white-space:nowrap}
+.eqt .n{grid-column:3;white-space:nowrap;padding-left:.5em}
+.eqt .f{padding-top:.6em}
+.eqt mjx-container{margin:0!important}
+@media (min-width:641px){.eqt{width:max-content;max-width:100%;margin-left:auto;margin-right:auto}}
