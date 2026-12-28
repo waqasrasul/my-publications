@@ -11,7 +11,7 @@ a{color:var(--accent)}
 .btn{font:600 .8rem system-ui,sans-serif;padding:.45rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
 .btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .layout{max-width:1560px;margin:0 auto;padding:2rem 1.25rem 6rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
-@media(min-width:1050px){.layout{grid-template-columns:230px minmax(0,68rem);justify-content:center}}
+@media(min-width:1050px){.layout{grid-template-columns:210px minmax(0,88rem);justify-content:center;gap:1.6rem}}
 .toc{font:.82rem/1.45 system-ui,sans-serif;color:var(--muted)}
 @media(min-width:1050px){.toc{position:sticky;top:4.5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto}}
 .toc summary{cursor:pointer;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem;color:var(--ink);margin-bottom:.5rem}
@@ -255,3 +255,11 @@ html.reflow .site-bar .right{width:100%;justify-content:flex-start;flex-wrap:wra
 .eqt .f{padding-top:.6em}
 .eqt mjx-container{margin:0!important}
 @media (min-width:641px){.eqt{width:max-content;max-width:100%;margin-left:auto;margin-right:auto}}
+
+/* mobile: keep equation numbers off the maths when a single-line equation is wider than the screen */
+@media (max-width:640px){
+  .eqrow{flex-wrap:wrap;row-gap:.1em}
+  .eqrow .eqb{flex:1 1 100%;max-width:100%}
+  .eqrow .eqn{margin-left:auto}
+  .eqt{grid-template-columns:max-content max-content max-content}
+}
