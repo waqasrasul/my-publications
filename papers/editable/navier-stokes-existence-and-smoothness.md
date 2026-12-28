@@ -301,7 +301,7 @@ The work began in February and was completed with the aim of supporting the acad
 
 ### Related simulations in the fluid-research repository
 
-The [fluid-research](https://github.com/waqasrasul/fluid-research) repository ([interactive site](https://waqasrasul.github.io/fluid-research/)) holds numerical and analytical studies of related fluid systems. They are not proofs or solutions of the Millennium Problem. The modules that currently exist are:
+The [fluid-research](https://github.com/waqasrasul/fluid-research) repository ([interactive site](https://research.aiseen.co.uk/)) holds numerical and analytical studies of related fluid systems. They are not proofs or solutions of the Millennium Problem. The modules that currently exist are:
 
 - **Double-diffusive flow:** Module 10, Double-Diffusive Salt Fingers (pseudo-spectral solver).
 - **Wave attractors and limit cycles:** Modules 02 to 05.

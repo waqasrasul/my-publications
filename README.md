@@ -4,8 +4,8 @@ Consolidated portfolio of applied mathematics studies, computational modelling p
 
 AI & LLM assistance: Large language models supported the drafting, formatting, and verification of parts of the reproducible simulation scripts, web presentation, and technical documentation in this portfolio. All mathematical formulations, analyses, and final reviews were conducted by the author.
 
-- **Live Portal (GitHub Pages):** https://waqasrasul.github.io/my-publications/
-- **Companion Interactive Simulation Portfolio (`fluid-research`):** https://waqasrasul.github.io/fluid-research/
+- **Live Portal (GitHub Pages):** https://media.aiseen.co.uk/
+- **Companion Interactive Simulation Portfolio (`fluid-research`):** https://research.aiseen.co.uk/
 
 ## Applied Mathematics & Computational Modelling
 1. **Linear Stability Analysis of Rotating Double-Diffusive Convection**
