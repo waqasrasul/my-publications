@@ -1,0 +1,31 @@
+name: apply-update25
+on:
+  push:
+    branches: [apply25]
+    paths: ['apply25/**']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apply25
+          path: patches
+      - uses: actions/checkout@v4
+        with:
+          ref: update25
+          path: site
+      - name: Apply patches
+        run: |
+          cd site
+          for p in ../patches/apply25/[0-9]*.patch; do git apply --unidiff-zero --whitespace=nowarn "$p"; done
+          find papers briefings -name '*.html' | xargs sed -i 's#if(t)document.documentElement.dataset.theme=t#if(t==="light"||t==="dark")document.documentElement.dataset.theme=t#; s#<footer class="site">&copy; Waqas Rasul</footer>#<footer class="site">\&copy; 2026 aiseen by Waqas Rasul. All rights reserved.</footer>#'
+          sed -i 's#https://waqasrasul.github.io/fluid-research/#https://research.aiseen.co.uk/#' papers/01-rotating-double-diffusive-convection/figs.js papers/editable/navier-stokes-existence-and-smoothness.md README.md
+          sed -i 's#https://waqasrasul.github.io/my-publications/#https://media.aiseen.co.uk/#' README.md
+          git config user.name "waqasrasul"
+          git config user.email "39436414+waqasrasul@users.noreply.github.com"
+          git add -A
+          git commit -m "update25: Paper 01 equation layout (update24), footer, theme, links (applied from patch)" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_0198Vyi3V2SdPcBfyaeFzdMC"
+          git push origin update25
