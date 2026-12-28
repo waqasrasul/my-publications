@@ -1,8 +1,7 @@
 /* Paper 03 animated figures (thermo.js). Theme-aware: light / Kindle (sepia) / dark. No grid lines. */
 .thx{--c-w:#d55e00;--c-ts:#0072b2;--c-tc:#009e73;--c-st:#0072b2;--c-un:#d55e00;--math:"STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",Times,serif;text-align:left;font:.9rem/1.45 system-ui,sans-serif;color:var(--ink)}
-:root[data-theme="sepia"] .thx{--c-w:#b3470c;--c-ts:#1b5e8c;--c-tc:#00704f;--c-st:#1b5e8c;--c-un:#b3470c}
 :root[data-theme="dark"] .thx{--c-w:#ff8a4c;--c-ts:#56b4e9;--c-tc:#3ddc97;--c-st:#56b4e9;--c-un:#ff8a4c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .thx{--c-w:#ff8a4c;--c-ts:#56b4e9;--c-tc:#3ddc97;--c-st:#56b4e9;--c-un:#ff8a4c}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thx{--c-w:#ff8a4c;--c-ts:#56b4e9;--c-tc:#3ddc97;--c-st:#56b4e9;--c-un:#ff8a4c}}
 .thx-head{font:600 1rem var(--math);margin:.2rem 0}.thx-head i,.thx .lt i{font-style:italic}
 .thx-ctl{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;margin:.4rem 0}
 .thx button,.thx select{font:inherit;padding:.3rem .65rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}

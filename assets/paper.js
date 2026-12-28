@@ -92,3 +92,23 @@
     }).catch(function () { rel.hidden = true; });
   }
 })();
+
+/* ?eqcheck=1 : after MathJax, flag equation blocks whose label or body is clipped */
+(function(){
+  if(!/[?&]eqcheck=1/.test(location.search))return;
+  function run(){
+    var bad=[],n=0;
+    document.querySelectorAll('.eqrow,.eqt,mjx-container[display="true"]').forEach(function(el){
+      n++;var r=el.getBoundingClientRect(),lab=el.querySelector('.eqn,.n'),b=el.querySelector('.eqb,.e')||el,bro=false;
+      if(lab&&lab.getBoundingClientRect().right>window.innerWidth+1)bro=true;
+      if(b.scrollWidth>b.clientWidth+2)bro=true;
+      if(r.right>window.innerWidth+1)bro=true;
+      if(bro){el.style.outline='2px solid red';var t=(lab&&lab.textContent)||(el.textContent||'').slice(0,12);bad.push(t.trim());}
+    });
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#111;color:#fff;font:12px/1.4 sans-serif;padding:6px 8px';
+    d.textContent=bad.length+' problems / '+n+' checked'+(bad.length?': '+bad.join(' '):'');
+    document.body.appendChild(d);
+  }
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(function(){setTimeout(run,300)});
+})();

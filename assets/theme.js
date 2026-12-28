@@ -1,7 +1,7 @@
-/* Shared colour-theme switcher: Light -> Kindle (sepia) -> Dark. Stored in localStorage under "theme" so every page agrees. */
+/* Shared colour-theme switcher: Light <-> Dark. Stored in localStorage under "theme" so every page agrees. */
 (function () {
-  var ORDER = ['light', 'sepia', 'dark'], LABEL = { light: '☀ Light', sepia: '☕ Kindle', dark: '☾ Dark' };
-  var META = { light: '#ffffff', sepia: '#f4ecd8', dark: '#0c0a09' };
+  var ORDER = ['light', 'dark'], LABEL = { light: '☀ Light', dark: '☾ Dark' };
+  var META = { light: '#ffffff', dark: '#0c0a09' };
   function sys() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
   function cur() { var t = null; try { t = localStorage.getItem('theme'); } catch (e) {} return ORDER.indexOf(t) >= 0 ? t : sys(); }
   function apply(m) {
@@ -23,32 +23,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  /* ---- Dynamic reflow toggle: while on, the page width follows the visible (pinch-zoomed) viewport so text and maths re-wrap to fit ---- */
-  var RF = false;
-  function rfStored() { try { return localStorage.getItem('reflow') === '1'; } catch (e) { return false; } }
-  var vvQueued = false, fitTimer = null;
-  function vvWrite() {
-    vvQueued = false; var v = window.visualViewport, r = document.documentElement; if (!v) return;
-    var w = Math.floor(v.width), x = Math.max(0, Math.floor(v.pageLeft));
-    if (w !== vvWrite.w) { r.style.setProperty('--vvw', w + 'px'); r.classList.toggle('rf-narrow', w < 1050); vvWrite.w = w; clearTimeout(fitTimer); fitTimer = setTimeout(function () { if (window.__fitMath) window.__fitMath(); }, 180); }
-    if (x !== vvWrite.x) { r.style.setProperty('--vvx', x + 'px'); vvWrite.x = x; }
-  }
-  function vvUpdate() { if (!vvQueued) { vvQueued = true; requestAnimationFrame(vvWrite); } }   /* coalesce bursts of viewport events into one write per frame */
-  function rfApply(on) {
-    RF = on; var r = document.documentElement; r.classList.toggle('reflow', on);
-    [].forEach.call(document.querySelectorAll('.rf-btn'), function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '⇔ Reflow: on' : '⇔ Reflow'; b.title = on ? 'Text and equations re-wrap to the visible area as you zoom. Click to switch off and zoom into individual letters.' : 'Click to make text and equations re-wrap to the visible area as you zoom.'; });
-    if (on) { vvWrite.w = null; vvWrite.x = null; vvUpdate(); } else { vvWrite.w = null; r.style.removeProperty('--vvw'); r.style.removeProperty('--vvx'); r.classList.remove('rf-narrow'); if (window.__fitMath) window.__fitMath(); }
-  }
-  function rfInit() {
-    var t = document.querySelector('.theme-btn,#theme-toggle'); if (t && t.parentNode && !document.querySelector('.rf-btn')) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = (t.className || '').replace(/theme-btn/g, '').trim() + ' rf-btn'; b.id = 'reflow-toggle';
-      t.parentNode.insertBefore(b, t.nextSibling);
-      b.addEventListener('click', function () { var n = !RF; try { localStorage.setItem('reflow', n ? '1' : '0'); } catch (e) {} rfApply(n); });
-    }
-    if (window.visualViewport) { visualViewport.addEventListener('resize', function () { if (RF) vvUpdate(); }); visualViewport.addEventListener('scroll', function () { if (RF) vvUpdate(); }); }
-    rfApply(rfStored());
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rfInit); else rfInit();
+  try { localStorage.removeItem('reflow'); } catch (e) {}   /* the old Reflow toggle has been retired; Chrome's reading mode does that job */
 
   /* ---- keep the reading position when the screen rotates or the window is resized ---- */
   var anchor = null, lastW = window.innerWidth, restoring = false, aTick = false;

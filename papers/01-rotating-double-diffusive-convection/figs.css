@@ -1,8 +1,7 @@
 /* Paper 01 interactive figures (figs.js). Theme-aware: Light / Kindle (sepia) / Dark. No grid lines. */
 .p1{--c-k:var(--ink);--c-r:#d55e00;--c-g:#009e73;--c-b:#0072b2;--pr1:#0072b2;--pr2:#d55e00;--pr3:#009e73;--pr4:#00a5cf;--pr5:#4c6fa5;--math:"STIX Two Math","Cambria Math","Latin Modern Math","Times New Roman",Times,serif;text-align:left;font:.9rem/1.45 system-ui,sans-serif;color:var(--ink);margin:.2rem 0}
-:root[data-theme="sepia"] .p1{--c-r:#b3470c;--c-g:#00704f;--c-b:#1b5e8c;--pr1:#1b5e8c;--pr2:#b3470c;--pr3:#00704f;--pr4:#00758f;--pr5:#3d5a80}
 :root[data-theme="dark"] .p1{--c-r:#ff8a4c;--c-g:#3ddc97;--c-b:#56b4e9;--pr1:#56b4e9;--pr2:#ff8a4c;--pr3:#3ddc97;--pr4:#46d7ff;--pr5:#9db4e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .p1{--c-r:#ff8a4c;--c-g:#3ddc97;--c-b:#56b4e9;--pr1:#56b4e9;--pr2:#ff8a4c;--pr3:#3ddc97;--pr4:#46d7ff;--pr5:#9db4e0}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p1{--c-r:#ff8a4c;--c-g:#3ddc97;--c-b:#56b4e9;--pr1:#56b4e9;--pr2:#ff8a4c;--pr3:#3ddc97;--pr4:#46d7ff;--pr5:#9db4e0}}
 .p1-head{font:600 1rem var(--math);margin:.2rem 0}.p1-head i,.p1 .p1-leg i,.p1-note i{font-style:italic}
 .p1-ctl{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;margin:.4rem 0}
 .p1 button{font:inherit;padding:.3rem .65rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -31,7 +30,7 @@
 .p1 canvas.p1-cv{display:block;width:100%;height:auto;border-radius:8px;background:#0b1220}
 @media (max-width:560px){.p1-read{min-height:5.8em}.p1-rl{min-width:7.5em}}
 .p1-modes{display:flex;gap:.35rem;margin:.2rem 0 .3rem}.p1-modes button{padding:.2rem .6rem;font-size:.85rem}
-.p1 .pr6{color:var(--pr6)}.p1 .c-pr6{stroke:var(--pr6)}.p1 .f-pr6{fill:var(--pr6)}.p1{--pr6:#cc79a7}:root[data-theme="sepia"] .p1{--pr6:#9b4a77}:root[data-theme="dark"] .p1{--pr6:#f0a5d0}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]) .p1{--pr6:#f0a5d0}}
+.p1 .pr6{color:var(--pr6)}.p1 .c-pr6{stroke:var(--pr6)}.p1 .f-pr6{fill:var(--pr6)}.p1{--pr6:#cc79a7}:root[data-theme="dark"] .p1{--pr6:#f0a5d0}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p1{--pr6:#f0a5d0}}
 .p1 svg path.ln,.p1 svg line{shape-rendering:geometricPrecision}.p1 svg .ax{shape-rendering:crispEdges}
 
 /* update17 */
