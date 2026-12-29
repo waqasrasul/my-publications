@@ -341,3 +341,17 @@ article .eqrow.eq-split .eq-line-3 mjx-container.mw-wrapped .mw-row{text-align:l
 /* Equation 54: all three parts are left-aligned continuation rows. */
 article .eqrow.eq-split-54 .eq-line-1 mjx-container[display="true"],
 article .eqrow.eq-split-54 .eq-line-1 mjx-container.mw-wrapped .mw-row{text-align:left!important}
+
+/* Equation numbers stay to the right of their equation and vertically centred at every width (phones included). */
+@media (max-width:640px){
+  .eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.25em;row-gap:0;flex-wrap:nowrap}
+  .eqrow .eqb{grid-column:1;grid-row:1;flex:none;width:100%;min-width:0;max-width:100%}
+  .eqrow .eqn{grid-column:2;grid-row:1;align-self:center;justify-self:end;margin-left:0;text-align:right;line-height:1;font-size:.92em}
+  .eqrow .eqb mjx-container[display="true"]{text-align:center!important}
+}
+
+/* Wrapped numbered displays at any width: rows in the first column, each label beside its own row(s) */
+/* wrapped numbered displays: rows in the first column, each label beside its own row(s) */
+mjx-container.mw-wrapped:has(>mjx-math>.mw-label)>mjx-math{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.3em;align-items:center}
+mjx-container.mw-wrapped .mw-row{grid-column:1}
+mjx-container.mw-wrapped .mw-label{grid-column:2;display:block;width:auto;align-self:center;text-align:right;line-height:1}

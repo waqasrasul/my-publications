@@ -324,7 +324,6 @@
       e.style.transform = '';
       e.removeAttribute('data-number-offset');
     });
-    if (!desktop) return;
 
     var jobs = [];
     document.querySelectorAll('.eqrow').forEach(function (row) {
@@ -344,7 +343,17 @@
       groups.forEach(function (g) { if (g.label) jobs.push([g.label, g.cells, null]); });
     });
     document.querySelectorAll('mjx-container[display="true"]').forEach(function (c) {
-      if (c.classList.contains('mw-wrapped')) return;
+      if (c.classList.contains('mw-wrapped')) {
+        /* wrapped numbered display: each label sits beside the row(s) that precede it; centre it on all of them */
+        var wm = child(c, 'MJX-MATH'), pending = [];
+        if (wm) kids(wm).forEach(function (ch) {
+          if (ch.classList.contains('mw-label')) {
+            if (pending.length) jobs.push([ch.querySelector('mjx-mtext') || ch, pending, null]);
+            pending = [];
+          } else pending.push(ch);
+        });
+        return;
+      }
       var math = child(c, 'MJX-MATH');
       if (!math) return;
       kids(math).forEach(function (mt) {
@@ -427,7 +436,7 @@
       u[0].style.transform = 'translateY(' + u[1].toFixed(2) + 'px)';
       u[0].setAttribute('data-number-offset', '1');
     });
-    hUpdates.forEach(function (u) {
+    if (desktop) hUpdates.forEach(function (u) {
       u[0].style.transform = 'translateX(' + u[1].toFixed(2) + 'px)';
       u[0].setAttribute('data-number-offset', '1');
     });

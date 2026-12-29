@@ -154,7 +154,7 @@
   }
 
   function make(root, S) {
-    var D = S.compute ? S.compute() : null, p = S.def == null ? 1 : S.def, mode = 0, view = 0, vb = [], playing = false, raf = 0, last = 0, W, geo, gax, g, svgEl;
+    var D = S.compute ? S.compute() : null, p = S.def == null ? 1 : S.def, mode = 0, view = 0, vb = [], playing = false, raf = 0, last = 0, W, geo, gax, g, svgEl, p0 = 0, t0play = 0;
     root.innerHTML = ''; root.classList.add('p1');
     if (S.heading) h('p', 'p1-head', mtHTML(S.heading), root);
     var ctl = h('div', 'p1-ctl', null, root), play = h('button', null, 'Play \u25b6', ctl), rs = h('input', null, null, ctl), rst = h('button', null, 'Reset', ctl), lab = h('span', 'p1-rl', '', ctl), mb = [];
@@ -217,8 +217,8 @@
       mb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode ? 'true' : 'false'); }); vb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === view ? 'true' : 'false'); });
     }
     function stop() { var was = playing; playing = false; cancelAnimationFrame(raf); play.textContent = 'Play \u25b6'; if (was && geo) draw(); }
-    function tick(ts) { if (!playing) return; var dt = Math.max(0, Math.min(60, ts - last)); last = ts; p += dt / (S.dur || 7000); if (p >= 1) { p = 1; stop(); return; } draw(); raf = requestAnimationFrame(tick); }
-    function start() { if (p >= 1) p = 0; playing = true; play.textContent = 'Pause \u275a\u275a'; last = performance.now(); raf = requestAnimationFrame(tick); }
+    function tick(ts) { if (!playing) return; var dt = Math.max(0, Math.min(60, ts - last)); last = ts; if (S.durOf) p = p0 + (ts - t0play) / S.durOf(); else p += dt / (S.dur || 7000); if (p >= 1) { p = 1; stop(); return; } draw(); raf = requestAnimationFrame(tick); }
+    function start() { if (p >= 1) p = 0; p0 = p; t0play = performance.now(); playing = true; play.textContent = 'Pause \u275a\u275a'; last = performance.now(); raf = requestAnimationFrame(tick); }
     play.addEventListener('click', function () { playing ? stop() : start(); });
     rs.addEventListener('input', function () { stop(); p = rs.value / 1000; draw(); });
     rst.addEventListener('click', function () { stop(); p = S.def == null ? 1 : S.def; mode = 0; view = 0; draw(); });
@@ -300,7 +300,7 @@
       },
       label: function (p) { return 'Rs\u2032 = ' + sci(o.xr[0] + (o.xr[1] - o.xr[0]) * p, 3); },
       nameOf: function (c) { var i = CLS.indexOf(c.replace('c-', '')); return CNAME[i] || c; },
-      alts: ['Offset from stationary'],
+      alts: [], /* Figures 1-3: keep the Standard view button only */
       vcfg: function (v, p, D) { var a = []; D.L.forEach(function (ln, li) { if (li) ln.forEach(function (q) { var d = Math.abs(q.y - (1 + Ta + q.x / tau)); if (isFinite(d)) a.push(d); }); }); a.sort(function (x, y) { return x - y; }); var h = a.length ? a[Math.floor(a.length * .9)] * 1.3 : 1; h = niceMax(Math.max(h, 1e-6)); return { yr: [-h, h], ys: o.ys, yl: '(*Ra*\u2032 \u2212 *Ra*\u2032_{stat})' + (o.ys ? ' (\u00d710' + sup(Math.round(Math.log10(o.ys))) + ')' : '') }; },
       paint: function (g, geo, p, D, mode, view) {
         var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, X = geo.X, ends = [], Y0 = geo.Y, YY = function (x, y) { return view ? Y0(y - (1 + Ta + x / tau)) : Y0(y); };
@@ -427,14 +427,33 @@
     if (o.prs) prs = o.prs.slice(); else { prs = [p1, p2, p3, Pc, Pc + gap, Pc + 2 * gap].map(function (v) { return +v.toPrecision(3); }); prs[3] = Pc; }
     var cu = prs.map(function (Pr) { var pts = KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }); return { Pr: Pr, pts: pts, mn: omin(Pr) }; }); cu.forEach(function (c, i) { c.id = i; }); var ALL = cu.slice(), sel = ALL.map(function (c, i) { return i === 0 || i === ALL.length - 1; }), np;
     function applySel() { cu = ALL.filter(function (c, i) { return sel[i]; }); np = cu.length; } applySel();
+    /* Play morphs the newest curve smoothly from one listed Pr to the next: np-1 segments, each SEG_MS long,
+       with ease-in-out timing; the curve at an intermediate Pr is recomputed from the analytic oscillatory root. */
+    var SEG_MS = 1250, icache = {};
+    function nseg() { return Math.max(1, np - 1); }
+    function segAt(p) {
+      if (np < 2) return { a: 0, b: 0, f: 0, e: 0 };
+      var u = p * nseg(), a = Math.min(nseg() - 1, Math.floor(u)), f = p >= 1 ? 1 : u - a;
+      return { a: a, b: a + 1, f: f, e: ease(f) };
+    }
+    function prAt(sg) { var A = cu[sg.a].Pr, B = cu[sg.b].Pr; return sg.f <= 0 ? A : sg.f >= 1 ? B : A + (B - A) * sg.e; }
+    function curveAt(Pr, key) { if (icache[key]) return icache[key]; var c = { Pr: Pr, pts: KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }), mn: omin(Pr) }; icache[key] = c; return c; }
+    function stateAt(p) {
+      var sg = segAt(p), Pr = prAt(sg), atKey = sg.f <= 0 || sg.f >= 1;
+      var c = atKey ? cu[sg.f >= 1 ? sg.b : sg.a] : curveAt(Pr, sg.a + ':' + sg.e.toFixed(5) + ':' + cu[sg.a].Pr + ':' + cu[sg.b].Pr);
+      /* full curves already passed: every curve before segment start; at a keyframe the keyframe curve itself is full */
+      var full = sg.f >= 1 ? sg.b : sg.f <= 0 ? sg.a : sg.a - 1;
+      return { sg: sg, Pr: Pr, c: c, full: full, moving: sg.f > 0 && sg.f < 1 ? sg.b : -1 };
+    }
+    function fmtPr(Pr, exact) { return exact ? String(Pr) : Pr.toFixed(3); }
     function topOf(c) { var v = c.mn ? c.mn.Ra : Rc; return o.prs ? v * 2.2 : Math.min(v * 2.1, Math.max(v * 1.4, Rc * 1.7)); }
     make(root, {
-      heading: o.heading, title: o.title, xr: o.xr, yr: [0, o.prs ? 5e4 : Rc * 2], dyn: function (p) { var u = p * np, cur = Math.min(np - 1, Math.floor(u)), fr = p >= 1 ? 1 : u - cur, m = o.prs ? 0 : Rc * 1.7; cu.forEach(function (c, i) { if (i < cur) m = Math.max(m, topOf(c)); }); var t = topOf(cu[cur]); m = Math.max(m, m + (t - m) * ease(fr)); return [0, niceMax(m)]; }, dynUnit: true, xl: '*k*_{H}', yl: '*Ra*', sliderLabel: 'Prandtl number', dur: 11000,
+      heading: o.heading, title: o.title, xr: o.xr, yr: [0, o.prs ? 5e4 : Rc * 2], dyn: function (p) { var stt = stateAt(p), m = o.prs ? 0 : Rc * 1.7; for (var i = 0; i <= stt.full; i++) m = Math.max(m, topOf(cu[i])); m = Math.max(m, topOf(stt.c)); return [0, niceMax(m)]; }, dynUnit: true, xl: '*k*_{H}', yl: '*Ra*', sliderLabel: 'Prandtl number', durOf: function () { return SEG_MS * nseg(); }, def: 0,
       legendOff: leg([{ c: 'k', t: 'stationary' }].concat(cu.map(function (c, i) { return { c: 'pr' + (i + 1), t: '<i>Pr</i> = ' + c.Pr + (c.Pr === Pc ? ' (crit.)' : '') }; }))),
       note: o.note + ' ' + (o.prs ? 'The <i>Pr</i> values differ from the manuscript\u2019s: they are doubled each time (0.1 to 3.2), because for these values of <i>Ta</i> and <i>Rs</i> there is no critical <i>Pr</i> at which the oscillatory and stationary minima meet. The oscillatory minimum rises with <i>Pr</i> but levels off near Ra ≈ 1.6×10<sup>4</sup>, well below the stationary minimum (Ra ≈ 1.05×10<sup>5</sup>), so the curves converge to a limit rather than onto the stationary curve. ' : 'The <i>Pr</i> values differ from the manuscript\u2019s: the critical value (' + Pc + ') is kept, three smaller values are chosen so that the oscillatory minima are equally spaced between the lowest and the stationary minimum, and two larger values mirror the step in <i>Pr</i> below the critical value. ') + 'The vertical axis rescales as each curve is drawn.',
       nameOf: function (c) { var k = c.replace('c-pr', ''); return c === 'c-k' ? 'stationary' : 'Pr = ' + (ALL[+k - 1] ? ALL[+k - 1].Pr : ''); },
       chips: { label: 'Show:', items: function () { return ALL.map(function (c, i) { return { t: '<i>Pr</i> = ' + c.Pr, cls: 'pr' + (i + 1), on: sel[i] }; }); }, toggle: function (i) { var n = sel.filter(Boolean).length; if (sel[i] && n === 1) return false; sel[i] = !sel[i]; applySel(); return true; }, all: function (v) { sel = ALL.map(function () { return v; }); if (!v) sel[0] = true; applySel(); } },
-      label: function (p) { var u = p * np, i = Math.min(np - 1, Math.floor(u)); return 'Pr = ' + cu[i].Pr; },
+      label: function (p) { var stt = stateAt(p); return 'Pr = ' + fmtPr(stt.Pr, stt.moving < 0); },
       alts: ['Normalised to stationary'],
       vcfg: function (v, p, D) { return { yr: [0, 3], ys: 1, yl: '*Ra* / *Ra*_{stat,min}' }; },
       paint: function (g, geo, p, D, mode, view) {
@@ -442,15 +461,16 @@
         if (view) { var yb = Y(smin.Ra); el('rect', { x: geo.m.l, y: yb, width: geo.W - geo.m.l - geo.m.r, height: Math.max(0, geo.H - geo.m.b - yb), 'class': 'shade' }, g); el('line', { x1: geo.m.l, x2: geo.W - geo.m.r, y1: yb, y2: yb, 'class': 'base' }, g); items.push({ x: geo.m.l + 8, y: yb + 16, t: 'below the stationary minimum', c: 'k', a: 'start' }); }
         var stp0 = el('path', { d: pathOf(st, geo.X, Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g);
         var ks = Math.min(o.xr[1] * .93, smin.k * 1.45), sy = Y(stat(ks * ks, Rs, Ta, tau)); if (inY(sy)) items.push({ x: geo.X(ks) + 7, y: sy - 8, t: 'stationary', c: 'k', a: 'start' });
-        var u = p * np, cur = Math.min(np - 1, Math.floor(u)), frac = p >= 1 ? 1 : u - cur;
+        var stt = stateAt(p);
         cu.forEach(function (c, i) {
-          if (i > cur) return; var upto = i < cur ? 1e9 : Math.floor(frac * n), d = pathOf(c.pts, geo.X, Y, upto); if (d) el('path', { d: d, 'class': 'ln c-pr' + (c.id + 1), 'clip-path': geo.clip }, g);
+          if (i > stt.full) return; var d = pathOf(c.pts, geo.X, Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-pr' + (c.id + 1), 'clip-path': geo.clip }, g);
         });
+        if (stt.moving >= 0) { var dm = pathOf(stt.c.pts, geo.X, Y, 1e9); if (dm) el('path', { d: dm, 'class': 'ln c-pr' + (cu[stt.moving].id + 1), 'clip-path': geo.clip }, g); }
         g.appendChild(stp0);
         ann(g, geo, items);
       },
-      readCls: function (p) { var i = Math.min(np - 1, Math.floor(p * np)); return ['pr' + (i + 1), 'pr' + (i + 1), 'k']; },
-      readout: function (p) { var u = p * np, i = Math.min(np - 1, Math.floor(u)), c = cu[i]; return 'Pr = ' + c.Pr + '\noscillatory minimum: ' + (c.mn ? 'Ra = ' + sci(c.mn.Ra, 4) + ' at k_H = ' + c.mn.k.toFixed(2) : 'none in range') + '\nstationary minimum: Ra = ' + sci(smin.Ra, 4) + ' at k_H = ' + smin.k.toFixed(2); }
+      readCls: function (p) { var stt = stateAt(p), i = stt.moving >= 0 ? stt.moving : (stt.sg.f >= 1 ? stt.sg.b : stt.sg.a); return ['pr' + (cu[i].id + 1), 'pr' + (cu[i].id + 1), 'k']; },
+      readout: function (p) { var stt = stateAt(p), c = stt.c; return 'Pr = ' + fmtPr(stt.Pr, stt.moving < 0) + '\noscillatory minimum: ' + (c.mn ? 'Ra = ' + sci(c.mn.Ra, 4) + ' at k_H = ' + c.mn.k.toFixed(2) : 'none in range') + '\nstationary minimum: Ra = ' + sci(smin.Ra, 4) + ' at k_H = ' + smin.k.toFixed(2); }
     });
   }
 

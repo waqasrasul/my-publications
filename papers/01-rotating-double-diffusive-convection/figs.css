@@ -44,9 +44,8 @@
 .p1 .shade{fill:currentColor;opacity:.07;stroke:none;pointer-events:none}.p1 .base{stroke:currentColor;stroke-width:1.6;stroke-dasharray:7 5;opacity:.75;fill:none;pointer-events:none}
 
 /* update19: distinct line styles, tap-to-reveal marker, curve chooser */
-.p1 .ln.c-r:not(.ghost){stroke-dasharray:10 5;stroke-linecap:butt}
-/* Figure 1: draw the unstable zero-growth boundary as a solid orange line in both views */
-.p1[data-p1=f1] .ln.c-r:not(.ghost){stroke-dasharray:none}
+/* Orange stability-boundary lines are solid in every figure of this paper (green dotted lines keep their own rule below) */
+.p1 .ln.c-r:not(.ghost){stroke-dasharray:none;stroke-linecap:butt}
 .p1 .ln.c-g{stroke-dasharray:2 5;stroke-linecap:round}
 .p1 .tipc{fill:none;stroke:currentColor;stroke-width:2.2}
 .p1 svg{touch-action:pan-y}
