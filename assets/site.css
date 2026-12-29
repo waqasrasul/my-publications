@@ -355,3 +355,16 @@ article .eqrow.eq-split-54 .eq-line-1 mjx-container.mw-wrapped .mw-row{text-alig
 mjx-container.mw-wrapped:has(>mjx-math>.mw-label)>mjx-math{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.3em;align-items:center}
 mjx-container.mw-wrapped .mw-row{grid-column:1}
 mjx-container.mw-wrapped .mw-label{grid-column:2;display:block;width:auto;align-self:center;text-align:right;line-height:1}
+
+/* Coefficient equations: "coefficient =" opens the first row inside one expression, so both share a baseline.
+   The block stays centred while its numbers are pinned to the right edge of the column. */
+.eqt.eqt-coef{grid-template-columns:minmax(0,1fr) max-content;column-gap:.3em}
+.eqt.eqt-coef .l{display:none}
+.eqt.eqt-coef .e{grid-column:1;min-width:0}
+.eqt.eqt-coef .e:not(.f){padding-left:1.2em}
+.eqt.eqt-coef .n{grid-column:2}
+@media (min-width:641px){
+  .eqt.eqt-coef{width:100%;margin-left:0;margin-right:0;grid-template-columns:minmax(3em,1fr) minmax(0,max-content) minmax(3em,1fr);column-gap:0}
+  .eqt.eqt-coef .e{grid-column:2}
+  .eqt.eqt-coef .n{grid-column:3}
+}

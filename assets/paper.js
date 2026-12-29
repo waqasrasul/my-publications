@@ -135,7 +135,10 @@
         else if (idx > 0) line = newLine();
         var cells = kids(r).filter(function (x) { return x.tagName === 'MJX-MTD'; });
         cells.forEach(function (cell, ci) {
-          if (ci > 0 && line.tokens.length) line.tokens.push({ gap: true });
+          /* no gap between the two halves of an aligned pair ("lhs" & "= rhs") */
+          var nextOp = kids(cell).filter(function (x) { return x.tagName !== 'MJX-TSTRUT' && !(x.tagName === 'MJX-MI' && !x.children.length); })[0];
+          var paired = ci % 2 === 1 && nextOp && nextOp.tagName === 'MJX-MO' && isBreakOp(nextOp);
+          if (ci > 0 && line.tokens.length && !paired) line.tokens.push({ gap: true });
           var sub = [];
           kids(cell).forEach(function (x) {
             if (displayTable(x)) {
@@ -205,9 +208,11 @@
       function canBreak(ts, i, level) {
         if (i <= 0 || i >= ts.length) return false;
         var prev = ts[i - 1], cur = ts[i];
+        if (keep && tokens.indexOf(cur) <= keep) return false;
         if (prev.gap || cur.gap) return true;
         if (isOpen(prev) || isClose(cur) || isPunct(cur)) return false;
         if (isBreakOp(prev)) return false;
+        if (prev.tagName === 'MJX-MI' && !prev.children.length && isBreakOp(cur)) return false;
         if (level === 3) return true;
         var candidate = isBreakOp(cur) || (prev && (opText(prev) === ',' || opText(prev) === ';'));
         if (!candidate) return false;
@@ -223,6 +228,18 @@
         });
         if (cur.length) out.push(cur);
         return out;
+      }
+      /* Keep a short left-hand side ("r_1 =") on the same line as its relation and the first term. */
+      var keep = 0;
+      for (var ki = 1; ki < tokens.length && ki < 12; ki++) {
+        var kt = tokens[ki];
+        if (kt.gap) break;
+        if (isBreakOp(kt) && '=\u2261\u2248<>\u2264\u2265'.indexOf(opText(kt)) >= 0) {
+          var end = ki + 1;
+          while (end < tokens.length && isBreakOp(tokens[end])) end++;
+          if (end < tokens.length && width(tokens.slice(0, end + 1)) <= avail) keep = end;
+          break;
+        }
       }
       var chunks = [];
       function refine(ts, level) {
@@ -270,6 +287,7 @@
       var cs = getComputedStyle(c);
       var avail = holder ? holder.clientWidth : Math.min(c.clientWidth, availableParent(c));
       avail -= (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      if (holder) { var hs = getComputedStyle(holder); avail -= (parseFloat(hs.paddingLeft) || 0) + (parseFloat(hs.paddingRight) || 0); }
       if (!mobile) { restoreMath(c); return; }
       if (avail < 40) return;
       if (c.__mobileMath) {
@@ -280,7 +298,7 @@
       if (holder) {
         var m = child(c, 'MJX-MATH');
         if (!m) return;
-        var natural = Math.max(c.getBoundingClientRect().width, m.getBoundingClientRect().width, c.scrollWidth, holder.scrollWidth);
+        var natural = Math.max(c.getBoundingClientRect().width, m.getBoundingClientRect().width, c.scrollWidth, holder.scrollWidth - (parseFloat(hs.paddingLeft) || 0) - (parseFloat(hs.paddingRight) || 0));
         if (natural <= avail + 1) return;
       } else if (!needsWrap(c)) return;
       wrapMath(c, avail);
