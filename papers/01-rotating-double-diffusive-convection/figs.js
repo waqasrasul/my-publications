@@ -1,6 +1,6 @@
 /* Paper 01 interactive figures (figs.js).
-   Every curve is computed here from the paper's own equations: the quartic dispersion relation (87)/(188), the stationary onset (92)/(93)/(151)
-   and the oscillatory condition (135)/(136)/(153) (a1^2 - a3 a2 a1 + a3^2 a0 = 0, quadratic in Ra). No data are digitised.
+   Every curve is computed here from the paper's own equations: the quartic dispersion relation (86)/(185), the stationary onset (91)/(92)/(148)
+   and the oscillatory condition (132)/(133)/(150) (a1^2 - a3 a2 a1 + a3^2 a0 = 0, quadratic in Ra). No data are digitised.
    Theme-aware (Light / Kindle / Dark), no grid lines, Play/Pause + scrub + Reset on every figure. Salt-finger viewer: frames from the fluid-research repository (Module 10). */
 (function () {
   'use strict';
@@ -75,7 +75,7 @@
   function quad(F, s) { s = s || 1; var f0 = F(0), f1 = F(s), fm = F(-s); return [(f1 + fm) / 2 - f0, (f1 - fm) / 2, f0, s]; }
   function qroots(q) { var A = q[0], B = q[1], C = q[2], sc = q[3] || 1; if (Math.abs(A) < 1e-13 * (Math.abs(B) + Math.abs(C) + 1e-300)) return Math.abs(B) > 0 ? [-C / B * sc] : []; var D = B * B - 4 * A * C; if (D < 0) return []; var s = Math.sqrt(D), qq = -(B + (B >= 0 ? s : -s)) / 2, r = [qq / A * sc, C / qq * sc]; return r.sort(function (a, b) { return a - b; }); }
 
-  /* (87): coefficients for unscaled Ra, Rs, Ta, wavenumber kH^2 = k2 */
+  /* (86): coefficients for unscaled Ra, Rs, Ta, wavenumber kH^2 = k2 */
   function co87(Ra, Rs, Ta, Pr, tau, k2) {
     var K = k2 + PI2;
     return [(2 * Pr + tau + 1) * K,
@@ -83,8 +83,8 @@
       Math.pow(K, 3) * (Pr * Pr + tau * (Pr * Pr + 2 * Pr)) + k2 * (Rs - Ra) * Pr * Pr + k2 * (Rs - tau * Ra) * Pr + PI2 * (1 + tau) * Pr * Pr * Ta,
       K * (k2 * (Rs - tau * Ra) * Pr * Pr + PI2 * Pr * Pr * tau * Ta + Math.pow(K, 3) * Pr * Pr * tau)];
   }
-  function stat(k2, Rs, Ta, tau) { return (Math.pow(k2 + PI2, 3) + PI2 * Ta) / k2 + Rs / tau; }          /* (92) */
-  function osc(k2, Rs, Ta, Pr, tau) {                                                                      /* smallest valid root of (136): need a1>0 so that sigma^2=a1/a3>0 */
+  function stat(k2, Rs, Ta, tau) { return (Math.pow(k2 + PI2, 3) + PI2 * Ta) / k2 + Rs / tau; }          /* (91) */
+  function osc(k2, Rs, Ta, Pr, tau) {                                                                      /* smallest valid root of (133): need a1>0 so that sigma^2=a1/a3>0 */
     var q = quad(function (Ra) { var a = co87(Ra, Rs, Ta, Pr, tau, k2); return a[2] * a[2] - a[0] * a[1] * a[2] + a[0] * a[0] * a[3]; }, Math.max(1, Math.abs(stat(k2, Rs, Ta, tau)))), r = qroots(q), out = null;
     r.forEach(function (Ra) { var a = co87(Ra, Rs, Ta, Pr, tau, k2); if (a[2] > 0 && a[0] > 0 && out === null) out = Ra; });
     return out;
@@ -375,7 +375,7 @@
     make(root, {
       heading: o.heading, title: o.title, xr: [0, 18], yr: [0, 1e5], ys: 1e4, dyn: function (p, D) { var u = p * NT, i0 = Math.min(NT - 1, Math.floor(u)), f = u - i0, top = 0; ['s', 'o'].forEach(function (k) { var A = D.M[i0][k], B = D.M[i0 + 1][k]; if (A && B) top = Math.max(top, A.Ra + (B.Ra - A.Ra) * f); }); return [0, niceMax(Math.max(2e4, top * 1.5))]; }, xl: '*k*_{H}', yl: '*Ra* (\u00d710\u2074)', sliderLabel: 'Taylor number', dur: 11000,
       legendAt: function () { return LEG; },
-      note: 'Pr = 0.025 and \u03c4 = 0.1, the values of Tables 1 and 2; the curves are (92) (stationary) and the lower valid root of (136) (oscillatory, where <i>a</i>\u2081 > 0). <i>Ta</i> increases continuously from 0, slowly at first and then on a logarithmic scale, and each curve is recomputed from the equations at the current <i>Ta</i>. Thin curves are the Taylor numbers of the original figure already passed.',
+      note: 'Pr = 0.025 and \u03c4 = 0.1, the values of Tables 1 and 2; the curves are (91) (stationary) and the lower valid root of (133) (oscillatory, where <i>a</i>\u2081 > 0). <i>Ta</i> increases continuously from 0, slowly at first and then on a logarithmic scale, and each curve is recomputed from the equations at the current <i>Ta</i>. Thin curves are the Taylor numbers of the original figure already passed.',
       compute: function () { return { M: GT.map(mins), lad: LAD.map(curves) }; },
       label: function (p) { return 'Ta = ' + sci(TaOf(p), 3); },
       alts: [],
@@ -596,11 +596,11 @@
 
   /* ---------------- registry ---------------- */
   var F = {
-    f1: function (r) { boundary(r, { heading: 'Stability boundary without rotation (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs with no rotation', Pr: 7, tau: .1, Ta: 0, cubic: true, xr: [-1, 1], yr: [-5, 5], note: 'Rescaled variables (150), cubic (43) with <i>k</i><sub>H</sub> eliminated. The coloured lines are the stationary line (<i>a</i>₀ = 0) and the oscillatory line <i>a</i>₁<i>a</i>₂ = <i>a</i>₀; each point is coloured from the roots of the cubic at that point.' }); },
-    f2: function (r) { boundary(r, { heading: 'Stability boundary, no rotation (<i>Ta</i>′ = 0, <i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 0', Pr: 7, tau: .1, Ta: 0, xr: [-200, 200], yr: [-300, 300], note: 'Solutions of the stationary line (151) and of the quadratic (153), with the roots of the quartic (188) found numerically at every point (variables rescaled as in (150)).' }); },
-    f3: function (r) { boundary(r, { heading: 'Stability boundary for <i>Ta</i>′ = 10<sup>5</sup> (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 1e5', Pr: 7, tau: .1, Ta: 1e5, xr: [-1e7, 1e7], yr: [-3e7, 3e7], xs: 1e7, ys: 1e7, note: 'As Figure 2 but with rotation; where the two solutions of (153) meet there is a transition in stability.' }); },
+    f1: function (r) { boundary(r, { heading: 'Stability boundary without rotation (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs with no rotation', Pr: 7, tau: .1, Ta: 0, cubic: true, xr: [-1, 1], yr: [-5, 5], note: 'Rescaled variables (147), cubic (43) with <i>k</i><sub>H</sub> eliminated. The coloured lines are the stationary line (<i>a</i>₀ = 0) and the oscillatory line <i>a</i>₁<i>a</i>₂ = <i>a</i>₀; each point is coloured from the roots of the cubic at that point.' }); },
+    f2: function (r) { boundary(r, { heading: 'Stability boundary, no rotation (<i>Ta</i>′ = 0, <i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 0', Pr: 7, tau: .1, Ta: 0, xr: [-200, 200], yr: [-300, 300], note: 'Solutions of the stationary line (148) and of the quadratic (150), with the roots of the quartic (185) found numerically at every point (variables rescaled as in (147)).' }); },
+    f3: function (r) { boundary(r, { heading: 'Stability boundary for <i>Ta</i>′ = 10<sup>5</sup> (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 1e5', Pr: 7, tau: .1, Ta: 1e5, xr: [-1e7, 1e7], yr: [-3e7, 3e7], xs: 1e7, ys: 1e7, note: 'As Figure 2 but with rotation; where the two solutions of (150) meet there is a transition in stability.' }); },
     f4: function (r) { kHsweep(r, { Rs: 0, dashed: true, heading: 'Critical wavenumber curves, <i>Rs</i> = 0, <i>Ta</i> from 0 to 10<sup>6</sup>', title: 'Ra against kH for Rs = 0' }); },
-    f5: function (r) { critical(r, { Rs: 0, yr: [6, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Rac against log Ta, Rs = 0', note: 'Pr = 0.025, τ = 0.1. The Ta axis starts where the oscillatory onset first lies within 30% of the stationary onset (ln Ta ≈ 5.8): just above its first appearance (ln Ta ≈ 4.8) the oscillatory branch is a rapidly varying near-threshold transient and is not drawn. Each curve follows the minimum over <i>k</i><sub>H</sub> of (92) (stationary) or (136) (oscillatory) up to <i>Ta</i> = 10<sup>13</sup>; the original figure is built from Tables 1 and 2. For <i>Ta</i> ≲ 10<sup>2</sup> the oscillatory points are omitted: with σ² > 0 required, (136) has no oscillatory onset near <i>k</i><sub>H</sub> ≈ 2 there (the root that gives Ra ≈ 1.3×10<sup>3</sup> has σ² < 0, so it is not an oscillatory solution, and the only valid solution is an isolated branch at <i>k</i><sub>H</sub> ≈ 41, far above the stationary onset). The first three oscillatory points of the original figure appear to use that σ² < 0 root.' }); },
+    f5: function (r) { critical(r, { Rs: 0, yr: [6, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Rac against log Ta, Rs = 0', note: 'Pr = 0.025, τ = 0.1. The Ta axis starts where the oscillatory onset first lies within 30% of the stationary onset (ln Ta ≈ 5.8): just above its first appearance (ln Ta ≈ 4.8) the oscillatory branch is a rapidly varying near-threshold transient and is not drawn. Each curve follows the minimum over <i>k</i><sub>H</sub> of (91) (stationary) or (133) (oscillatory) up to <i>Ta</i> = 10<sup>13</sup>; the original figure is built from Tables 1 and 2. For <i>Ta</i> ≲ 10<sup>2</sup> the oscillatory points are omitted: with σ² > 0 required, (133) has no oscillatory onset near <i>k</i><sub>H</sub> ≈ 2 there (the root that gives Ra ≈ 1.3×10<sup>3</sup> has σ² < 0, so it is not an oscillatory solution, and the only valid solution is an isolated branch at <i>k</i><sub>H</sub> ≈ 41, far above the stationary onset). The first three oscillatory points of the original figure appear to use that σ² < 0 root.' }); },
     f6: function (r) { critical(r, { Rs: 0, yr: [0, 60], y: 'k', heading: 'Critical wavenumber against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Ta against kHc, Rs = 0', note: 'Same minimisation as Figure 5 (and, as there, the series starts where the oscillatory onset first lies within 30% of the stationary one, avoiding the near-threshold transient), showing the wavenumber at which each minimum occurs. The vertical axis rescales as the series grows, so the largest wavenumbers stay on the chart (no fixed cap); the omitted low-<i>Ta</i> oscillatory points are explained under Figure 5.' }); },
     f7: function (r) { kHsweep(r, { Rs: 1000, heading: 'Critical wavenumber curves, <i>Rs</i> = 1000, <i>Ta</i> from 0 to 10<sup>6</sup>', title: 'Ra against kH for Rs = 1000' }); },
     f8: function (r) { critical(r, { Rs: 2e4, yr: [8, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 2×10<sup>4</sup>', title: 'log Ta against log Rac, Rs = 20000', note: 'Plotted for <i>Rs</i> = 2×10<sup>4</sup>, the value in the original plot’s title (the caption quotes <i>Rs</i> = 2000). The oscillatory onset lies below the stationary one throughout.' }); },
