@@ -101,6 +101,58 @@
   }
 
   /* ---------------- generic figure engine ---------------- */
+  /* One floating tooltip for all interactive figures, outside clipped plot containers. */
+  var floatingTip = null, floatingOwner = null, tipObserver = null;
+  function hideFloatingTip() {
+    if (floatingTip) floatingTip.hidden = true;
+    floatingOwner = null;
+  }
+  function showFloatingTip(owner, txt, x, y) {
+    if (!floatingTip) {
+      floatingTip = document.createElement('div');
+      floatingTip.className = 'p1-floating-tip';
+      floatingTip.setAttribute('role', 'tooltip');
+      document.body.appendChild(floatingTip);
+      window.addEventListener('scroll', hideFloatingTip, true);
+      window.addEventListener('resize', hideFloatingTip);
+      document.addEventListener('pointerdown', function (e) {
+        if (floatingOwner && !floatingOwner.parentNode.contains(e.target)) hideFloatingTip();
+      });
+    }
+    if (tipObserver) tipObserver.disconnect();
+    floatingOwner = owner;
+    floatingTip.textContent = txt;
+    floatingTip.hidden = false;
+    var vv = window.visualViewport;
+    var left = vv ? vv.offsetLeft : 0, top = vv ? vv.offsetTop : 0;
+    var right = left + (vv ? vv.width : document.documentElement.clientWidth);
+    var bottom = top + (vv ? vv.height : document.documentElement.clientHeight);
+    var margin = 8, gap = 12;
+    floatingTip.style.maxWidth = Math.max(0, right - left - 2 * margin) + 'px';
+    var q = floatingTip.getBoundingClientRect();
+    var tx = x + gap, ty = y - q.height - gap;
+    if (tx + q.width > right - margin) tx = x - q.width - gap;
+    if (ty < top + margin) ty = y + gap;
+    tx = Math.max(left + margin, Math.min(tx, right - margin - q.width));
+    ty = Math.max(top + margin, Math.min(ty, bottom - margin - q.height));
+    floatingTip.style.left = tx + 'px';
+    floatingTip.style.top = ty + 'px';
+
+    tipObserver = new MutationObserver(function () {
+      if (!owner.isConnected || !owner.firstChild) {
+        if (floatingOwner === owner) hideFloatingTip();
+      }
+    });
+    tipObserver.observe(owner, { childList: true });
+    var svg = owner.ownerSVGElement;
+    if (svg && !svg.__floatingTipLeave) {
+      svg.__floatingTipLeave = true;
+      svg.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'mouse' && floatingOwner && floatingOwner.ownerSVGElement === svg) hideFloatingTip();
+      });
+    }
+  }
+
   function make(root, S) {
     var D = S.compute ? S.compute() : null, p = S.def == null ? 1 : S.def, mode = 0, view = 0, vb = [], playing = false, raf = 0, last = 0, W, geo, gax, g, svgEl;
     root.innerHTML = ''; root.classList.add('p1');
@@ -130,20 +182,19 @@
       if (!gtip || !geo.X) return; if (playing) stop();
       var r = svgEl.getBoundingClientRect(), sc = geo.W / r.width, px = (ev.clientX - r.left) * sc, py = (ev.clientY - r.top) * sc, m = geo.m, best = null;
       gtip.textContent = '';
-      if (px < m.l - 4 || px > geo.W - m.r + 4 || py < m.t - 4 || py > geo.H - m.b + 4) return;
+      if (px < m.l - 4 || px > geo.W - m.r + 4 || py < m.t - 4 || py > geo.H - m.b + 4) { hideFloatingTip(); return; }
       g.querySelectorAll('path.ln').forEach(function (pa) {
         if (/ghost/.test(pa.getAttribute('class'))) return; var len; try { len = pa.getTotalLength(); } catch (e) { return; } if (!(len > 0) || !isFinite(len)) return;
         var stp = Math.max(2, len / 900), cls = (pa.getAttribute('class').match(/c-\w+/) || ['c-k'])[0];
         for (var l = 0; l <= len; l += stp) { var q; try { q = pa.getPointAtLength(l); } catch (e) { return; } if (q.x < m.l || q.x > geo.W - m.r || q.y < m.t || q.y > geo.H - m.b) continue; var d = Math.hypot(q.x - px, q.y - py); if (d < 26 && (!best || d < best.d)) best = { d: d, x: q.x, y: q.y, cls: cls }; }
       });
-      if (!best) return;
+      if (!best) { hideFloatingTip(); return; }
       var xr = geo.xr, yr = geo.yr, x0 = geo.X(xr[0]), x1 = geo.X(xr[1]), y0 = geo.Y(yr[0]), y1 = geo.Y(yr[1]);
       var xv = xr[0] + (best.x - x0) / (x1 - x0) * (xr[1] - xr[0]), yv = yr[0] + (best.y - y0) / (y1 - y0) * (yr[1] - yr[0]);
       function f(v) { var a = Math.abs(v); return a !== 0 && (a >= 1e5 || a < 1e-3) ? v.toExponential(3) : String(+v.toPrecision(4)); }
-      var name = (S.nameOf || defName)(best.cls), ytxt = geo.yfmt ? geo.yfmt(yv) : f(yv), txt = name + ': x = ' + f(xv) + ', y = ' + ytxt;
+      var ytxt = geo.yfmt ? geo.yfmt(yv) : f(yv), txt = 'x = ' + f(xv) + ', y = ' + ytxt;
       el('circle', { cx: best.x, cy: best.y, r: 6, 'class': 'tipc' }, gtip);
-      var w = txt.length * 6.3, tx = best.x + 10, ty = best.y - 12; if (tx + w > geo.W - m.r) tx = Math.max(m.l + 2, best.x - 10 - w); if (ty < m.t + 12) ty = best.y + 20;
-      var t = el('text', { x: tx, y: ty, 'class': 'dl f-' + best.cls.replace('c-', '') }, gtip); t.textContent = txt;
+      showFloatingTip(gtip, txt, ev.clientX, ev.clientY);
     }
     /* readout lines are coloured to match the curves they describe (update22) */
     function setRead(txt, pp) {

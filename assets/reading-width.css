@@ -1,0 +1,7 @@
+/* Single reading-width setting shared by every publication, the reader, and briefings. */
+:root{--reading-width:120rem}
+body.reading-page,.wrap.reading-page,.container.reading-page{
+  width:100%;
+  max-width:min(var(--reading-width),100%);
+  box-sizing:border-box;
+}
