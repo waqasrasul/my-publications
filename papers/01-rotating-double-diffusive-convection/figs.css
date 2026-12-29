@@ -57,3 +57,17 @@
 
 .p1-floating-tip{position:fixed;z-index:10000;box-sizing:border-box;padding:5px 8px;border:1px solid var(--line,#d6d3d1);border-radius:5px;background:var(--surface,#fff);color:var(--ink,#1c1917);font:600 12px/1.4 system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.16)}
 .p1-floating-tip[hidden]{display:none}
+
+/* Revised figures (all except Figure 9): solid lines, a fixed legend, and text in its own theme colour */
+.p1.p1v svg path,.p1.p1v svg line,.p1.p1v .ln,.p1.p1v .ghost.gh-s,.p1.p1v .base{stroke-dasharray:none}
+.p1.p1v .ln{stroke-linecap:round}
+/* Figure 4 keeps its dashed earlier-Ta stationary curves; its oscillatory curves and the live stationary curve stay solid */
+.p1.p1v[data-p1=f4] svg path.ghost.gh-s{stroke-dasharray:6 4}
+.p1.p1v .p1-leg,.p1.p1v .p1-leg .li,.p1.p1v .p1-leg em,.p1.p1v .p1-leg i{color:var(--ink)}
+.p1.p1v .p1-leg{gap:.35rem 1rem;margin:.45rem 0}
+.p1.p1v .p1-leg .sw{width:1.4rem;border-top-width:3px}
+.p1.p1v .p1-leg .sw.dash{border-top-style:dashed;border-top-width:2px}
+.p1.p1v .p1-read{color:var(--ink)}
+.p1.p1v .p1-read .rsw{display:inline-block;width:.9em;height:0;border-top:3px solid currentColor;vertical-align:middle;margin-right:.45em}
+.p1.p1v .p1-leg .brk{flex-basis:100%;height:0}
+.p1.p1v[data-p1=f10]{--pr5:var(--pr6)}

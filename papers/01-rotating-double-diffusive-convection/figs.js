@@ -156,6 +156,8 @@
   function make(root, S) {
     var D = S.compute ? S.compute() : null, p = S.def == null ? 1 : S.def, mode = 0, view = 0, vb = [], playing = false, raf = 0, last = 0, W, geo, gax, g, svgEl, p0 = 0, t0play = 0;
     root.innerHTML = ''; root.classList.add('p1');
+    var modern = !S.legacy, axKey = '', legKey = ''; /* S.legacy keeps Figure 9 exactly as it was */
+    if (modern) root.classList.add('p1v');
     if (S.heading) h('p', 'p1-head', mtHTML(S.heading), root);
     var ctl = h('div', 'p1-ctl', null, root), play = h('button', null, 'Play \u25b6', ctl), rs = h('input', null, null, ctl), rst = h('button', null, 'Reset', ctl), lab = h('span', 'p1-rl', '', ctl), mb = [];
     play.type = rst.type = 'button'; rs.type = 'range'; rs.min = 0; rs.max = 1000; rs.value = 1000; rs.setAttribute('aria-label', S.sliderLabel || 'sweep parameter');
@@ -168,11 +170,19 @@
       var ba = h('button', null, 'All', cw); ba.type = 'button'; ba.addEventListener('click', function () { S.chips.all(true); cb.forEach(function (x) { x.setAttribute('aria-pressed', 'true'); }); draw(); });
     }
     if (S.legend) h('div', 'p1-leg c', S.legend, root);
+    var legEl = null;
+    if (modern && S.legendAt) { legEl = h('div', 'p1-leg c', null, root); legEl.setAttribute('role', 'list'); legEl.setAttribute('aria-label', 'legend'); }
+    /* fixed set of legend entries for the whole sweep; only the swatch colour may follow its line */
+    function setLegend() {
+      if (!legEl) return; var items = S.legendAt(p, D), key = items.map(function (i) { return i.t; }).join('|');
+      if (key !== legKey) { legKey = key; legEl.innerHTML = ''; items.forEach(function (i) { if (i.brk) h('div', 'brk', null, legEl).setAttribute('aria-hidden', 'true'); var s = h('span', 'li', null, legEl); s.setAttribute('role', 'listitem'); h('b', 'sw', null, s).setAttribute('aria-hidden', 'true'); h('em', null, i.t, s); }); }
+      items.forEach(function (i, n) { var b = legEl.querySelectorAll('.sw')[n], c = 'sw ' + i.c + (i.dash ? ' dash' : ''); if (b.className !== c) b.className = c; });
+    }
     var host = h('div', null, null, root), read = h('div', 'p1-read', '', root);
     if (S.note) h('p', 'p1-note', S.note, root);
     function build() {
       W = Math.max(290, Math.min(660, root.clientWidth || 600)); var narrow = W < 470, Hh = Math.round(W * (S.aspect || (narrow ? .78 : .62))), m = narrow ? { l: 46, r: 10, t: 10, b: 38 } : { l: 52, r: 14, t: 12, b: 42 };
-      host.innerHTML = ''; svgEl = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': S.title || S.heading }, host);
+      axKey = ''; host.innerHTML = ''; svgEl = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'aria-label': S.title || S.heading }, host);
       geo = { W: W, H: Hh, m: m, narrow: narrow, clip: clipRect(svgEl, m, W, Hh) }; gax = el('g', {}, svgEl); g = el('g', {}, svgEl); gtip = el('g', { 'class': 'tip' }, svgEl); svgEl.addEventListener('pointerdown', tipAt); svgEl.addEventListener('pointermove', function (e) { if (e.buttons || e.pointerType === 'mouse') tipAt(e); }); reserve(); draw();
     }
     var gtip = null;
@@ -199,25 +209,30 @@
     /* readout lines are coloured to match the curves they describe (update22) */
     function setRead(txt, pp) {
       var cl = S.readCls ? S.readCls(pp, D) : null; if (!cl) { read.textContent = txt; return; }
+      if (modern) { /* text keeps its own theme colour; only a swatch carries the line colour */
+        var html = txt.split('\n').map(function (l, i) { var e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return cl[i] ? '<b class="rsw ' + cl[i] + '" aria-hidden="true"></b>' + e : e; }).join('\n');
+        if (read.__h !== html) { read.__h = html; read.innerHTML = html; } return;
+      }
       read.innerHTML = txt.split('\n').map(function (l, i) { var e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return cl[i] ? '<span class="' + cl[i] + '">' + e + '</span>' : e; }).join('\n');
     }
     function reserve() {
       /* reserve the height of the longest readout over the whole sweep so nothing below the chart moves during playback */
       if (!S.readout) return; var keep = read.textContent, mx = 0; read.style.minHeight = '0';
       for (var i = 0; i <= 40; i++) { read.textContent = S.readout(i / 40, D); mx = Math.max(mx, read.offsetHeight); }
-      read.textContent = keep; read.style.minHeight = mx + 'px';
+      read.textContent = keep; read.__h = null; read.style.minHeight = (modern ? mx + 2 : mx) + 'px';
     }
     function draw() {
       p = Math.max(0, Math.min(1, p || 0));
-      while (gax.firstChild) gax.removeChild(gax.firstChild); while (g.firstChild) g.removeChild(g.firstChild);
+      if (!modern) while (gax.firstChild) gax.removeChild(gax.firstChild); while (g.firstChild) g.removeChild(g.firstChild);
       var vc = view && S.vcfg ? S.vcfg(view, p, D) : {}, xr = vc.xr || S.xr, yr = vc.yr || (S.dyn ? S.dyn(p, D) : S.yr), ys = vc.yr ? vc.ys : S.ys, yl = vc.yl || S.yl;
       if (!vc.yr && S.dyn && S.dynUnit) { var e = Math.floor(Math.log10(yr[1])); ys = Math.pow(10, e); yl = S.yl + (e ? ' (\u00d710' + sup(e) + ')' : ''); }
-      var a = axes(gax, W, geo.H, geo.m, xr, yr, vc.xt || S.xt || nice(xr[0], xr[1], 6), (vc.yt || S.yt || nice(yr[0], yr[1], 6)).filter(function (v) { return v >= yr[0] - 1e-9 && v <= yr[1] + 1e-9; }), { xl: vc.xl || S.xl, yl: yl, xs: vc.xs !== undefined ? vc.xs : S.xs, ys: ys, yfmt: vc.yr ? vc.yfmt : S.yfmt }); geo.X = a.X; geo.Y = a.Y; geo.yr = yr; geo.xr = xr; geo.yfmt = vc.yr ? vc.yfmt : S.yfmt; if (gtip) gtip.textContent = '';
-      geo.playing = playing; S.paint(g, geo, p, D, mode, view); rs.value = Math.round(p * 1000); lab.textContent = S.label(p, D); setRead(S.readout ? S.readout(p, D) : '', p);
+      var a, nk = modern ? [xr, yr, ys, yl, vc.xl, vc.xs].join('|') : '';
+      if (modern && nk === axKey) a = gax.__a; else { if (modern) while (gax.firstChild) gax.removeChild(gax.firstChild); a = axes(gax, W, geo.H, geo.m, xr, yr, vc.xt || S.xt || nice(xr[0], xr[1], 6), (vc.yt || S.yt || nice(yr[0], yr[1], 6)).filter(function (v) { return v >= yr[0] - 1e-9 && v <= yr[1] + 1e-9; }), { xl: vc.xl || S.xl, yl: yl, xs: vc.xs !== undefined ? vc.xs : S.xs, ys: ys, yfmt: vc.yr ? vc.yfmt : S.yfmt }); axKey = nk; gax.__a = a; } geo.X = a.X; geo.Y = a.Y; geo.yr = yr; geo.xr = xr; geo.yfmt = vc.yr ? vc.yfmt : S.yfmt; if (gtip) gtip.textContent = '';
+      geo.playing = playing; S.paint(g, geo, p, D, mode, view); rs.value = Math.round(p * 1000); lab.textContent = S.label(p, D); setRead(S.readout ? S.readout(p, D) : '', p); setLegend();
       mb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode ? 'true' : 'false'); }); vb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === view ? 'true' : 'false'); });
     }
     function stop() { var was = playing; playing = false; cancelAnimationFrame(raf); play.textContent = 'Play \u25b6'; if (was && geo) draw(); }
-    function tick(ts) { if (!playing) return; var dt = Math.max(0, Math.min(60, ts - last)); last = ts; if (S.durOf) p = p0 + (ts - t0play) / S.durOf(); else p += dt / (S.dur || 7000); if (p >= 1) { p = 1; stop(); return; } draw(); raf = requestAnimationFrame(tick); }
+    function tick(ts) { if (!playing) return; var dt = Math.max(0, Math.min(60, ts - last)); last = ts; if (S.durOf) p = p0 + (ts - t0play) / S.durOf(); else if (modern) p = Math.max(p0, p0 + (ts - t0play) / (S.dur || 7000)); else p += dt / (S.dur || 7000); if (p >= 1) { p = 1; stop(); return; } draw(); raf = requestAnimationFrame(tick); }
     function start() { if (p >= 1) p = 0; p0 = p; t0play = performance.now(); playing = true; play.textContent = 'Pause \u275a\u275a'; last = performance.now(); raf = requestAnimationFrame(tick); }
     play.addEventListener('click', function () { playing ? stop() : start(); });
     rs.addEventListener('input', function () { stop(); p = rs.value / 1000; draw(); });
@@ -275,10 +290,17 @@
       for (var k = 0; k < nl - 1; k++) out.push(rr.length > k ? rr[k] : null);
       return out;
     }
-    function pointAt(k, Rs) { var Ra = linesAt(Rs)[k]; if (Ra == null) return null; var rts = polyRoots(polyAt(Ra, Rs)); return { x: Rs, y: Ra, c: classify(rts), mr: maxRe(rts) }; }
+    var LN = o.cubic ? ['stationary line', 'oscillatory line'] : ['stationary line', 'oscillatory line 1', 'oscillatory line 2'];
+    var memo = {}, memoX = null;
+    function pointAt(k, Rs) { if (Rs !== memoX) { memoX = Rs; memo = {}; } if (k in memo) return memo[k]; var Ra = linesAt(Rs)[k]; if (Ra == null) return (memo[k] = null); var rts = polyRoots(polyAt(Ra, Rs)); return (memo[k] = { x: Rs, y: Ra, c: classify(rts), mr: maxRe(rts) }); }
     make(root, {
       heading: o.heading, title: o.title, xr: o.xr, yr: o.yr, xs: o.xs, ys: o.ys, xl: '*Rs*\u2032' + (o.xs ? ' (\u00d710' + sup(Math.round(Math.log10(o.xs))) + ')' : ''), yl: '*Ra*\u2032' + (o.ys ? ' (\u00d710' + sup(Math.round(Math.log10(o.ys))) + ')' : ''), sliderLabel: 'Rs prime', dur: 7500,
-      legendOff: leg([{ c: 'k', t: CNAME[0] }, { c: 'r', t: CNAME[1] }].concat(o.cubic ? [] : [{ c: 'g', t: CNAME[2] }]).concat([{ c: 'b', t: CNAME[3] }])),
+      legendAt: function (p, D) {
+        /* one entry for every line (swatch follows that line's colour at the sweep position), then one fixed entry for every colour class that occurs in the plot */
+        var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, out = [];
+        for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); if (pt) D.last[k] = pt.c; out.push({ c: CLS[D.last[k]], t: LN[k] }); }
+        return out.concat(D.key);
+      },
       note: o.note,
       compute: function () {
         var N = 400, L = [], k, i, Rs;
@@ -296,7 +318,10 @@
           }
           L.push(arr);
         }
-        return { L: L };
+        var seen = {}; L.forEach(function (ln) { ln.forEach(function (q) { if (q.y >= o.yr[0] && q.y <= o.yr[1]) seen[q.c] = 1; }); });
+        seen[0] = 1; /* the white (dark theme) / black (light themes) line always has an entry */
+        var key = [0, 1, 2, 3].filter(function (c) { return seen[c]; }).map(function (c) { return { c: CLS[c], t: CNAME[c], brk: !c }; });
+        return { L: L, key: key, last: L.map(function (ln) { return ln.length ? ln[0].c : 0; }) };
       },
       label: function (p) { return 'Rs\u2032 = ' + sci(o.xr[0] + (o.xr[1] - o.xr[0]) * p, 3); },
       nameOf: function (c) { var i = CLS.indexOf(c.replace('c-', '')); return CNAME[i] || c; },
@@ -309,6 +334,7 @@
           for (var i = 1; i < line.length; i++) { var a = line[i - 1], b = line[i]; if (Math.abs(b.x - a.x) > (o.xr[1] - o.xr[0]) / 150 && !(b.x > a.x)) continue; if (b.x - a.x > (o.xr[1] - o.xr[0]) / 40) continue; if (a.x > xc) break; var bx = b.x, by = b.y; if (bx > xc) { var t = (xc - a.x) / (bx - a.x || 1); bx = xc; by = a.y + t * (b.y - a.y); } var c = b.c; var sa = X(a.x).toFixed(2) + ' ' + YY(a.x, a.y).toFixed(2), sb = X(bx).toFixed(2) + ' ' + YY(bx, by).toFixed(2); (segs[c] = segs[c] || []).push((ends[c] === sa ? '' : 'M' + sa) + 'L' + sb); ends[c] = sb; }
         });
         [3, 2, 0, 1].forEach(function (cl) { if (segs[cl]) el('path', { d: segs[cl].join(''), 'class': 'ln c-' + CLS[cl], 'clip-path': geo.clip }, g); });
+        return;
         for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); if (!pt) continue; var cx = Math.max(geo.m.l + 5, Math.min(geo.W - geo.m.r - 5, X(pt.x))), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, YY(pt.x, pt.y))); if (!isFinite(cy)) continue; }
         var NM = ['zero growth rate, other roots stable', 'zero growth rate, unstable root present', 'complex roots, non-zero growth rate', 'all roots real'], pool = [[], [], [], []], items = [];
         D.L.forEach(function (ln) { for (var i = 1; i < ln.length; i++) { var b = ln[i]; if (b.x <= xc && !b.j) { var yy = YY(b.x, b.y); if (yy > geo.m.t + 4 && yy < geo.H - geo.m.b - 4) pool[b.c].push(b); } } });
@@ -316,58 +342,53 @@
         if (view) items.push({ x: geo.m.l + 8, y: Y0(0) - 6, t: 'stationary line (baseline)', c: 'k', a: 'start' });
         ann(g, geo, items);
       },
-      readCls: function (p) { var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, out = []; for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); out.push(pt ? CLS[pt.c] : 'k'); } return out; },
       readout: function (p) { var xc = o.xr[0] + (o.xr[1] - o.xr[0]) * p, names = o.cubic ? ['stationary line', 'oscillatory line'] : ['stationary line', 'oscillatory line 1', 'oscillatory line 2']; var out = []; for (var k = 0; k < nl; k++) { var pt = pointAt(k, xc); out.push(pt ? names[k] + ': Ra\u2032 = ' + sci(pt.y, 4) + ' \u2192 ' + CNAME[pt.c] : names[k] + ': no real solution'); } return out.join('\n'); }
     });
   }
 
   /* ---------------- Figures 4 and 7: Ra against kH, stationary and oscillatory, as Ta increases (continuous in log Ta) ---------------- */
   function kHsweep(root, o) {
-    var Pr = 0.025, tau = 0.1, Rs = o.Rs, LAD = [10, 1e2, 5e2, 1e3, 2e3, 5e3, 1e4, 3e4, 1e5, 3e5, 1e6], KK = [], NT = 220, k;
-    for (k = 0.25; k <= 18.0001; k += 0.06) KK.push(k);
-    function curves(Ta) { var s = [], c = []; KK.forEach(function (kh) { s.push(stat(kh * kh, Rs, Ta, tau)); var v = osc(kh * kh, Rs, Ta, Pr, tau); c.push(v == null ? null : v); }); return { s: s, o: c }; }
+    var Pr = 0.025, tau = 0.1, Rs = o.Rs, LAD = [10, 1e2, 5e2, 1e3, 2e3, 5e3, 1e4, 3e4, 1e5, 3e5, 1e6], KK = [], NT = 320, k, i;
+    /* dense k_H grid, finest at small k_H where the curves bend most sharply */
+    for (i = 0; i <= 160; i++) KK.push(0.1 * Math.pow(40, i / 160));
+    for (i = 1; i <= 280; i++) KK.push(4 + 14 * i / 280);
+    function O(kh, Ta) { return osc(kh * kh, Rs, Ta, Pr, tau); }
+    function edge(a, b, Ta) { for (var n = 0; n < 18; n++) { var m = (a + b) / 2; if (O(m, Ta) == null) b = m; else a = m; } return [a, O(a, Ta)]; }
+    function curves(Ta) {
+      var s = [], c = [], prev = null;
+      for (var n = 0; n < KK.length; n++) {
+        var kh = KK[n], v = O(kh, Ta); s.push([kh, stat(kh * kh, Rs, Ta, tau)]);
+        if (n && (v == null) !== (prev == null)) { if (v == null) { c.push(edge(KK[n - 1], kh, Ta)); c.push(null); } else c.push(edge(kh, KK[n - 1], Ta)); }
+        c.push(v == null ? null : [kh, v]); prev = v;
+      }
+      return { s: s, o: c };
+    }
     function mins(Ta) { return { s: minimise(function (k2) { return stat(k2, Rs, Ta, tau); }, .3, 80, 500), o: minimise(function (k2) { return osc(k2, Rs, Ta, Pr, tau); }, .3, 80, 500) }; }
-    /* fine log-Ta grid; the animation interpolates between its neighbours so the curves slide continuously */
-    var GT = [0]; for (var i = 0; i < NT; i++) GT.push(Math.pow(10, 1 + 5 * i / (NT - 1)));
-    function TaOf(p) { return p < .02 ? 0 : Math.pow(10, 1 + 5 * (p - .02) / .98); }
-    function idxOf(T) { if (T <= 0) return [0, 0, 0]; var u = (Math.log10(T) - 1) / 5 * (NT - 1) + 1, i0 = Math.max(1, Math.min(NT - 1, Math.floor(u))); return [i0, i0 + 1 > NT ? NT : i0 + 1, Math.max(0, Math.min(1, u - i0))]; }
-    function ix_(T) { return idxOf(T); }
-    function lerpArr(a, b, f) { return a.map(function (v, i) { return v == null || b[i] == null ? (f < .5 ? v : b[i]) : v + (b[i] - v) * f; }); }
+    /* continuous asinh sweep from Ta = 0 (nearly linear near zero, logarithmic above), sampled densely on the same scale */
+    var T0 = 20, UMAX = Math.asinh(1e6 / T0);
+    function TaOf(p) { return p <= 0 ? 0 : p >= 1 ? 1e6 : T0 * Math.sinh(p * UMAX); }
+    var GT = []; for (i = 0; i <= NT; i++) GT.push(TaOf(i / NT));
+    var cache = { p: -1 };
+    function live(p) { if (cache.p !== p) { var T = TaOf(p); cache = { p: p, c: curves(T), m: mins(T) }; } return cache; }
+    var LEG = [{ c: 'k', t: 'stationary onset' }, { c: 'r', t: 'oscillatory onset' }];
+    if (o.dashed) LEG.push({ c: 'k', dash: 1, t: 'stationary onset at earlier <i>Ta</i>' });
     make(root, {
-      heading: o.heading, title: o.title, xr: [0, 18], yr: [0, 1e5], ys: 1e4, dyn: function (p, D) { var ix = idxOf(TaOf(p)), top = 0; ['s', 'o'].forEach(function (k) { var A = D.M[ix[0]][k], B = D.M[ix[1]][k]; if (A && B) top = Math.max(top, A.Ra + (B.Ra - A.Ra) * ix[2]); }); return [0, niceMax(Math.max(2e4, top * 1.5))]; }, xl: '*k*_{H}', yl: '*Ra* (\u00d710\u2074)', sliderLabel: 'Taylor number', dur: 11000,
-      legendOff: leg([{ c: 'k', t: 'stationary onset' }, { c: 'r', t: 'oscillatory onset' }]),
-      note: 'Pr = 0.025 and \u03c4 = 0.1, the values of Tables 1 and 2; the curves are (92) (stationary) and the lower valid root of (136) (oscillatory, where <i>a</i>\u2081 > 0). <i>Ta</i> increases continuously on a logarithmic scale and the curves are interpolated between 220 computed values; faint curves are the Taylor numbers of the original figure already passed, and the dots mark each curve\u2019s minimum.',
-      compute: function () { var C = GT.map(function (T) { return curves(T); }), M = GT.map(function (T) { return mins(T); }); return { C: C, M: M, lad: LAD.map(function (T) { return curves(T); }) }; },
+      heading: o.heading, title: o.title, xr: [0, 18], yr: [0, 1e5], ys: 1e4, dyn: function (p, D) { var u = p * NT, i0 = Math.min(NT - 1, Math.floor(u)), f = u - i0, top = 0; ['s', 'o'].forEach(function (k) { var A = D.M[i0][k], B = D.M[i0 + 1][k]; if (A && B) top = Math.max(top, A.Ra + (B.Ra - A.Ra) * f); }); return [0, niceMax(Math.max(2e4, top * 1.5))]; }, xl: '*k*_{H}', yl: '*Ra* (\u00d710\u2074)', sliderLabel: 'Taylor number', dur: 11000,
+      legendAt: function () { return LEG; },
+      note: 'Pr = 0.025 and \u03c4 = 0.1, the values of Tables 1 and 2; the curves are (92) (stationary) and the lower valid root of (136) (oscillatory, where <i>a</i>\u2081 > 0). <i>Ta</i> increases continuously from 0, slowly at first and then on a logarithmic scale, and each curve is recomputed from the equations at the current <i>Ta</i>. Thin curves are the Taylor numbers of the original figure already passed.',
+      compute: function () { return { M: GT.map(mins), lad: LAD.map(curves) }; },
       label: function (p) { return 'Ta = ' + sci(TaOf(p), 3); },
-      alts: ['k_H vs Ta', 'Ra vs Ta'],
-      vcfg: function (v, p, D) {
-        var lo = 1e9, hi = -1e9; D.M.forEach(function (m, i) { if (!i) return; ['s', 'o'].forEach(function (k) { if (m[k]) { var q = v === 1 ? m[k].k : Math.log10(m[k].Ra); lo = Math.min(lo, q); hi = Math.max(hi, q); } }); });
-        var c = { xr: [1, 6], xt: [1, 2, 3, 4, 5, 6], xl: 'log_{10} *Ta*', ys: 1 };
-        if (v === 1) { c.yr = [0, Math.ceil(hi * 1.05)]; c.yl = '*k*_{H,c}'; } else { c.yr = [Math.floor(lo), Math.ceil(hi)]; c.yl = 'log_{10} *Ra*_{c}'; }
-        return c;
-      },
-      paint: function (g, geo, p, D, mode, view) {
-        if (view) {
-          var Tc = TaOf(p), ixv = idxOf(Tc), cls = [['s', 'k', 'stationary'], ['o', 'r', 'oscillatory']], items = [];
-          cls.forEach(function (a) {
-            var pts = [], i;
-            for (i = 1; i <= NT; i++) { if (GT[i] > Tc) break; var m = D.M[i][a[0]]; pts.push(m ? [Math.log10(GT[i]), view === 1 ? m.k : Math.log10(m.Ra)] : null); }
-            var A = D.M[ix_(Tc)[0]][a[0]], B = D.M[ix_(Tc)[1]][a[0]], f = ix_(Tc)[2], lead = null;
-            if (A && B && Tc >= 10) { var kk = A.k + (B.k - A.k) * f, rr = A.Ra + (B.Ra - A.Ra) * f; lead = [Math.log10(Tc), view === 1 ? kk : Math.log10(rr)]; pts.push(lead); }
-            var d = pathOf(pts, geo.X, geo.Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-' + a[1], 'clip-path': geo.clip }, g);
-            if (lead) { var cx = geo.X(lead[0]), cy = geo.Y(lead[1]); items.push({ x: cx - 8, y: cy + (a[0] === 's' ? -9 : 17), t: a[2], c: a[1], a: 'end' }); }
-          });
-          ann(g, geo, items); return;
-        }
-        var T = TaOf(p), ix = idxOf(T), c = { s: lerpArr(D.C[ix[0]].s, D.C[ix[1]].s, ix[2]), o: lerpArr(D.C[ix[0]].o, D.C[ix[1]].o, ix[2]) }, pts = function (a) { return a.map(function (v, i) { return v == null ? null : [KK[i], v]; }); };
-        var nv = LAD.filter(function (x) { return x <= T; }).length, vi = 0;
-        LAD.forEach(function (Tl, i) { if (Tl <= T) { vi++; var cc = D.lad[i], op = (.3 + .6 * vi / Math.max(1, nv)).toFixed(2); el('path', { d: pathOf(pts(cc.s), geo.X, geo.Y, 1e9), 'class': 'ln c-k ghost gh-s', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g); el('path', { d: pathOf(pts(cc.o), geo.X, geo.Y, 1e9), 'class': 'ln c-r ghost gh-o', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g); } });
-        el('path', { d: pathOf(pts(c.s), geo.X, geo.Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g); el('path', { d: pathOf(pts(c.o), geo.X, geo.Y, 1e9), 'class': 'ln c-r', 'clip-path': geo.clip }, g);
-        var m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], labs = [];
-        [['s', 'k'], ['o', 'r']].forEach(function (a) { var A = m0[a[0]], B = m1[a[0]]; if (!A || !B) return; var Ra = A.Ra + (B.Ra - A.Ra) * f, kk = A.k + (B.k - A.k) * f; var cyy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Ra))); if (isFinite(cyy)) { labs.push({ x: geo.X(kk) + 9, y: cyy + (a[0] === 's' ? -8 : 15), t: a[0] === 's' ? 'stationary' : 'oscillatory', c: a[1], a: 'start' }); } }); ann(g, geo, labs);
+      alts: [],
+      paint: function (g, geo, p, D) {
+        var T = TaOf(p), c = live(p).c, nv = LAD.filter(function (x) { return x <= T; }).length;
+        LAD.forEach(function (Tl, i) { if (Tl <= T) { var cc = D.lad[i], op = (.3 + .6 * (i + 1) / Math.max(1, nv)).toFixed(2), ds = pathOf(cc.s, geo.X, geo.Y, 1e9), dO = pathOf(cc.o, geo.X, geo.Y, 1e9);
+          if (ds) el('path', { d: ds, 'class': 'ln c-k ghost gh-s', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g);
+          if (dO) el('path', { d: dO, 'class': 'ln c-r ghost gh-o', 'clip-path': geo.clip, style: 'stroke-opacity:' + op }, g); } });
+        el('path', { d: pathOf(c.s, geo.X, geo.Y, 1e9), 'class': 'ln c-k', 'clip-path': geo.clip }, g);
+        var d = pathOf(c.o, geo.X, geo.Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-r', 'clip-path': geo.clip }, g);
       },
       readCls: function () { return ['k', 'r']; },
-      readout: function (p, D) { var ix = idxOf(TaOf(p)), m0 = D.M[ix[0]], m1 = D.M[ix[1]], f = ix[2], r = function (k) { var A = m0[k], B = m1[k]; return A && B ? sci(A.Ra + (B.Ra - A.Ra) * f, 4) + ' at k_H = ' + (A.k + (B.k - A.k) * f).toFixed(2) : 'none'; }; return 'stationary: Ra\u1d9c = ' + r('s') + '\noscillatory: Ra\u1d9c = ' + r('o'); }
+      readout: function (p) { var m = live(p).m, r = function (k) { var A = m[k]; return A ? sci(A.Ra, 4) + ' at k_H = ' + A.k.toFixed(2) : 'none'; }; return 'stationary: Ra\u1d9c = ' + r('s') + '\noscillatory: Ra\u1d9c = ' + r('o'); }
     });
   }
 
@@ -377,37 +398,27 @@
     function one(Ta) { var s = minimise(function (k2) { return stat(k2, Rs, Ta, tau); }, .3, 3000, 3000), oo = minimise(function (k2) { return osc(k2, Rs, Ta, Pr, tau); }, .3, 3000, 3000);
       /* an oscillatory solution only counts as the onset if it is not an isolated far-away branch (Ra_o more than 20 times the stationary onset) */
       var bad = oo && s && oo.Ra > 20 * s.Ra; return { Ta: Ta, lt: Math.log(Ta), s: s, o: bad ? null : oo, bad: bad ? oo : null }; }
-    for (j = 2; j <= 26; j++) dots.push(one(Math.pow(10, j / 2)));
     for (j = 20; j <= 260; j++) dense.push(one(Math.pow(10, j / 20)));
     var Yv = o.y === 'k' ? function (r) { return Math.log10(r.k); } : function (r) { return Math.log(r.Ra); };
     var firstOsc = Infinity; dense.forEach(function (q) { if (q.o && q.s && q.o.Ra <= 1.3 * q.s.Ra && q.lt < firstOsc) firstOsc = q.lt; });
     var x0 = Math.floor(firstOsc * 2) / 2, xt = []; for (var xv = Math.ceil(x0); xv <= 30; xv += 5 - (Math.ceil(x0) % 5 ? 0 : 0)) { xt.push(xv); if (xt.length > 8) break; }
     xt = [x0]; for (var xq = Math.ceil(x0 / 5) * 5; xq <= 30; xq += 5) if (xq - x0 > 1) xt.push(xq);
-    function polyline(arr, key, upto, X, Y) { var d = '', pen = false; arr.forEach(function (q) { var r = q[key]; if (q.lt > upto || !r || q.lt < firstOsc - 1e-9) { pen = false; return; } d += (pen ? 'L' : 'M') + X(q.lt).toFixed(1) + ' ' + Y(Yv(r)).toFixed(1); pen = true; }); return d; }
+    function polyline(arr, key, upto, X, Y) { var d = '', pen = false, pq = null; for (var n = 0; n < arr.length; n++) { var q = arr[n], r = q[key]; if (q.lt > upto) { if (pen && r) { var t = (upto - pq.lt) / (q.lt - pq.lt), y0 = Yv(pq[key]); d += 'L' + X(upto).toFixed(2) + ' ' + Y(y0 + (Yv(r) - y0) * t).toFixed(2); } break; } if (!r || q.lt < firstOsc - 1e-9) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(q.lt).toFixed(2) + ' ' + Y(Yv(r)).toFixed(2); pen = true; pq = q; } return d; }
+    var LEG = [{ c: 'k', t: 'stationary onset' }, { c: 'r', t: 'oscillatory onset' }];
+    /* extra samples over the low-Ta end of the plotted range, where the curves bend */
+    var extra = []; for (j = 0; j < dense.length - 1; j++) { var q0 = dense[j]; if (q0.lt < firstOsc - 1e-9 || q0.lt > firstOsc + 6 * Math.LN10) continue; var nsub = q0.lt < firstOsc + 1.5 * Math.LN10 ? 5 : 2; for (var s2 = 1; s2 < nsub; s2++) extra.push(one(Math.exp(q0.lt + (dense[j + 1].lt - q0.lt) * s2 / nsub))); }
+    dense = dense.concat(extra).sort(function (a, b) { return a.lt - b.lt; });
     var ltMax = Math.log(1e13), ltMin = firstOsc;
     function cur(p) { return ltMin + p * (ltMax - ltMin); }
     make(root, {
-      heading: o.heading, title: o.title, xr: [x0, 30], xt: xt, yr: o.y === 'k' ? [0, 1.8] : o.yr, yt: o.y === 'k' ? [Math.log10(.5), 0, Math.log10(2), Math.log10(5), 1, Math.log10(20), Math.log10(50)] : undefined, yfmt: o.y === 'k' ? function (v) { return String(Math.round(Math.pow(10, v) * 10) / 10); } : undefined, dyn: o.y === 'k' ? function (p) { var lo = 9, hi = -9, up = cur(p); dense.forEach(function (q) { [q.s, q.o].forEach(function (r, i) { if (r && q.lt >= firstOsc - 1e-9) { var v = Math.log10(r.k); lo = Math.min(lo, v); if (q.lt <= up) hi = Math.max(hi, v); } }); }); hi = Math.max(hi, lo + .3); return [Math.floor((lo - .05) * 10) / 10, Math.ceil((hi + .08) * 10) / 10]; } : null, xl: 'ln(*Ta*)', yl: o.y === 'k' ? '*k*_{H,c}' : 'ln(*Ra*_{c})', sliderLabel: 'Taylor number', dur: 8000, aspect: .6, modes: ['Smooth curve', 'Data points'],
-      legendOff: leg([{ c: 'k', dot: 1, t: 'stationary onset' }, { c: 'r', dot: 1, t: 'oscillatory onset' }]),
+      heading: o.heading, title: o.title, xr: [x0, 30], xt: xt, yr: o.y === 'k' ? [0, 1.8] : o.yr, yt: o.y === 'k' ? [Math.log10(.5), 0, Math.log10(2), Math.log10(5), 1, Math.log10(20), Math.log10(50)] : undefined, yfmt: o.y === 'k' ? function (v) { return String(Math.round(Math.pow(10, v) * 10) / 10); } : undefined, dyn: o.y === 'k' ? function (p) { var lo = 9, hi = -9, up = cur(p); dense.forEach(function (q) { [q.s, q.o].forEach(function (r, i) { if (r && q.lt >= firstOsc - 1e-9) { var v = Math.log10(r.k); lo = Math.min(lo, v); if (q.lt <= up) hi = Math.max(hi, v); } }); }); hi = Math.max(hi, lo + .3); return [Math.floor((lo - .05) * 10) / 10, Math.ceil((hi + .08) * 10) / 10]; } : null, xl: 'ln(*Ta*)', yl: o.y === 'k' ? '*k*_{H,c}' : 'ln(*Ra*_{c})', sliderLabel: 'Taylor number', dur: 8000, aspect: .6, modes: ['Smooth curve'],
+      legendAt: function () { return LEG; },
       note: o.note,
       label: function (p) { return 'Ta = ' + sci(Math.exp(cur(p)), 2); },
-      alts: ['Ratio to stationary'],
-      vcfg: function (v, p, D) { var lo = 9, hi = -9; dense.forEach(function (q) { if (q.s && q.o && q.lt >= firstOsc - 1e-9) { var r = Math.log10(o.y === 'k' ? q.o.k / q.s.k : q.o.Ra / q.s.Ra); lo = Math.min(lo, r); hi = Math.max(hi, r); } }); lo = Math.floor(lo * 4) / 4; hi = Math.max(.1, Math.ceil(hi * 10) / 10 + .05); var t = []; for (var z = Math.ceil(lo); z <= 0; z++) t.push(z); return { yr: [lo, hi], ys: 1, yt: t, yfmt: function (x) { return String(Math.round(Math.pow(10, x) * 1e4) / 1e4); }, yl: o.y === 'k' ? 'oscillatory / stationary *k*_{H,c}' : 'oscillatory / stationary *Ra*_{c}' }; },
-      paint: function (g, geo, p, D, mode, view) {
+      alts: [],
+      paint: function (g, geo, p) {
         var up = cur(p);
-        if (view) {
-          var rat = function (q) { return Math.log10(o.y === 'k' ? q.o.k / q.s.k : q.o.Ra / q.s.Ra); }, pts = [], last = null, y0 = geo.Y(0);
-          el('rect', { x: geo.m.l, y: y0, width: geo.W - geo.m.l - geo.m.r, height: Math.max(0, geo.H - geo.m.b - y0), 'class': 'shade' }, g); el('line', { x1: geo.m.l, x2: geo.W - geo.m.r, y1: y0, y2: y0, 'class': 'base' }, g);
-          dense.forEach(function (q) { if (q.s && q.o && q.lt >= firstOsc - 1e-9 && q.lt <= up) { pts.push([q.lt, rat(q)]); last = q; } else if (q.lt <= up) pts.push(null); });
-          var d = pathOf(pts, geo.X, geo.Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-r', 'clip-path': geo.clip }, g);
-          if (mode === 1) dots.forEach(function (q) { if (q.s && q.o && q.lt <= up + 1e-9 && q.lt >= firstOsc - 1e-9) el('circle', { cx: geo.X(q.lt), cy: geo.Y(rat(q)), r: 3.4, 'class': 'f-r' }, g); });
-          if (last) { var cx = geo.X(last.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(rat(last)))); ann(g, geo, [{ x: cx - 8, y: cy - 9, t: 'oscillatory', c: 'r', a: 'end' }, { x: geo.m.l + 8, y: y0 + 16, t: 'oscillatory onset lower', c: 'r', a: 'start' }, { x: geo.m.l + 8, y: y0 - 6, t: 'equal onset (stationary)', c: 'k', a: 'start' }]); }
-          return;
-        }
-        if (mode === 0) { [['s', 'k'], ['o', 'r']].forEach(function (a) { var d = polyline(dense, a[0], up, geo.X, geo.Y); if (d) el('path', { d: d, 'class': 'ln c-' + a[1], 'clip-path': geo.clip }, g); }); }
-        var vis = dots.filter(function (q) { return q.lt <= up + 1e-9 && q.lt >= firstOsc - 1e-9; });
-        if (mode === 1) vis.forEach(function (q) { [['s', 'k'], ['o', 'r']].forEach(function (a) { var r = q[a[0]]; if (r) el('circle', { cx: geo.X(q.lt), cy: geo.Y(Yv(r)), r: 3.4, 'class': 'f-' + a[1] }, g); }); });
-        var q = null, labs = []; dense.forEach(function (d) { if (d.lt <= up) q = d; }); if (q) { [['s', 'k', 'stationary'], ['o', 'r', 'oscillatory']].forEach(function (a) { var r = q[a[0]]; if (r) { var cx = geo.X(q.lt), cy = Math.max(geo.m.t + 5, Math.min(geo.H - geo.m.b - 5, geo.Y(Yv(r)))); labs.push({ x: cx - 9, y: cy, c: a[1], t: a[2], a: 'end', up: a[0] }); } }); if (labs.length === 2) { var hiI = labs[0].y <= labs[1].y ? 0 : 1; labs[hiI].y -= 9; labs[1 - hiI].y += 16; } else if (labs.length) labs[0].y -= 9; ann(g, geo, labs); };
+        [['s', 'k'], ['o', 'r']].forEach(function (a) { var d = polyline(dense, a[0], up, geo.X, geo.Y); if (d) el('path', { d: d, 'class': 'ln c-' + a[1], 'clip-path': geo.clip }, g); });
       },
       readCls: function () { return [null, 'k', 'r']; },
       readout: function (p) { var up = cur(p), q = dense[0]; dense.forEach(function (d) { if (d.lt <= up) q = d; }); var f = function (r, bad) { return r ? 'Ra\u1d9c = ' + sci(r.Ra, 4) + ', k_Hc = ' + r.k.toFixed(2) : bad ? 'none (only an isolated branch at k_H = ' + bad.k.toFixed(0) + ', Ra = ' + sci(bad.Ra, 2) + ')' : 'none'; }; return 'ln Ta = ' + q.lt.toFixed(2) + '\nstationary: ' + f(q.s) + '\noscillatory: ' + f(q.o, q.bad); }
@@ -425,20 +436,34 @@
     function bis(target) { var lo = 0.02, hi = Pc; for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2, m = omin(mid); if (m && m.Ra < target) lo = mid; else hi = mid; } return (lo + hi) / 2; }
     var p1 = 0.1, p2, p3, gap; if (!o.prs) { var d1 = (Rc - Rlow) / 3; p2 = bis(Rlow + d1); p3 = bis(Rlow + 2 * d1); gap = Math.min(Pc - p3, (0.95 - Pc) / 2); }
     if (o.prs) prs = o.prs.slice(); else { prs = [p1, p2, p3, Pc, Pc + gap, Pc + 2 * gap].map(function (v) { return +v.toPrecision(3); }); prs[3] = Pc; }
-    var cu = prs.map(function (Pr) { var pts = KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }); return { Pr: Pr, pts: pts, mn: omin(Pr) }; }); cu.forEach(function (c, i) { c.id = i; }); var ALL = cu.slice(), sel = ALL.map(function (c, i) { return i === 0 || i === ALL.length - 1; }), np;
-    function applySel() { cu = ALL.filter(function (c, i) { return sel[i]; }); np = cu.length; } applySel();
+    function sample(Pr) {
+      if (o.legacy) return KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; });
+      var out = [], prev = null, F = function (kh) { return kh > 0 ? osc(kh * kh, Rs, Ta, Pr, tau) : null; };
+      function edge(a, b) { for (var n = 0; n < 14; n++) { var m = (a + b) / 2; if (F(m) == null) b = m; else a = m; } return [a, F(a)]; }
+      KK.forEach(function (kh, n) { var v = F(kh); if (n && (v == null) !== (prev == null)) { if (v == null) { out.push(edge(KK[n - 1], kh)); out.push(null); } else out.push(edge(kh, KK[n - 1])); } out.push(v == null ? null : [kh, v]); prev = v; });
+      return out;
+    }
+    var cu = prs.map(function (Pr) { var pts = sample(Pr); return { Pr: Pr, pts: pts, mn: omin(Pr) }; }); cu.forEach(function (c, i) { c.id = i; }); var ALL = cu.slice(), sel = ALL.map(function (c, i) { return i === 0 || i === ALL.length - 1; }), np;
+    var LEG = [];
+    function applySel() { cu = ALL.filter(function (c, i) { return sel[i]; }); np = cu.length; lastSt = null; LEG = []; } applySel();
     /* Play morphs the newest curve smoothly from one listed Pr to the next: np-1 segments, each SEG_MS long,
        with ease-in-out timing; the curve at an intermediate Pr is recomputed from the analytic oscillatory root. */
-    var SEG_MS = 1250, icache = {};
+    var SEG_MS = o.legacy ? 1250 : 1600, icache = {}, lastSt = null;
     function nseg() { return Math.max(1, np - 1); }
     function segAt(p) {
       if (np < 2) return { a: 0, b: 0, f: 0, e: 0 };
       var u = p * nseg(), a = Math.min(nseg() - 1, Math.floor(u)), f = p >= 1 ? 1 : u - a;
       return { a: a, b: a + 1, f: f, e: ease(f) };
     }
-    function prAt(sg) { var A = cu[sg.a].Pr, B = cu[sg.b].Pr; return sg.f <= 0 ? A : sg.f >= 1 ? B : A + (B - A) * sg.e; }
+    function prAt(sg) { var A = cu[sg.a].Pr, B = cu[sg.b].Pr; return sg.f <= 0 ? A : sg.f >= 1 ? B : o.prs ? A * Math.pow(B / A, sg.e) : A + (B - A) * sg.e; }
     function curveAt(Pr, key) { if (icache[key]) return icache[key]; var c = { Pr: Pr, pts: KK.map(function (kh) { var v = osc(kh * kh, Rs, Ta, Pr, tau); return v == null ? null : [kh, v]; }), mn: omin(Pr) }; icache[key] = c; return c; }
     function stateAt(p) {
+      if (!o.legacy) {
+        if (lastSt && lastSt.p === p) return lastSt;
+        var g2 = segAt(p), P2 = prAt(g2), mv = g2.f > 0 && g2.f < 1;
+        /* the curves already passed stay on the chart while the newest one moves on */
+        return (lastSt = { p: p, sg: g2, Pr: P2, c: mv ? { Pr: P2, pts: sample(P2), mn: omin(P2) } : cu[g2.f >= 1 ? g2.b : g2.a], full: g2.f >= 1 ? g2.b : g2.a, moving: mv ? g2.b : -1 });
+      }
       var sg = segAt(p), Pr = prAt(sg), atKey = sg.f <= 0 || sg.f >= 1;
       var c = atKey ? cu[sg.f >= 1 ? sg.b : sg.a] : curveAt(Pr, sg.a + ':' + sg.e.toFixed(5) + ':' + cu[sg.a].Pr + ':' + cu[sg.b].Pr);
       /* full curves already passed: every curve before segment start; at a keyframe the keyframe curve itself is full */
@@ -447,14 +472,19 @@
     }
     function fmtPr(Pr, exact) { return exact ? String(Pr) : Pr.toFixed(3); }
     function topOf(c) { var v = c.mn ? c.mn.Ra : Rc; return o.prs ? v * 2.2 : Math.min(v * 2.1, Math.max(v * 1.4, Rc * 1.7)); }
+    /* smooth vertical range: fixed over the selection where the curves are comparable, otherwise gliding between keyframes */
+    function topTo(n) { var m = o.prs ? 0 : Rc * 1.7; for (var i = 0; i <= n; i++) m = Math.max(m, topOf(cu[i])); return m; }
+    function topAt(p) { if (o.prs) return Math.ceil(topTo(np - 1) * .85 / 5000) * 5000; var g2 = segAt(p), a = topTo(g2.a), b = topTo(g2.b); return a * Math.pow(b / a, g2.e); }
+    function legendNow() { if (!LEG.length) { if (smin.Ra < topAt(1) && smin.k <= o.xr[1]) LEG.push({ c: 'k', t: 'stationary' }); cu.forEach(function (c) { LEG.push({ c: 'pr' + (c.id + 1), t: '<i>Pr</i> = ' + c.Pr + (c.Pr === Pc ? ' (crit.)' : '') }); }); } return LEG; }
     make(root, {
-      heading: o.heading, title: o.title, xr: o.xr, yr: [0, o.prs ? 5e4 : Rc * 2], dyn: function (p) { var stt = stateAt(p), m = o.prs ? 0 : Rc * 1.7; for (var i = 0; i <= stt.full; i++) m = Math.max(m, topOf(cu[i])); m = Math.max(m, topOf(stt.c)); return [0, niceMax(m)]; }, dynUnit: true, xl: '*k*_{H}', yl: '*Ra*', sliderLabel: 'Prandtl number', durOf: function () { return SEG_MS * nseg(); }, def: 0,
+      legacy: !!o.legacy, legendAt: legendNow,
+      heading: o.heading, title: o.title, xr: o.xr, yr: [0, o.prs ? 5e4 : Rc * 2], dyn: function (p) { if (!o.legacy) return [0, topAt(p)]; var stt = stateAt(p), m = o.prs ? 0 : Rc * 1.7; for (var i = 0; i <= stt.full; i++) m = Math.max(m, topOf(cu[i])); m = Math.max(m, topOf(stt.c)); return [0, niceMax(m)]; }, dynUnit: true, xl: '*k*_{H}', yl: '*Ra*', sliderLabel: 'Prandtl number', durOf: function () { return SEG_MS * nseg(); }, def: 0,
       legendOff: leg([{ c: 'k', t: 'stationary' }].concat(cu.map(function (c, i) { return { c: 'pr' + (i + 1), t: '<i>Pr</i> = ' + c.Pr + (c.Pr === Pc ? ' (crit.)' : '') }; }))),
-      note: o.note + ' ' + (o.prs ? 'The <i>Pr</i> values differ from the manuscript\u2019s: they are doubled each time (0.1 to 3.2), because for these values of <i>Ta</i> and <i>Rs</i> there is no critical <i>Pr</i> at which the oscillatory and stationary minima meet. The oscillatory minimum rises with <i>Pr</i> but levels off near Ra ≈ 1.6×10<sup>4</sup>, well below the stationary minimum (Ra ≈ 1.05×10<sup>5</sup>), so the curves converge to a limit rather than onto the stationary curve. ' : 'The <i>Pr</i> values differ from the manuscript\u2019s: the critical value (' + Pc + ') is kept, three smaller values are chosen so that the oscillatory minima are equally spaced between the lowest and the stationary minimum, and two larger values mirror the step in <i>Pr</i> below the critical value. ') + 'The vertical axis rescales as each curve is drawn.',
+      note: o.note + ' ' + (o.prs ? 'The <i>Pr</i> values shown here (' + prs.join(', ') + ') differ from the manuscript\u2019s: they are spread so that the oscillatory minima are well separated, because for these values of <i>Ta</i> and <i>Rs</i> there is no critical <i>Pr</i> at which the oscillatory and stationary minima meet. The oscillatory minimum rises with <i>Pr</i> but levels off near Ra ≈ 1.6×10<sup>4</sup>, well below the stationary minimum (Ra ≈ 1.05×10<sup>5</sup>), so the curves converge to a limit rather than onto the stationary curve. ' : 'The <i>Pr</i> values differ from the manuscript\u2019s: the critical value (' + Pc + ') is kept, three smaller values are chosen so that the oscillatory minima are equally spaced between the lowest and the stationary minimum, and two larger values mirror the step in <i>Pr</i> below the critical value. ') + (o.prs ? 'The vertical axis is fixed for the selected curves.' : 'The vertical axis rescales as each curve is drawn.'),
       nameOf: function (c) { var k = c.replace('c-pr', ''); return c === 'c-k' ? 'stationary' : 'Pr = ' + (ALL[+k - 1] ? ALL[+k - 1].Pr : ''); },
       chips: { label: 'Show:', items: function () { return ALL.map(function (c, i) { return { t: '<i>Pr</i> = ' + c.Pr, cls: 'pr' + (i + 1), on: sel[i] }; }); }, toggle: function (i) { var n = sel.filter(Boolean).length; if (sel[i] && n === 1) return false; sel[i] = !sel[i]; applySel(); return true; }, all: function (v) { sel = ALL.map(function () { return v; }); if (!v) sel[0] = true; applySel(); } },
       label: function (p) { var stt = stateAt(p); return 'Pr = ' + fmtPr(stt.Pr, stt.moving < 0); },
-      alts: ['Normalised to stationary'],
+      alts: o.legacy ? ['Normalised to stationary'] : [],
       vcfg: function (v, p, D) { return { yr: [0, 3], ys: 1, yl: '*Ra* / *Ra*_{stat,min}' }; },
       paint: function (g, geo, p, D, mode, view) {
         var sc = view ? 1 / smin.Ra : 1, Y = function (v) { return geo.Y(v * sc); }, items = [], inY = function (y) { return y >= geo.m.t + 2 && y <= geo.H - geo.m.b - 2; };
@@ -466,10 +496,10 @@
           if (i > stt.full) return; var d = pathOf(c.pts, geo.X, Y, 1e9); if (d) el('path', { d: d, 'class': 'ln c-pr' + (c.id + 1), 'clip-path': geo.clip }, g);
         });
         if (stt.moving >= 0) { var dm = pathOf(stt.c.pts, geo.X, Y, 1e9); if (dm) el('path', { d: dm, 'class': 'ln c-pr' + (cu[stt.moving].id + 1), 'clip-path': geo.clip }, g); }
-        g.appendChild(stp0);
+        if (o.legacy) g.appendChild(stp0);
         ann(g, geo, items);
       },
-      readCls: function (p) { var stt = stateAt(p), i = stt.moving >= 0 ? stt.moving : (stt.sg.f >= 1 ? stt.sg.b : stt.sg.a); return ['pr' + (cu[i].id + 1), 'pr' + (cu[i].id + 1), 'k']; },
+      readCls: function (p) { var stt = stateAt(p), i = stt.moving >= 0 ? stt.moving : (stt.sg.f >= 1 ? stt.sg.b : stt.sg.a); return ['pr' + (cu[i].id + 1), 'pr' + (cu[i].id + 1), o.prs ? null : 'k']; },
       readout: function (p) { var stt = stateAt(p), c = stt.c; return 'Pr = ' + fmtPr(stt.Pr, stt.moving < 0) + '\noscillatory minimum: ' + (c.mn ? 'Ra = ' + sci(c.mn.Ra, 4) + ' at k_H = ' + c.mn.k.toFixed(2) : 'none in range') + '\nstationary minimum: Ra = ' + sci(smin.Ra, 4) + ' at k_H = ' + smin.k.toFixed(2); }
     });
   }
@@ -569,13 +599,13 @@
     f1: function (r) { boundary(r, { heading: 'Stability boundary without rotation (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs with no rotation', Pr: 7, tau: .1, Ta: 0, cubic: true, xr: [-1, 1], yr: [-5, 5], note: 'Rescaled variables (150), cubic (43) with <i>k</i><sub>H</sub> eliminated. The coloured lines are the stationary line (<i>a</i>₀ = 0) and the oscillatory line <i>a</i>₁<i>a</i>₂ = <i>a</i>₀; each point is coloured from the roots of the cubic at that point.' }); },
     f2: function (r) { boundary(r, { heading: 'Stability boundary, no rotation (<i>Ta</i>′ = 0, <i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 0', Pr: 7, tau: .1, Ta: 0, xr: [-200, 200], yr: [-300, 300], note: 'Solutions of the stationary line (151) and of the quadratic (153), with the roots of the quartic (188) found numerically at every point (variables rescaled as in (150)).' }); },
     f3: function (r) { boundary(r, { heading: 'Stability boundary for <i>Ta</i>′ = 10<sup>5</sup> (<i>Pr</i> = 7, <i>τ</i> = 0.1)', title: 'Stability boundary Ra against Rs for Ta = 1e5', Pr: 7, tau: .1, Ta: 1e5, xr: [-1e7, 1e7], yr: [-3e7, 3e7], xs: 1e7, ys: 1e7, note: 'As Figure 2 but with rotation; where the two solutions of (153) meet there is a transition in stability.' }); },
-    f4: function (r) { kHsweep(r, { Rs: 0, heading: 'Critical wavenumber curves, <i>Rs</i> = 0, <i>Ta</i> from 0 to 10<sup>6</sup>', title: 'Ra against kH for Rs = 0' }); },
-    f5: function (r) { critical(r, { Rs: 0, yr: [6, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Rac against log Ta, Rs = 0', note: 'Pr = 0.025, τ = 0.1. The Ta axis starts where the oscillatory onset first lies within 30% of the stationary onset (ln Ta ≈ 5.8): just above its first appearance (ln Ta ≈ 4.8) the oscillatory branch is a rapidly varying near-threshold transient and is not drawn. Each dot is the minimum over <i>k</i><sub>H</sub> of (92) (stationary) or (136) (oscillatory) at <i>Ta</i> = 10<sup>1</sup>, 10<sup>1.5</sup>, …, 10<sup>13</sup>; the original figure is built from Tables 1 and 2. For <i>Ta</i> ≲ 10<sup>2</sup> the oscillatory points are omitted: with σ² > 0 required, (136) has no oscillatory onset near <i>k</i><sub>H</sub> ≈ 2 there (the root that gives Ra ≈ 1.3×10<sup>3</sup> has σ² < 0, so it is not an oscillatory solution, and the only valid solution is an isolated branch at <i>k</i><sub>H</sub> ≈ 41, far above the stationary onset). The first three oscillatory points of the original figure appear to use that σ² < 0 root.' }); },
+    f4: function (r) { kHsweep(r, { Rs: 0, dashed: true, heading: 'Critical wavenumber curves, <i>Rs</i> = 0, <i>Ta</i> from 0 to 10<sup>6</sup>', title: 'Ra against kH for Rs = 0' }); },
+    f5: function (r) { critical(r, { Rs: 0, yr: [6, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Rac against log Ta, Rs = 0', note: 'Pr = 0.025, τ = 0.1. The Ta axis starts where the oscillatory onset first lies within 30% of the stationary onset (ln Ta ≈ 5.8): just above its first appearance (ln Ta ≈ 4.8) the oscillatory branch is a rapidly varying near-threshold transient and is not drawn. Each curve follows the minimum over <i>k</i><sub>H</sub> of (92) (stationary) or (136) (oscillatory) up to <i>Ta</i> = 10<sup>13</sup>; the original figure is built from Tables 1 and 2. For <i>Ta</i> ≲ 10<sup>2</sup> the oscillatory points are omitted: with σ² > 0 required, (136) has no oscillatory onset near <i>k</i><sub>H</sub> ≈ 2 there (the root that gives Ra ≈ 1.3×10<sup>3</sup> has σ² < 0, so it is not an oscillatory solution, and the only valid solution is an isolated branch at <i>k</i><sub>H</sub> ≈ 41, far above the stationary onset). The first three oscillatory points of the original figure appear to use that σ² < 0 root.' }); },
     f6: function (r) { critical(r, { Rs: 0, yr: [0, 60], y: 'k', heading: 'Critical wavenumber against ln <i>Ta</i>, <i>Rs</i> = 0', title: 'log Ta against kHc, Rs = 0', note: 'Same minimisation as Figure 5 (and, as there, the series starts where the oscillatory onset first lies within 30% of the stationary one, avoiding the near-threshold transient), showing the wavenumber at which each minimum occurs. The vertical axis rescales as the series grows, so the largest wavenumbers stay on the chart (no fixed cap); the omitted low-<i>Ta</i> oscillatory points are explained under Figure 5.' }); },
     f7: function (r) { kHsweep(r, { Rs: 1000, heading: 'Critical wavenumber curves, <i>Rs</i> = 1000, <i>Ta</i> from 0 to 10<sup>6</sup>', title: 'Ra against kH for Rs = 1000' }); },
     f8: function (r) { critical(r, { Rs: 2e4, yr: [8, 24], heading: 'ln <i>Ra</i><sub>c</sub> against ln <i>Ta</i>, <i>Rs</i> = 2×10<sup>4</sup>', title: 'log Ta against log Rac, Rs = 20000', note: 'Plotted for <i>Rs</i> = 2×10<sup>4</sup>, the value in the original plot’s title (the caption quotes <i>Rs</i> = 2000). The oscillatory onset lies below the stationary one throughout.' }); },
-    f9: function (r) { prSweep(r, { Ta: 1e4, Rs: 0, Pc: 0.51186, xr: [0, 10], heading: 'Onset curves for a range of <i>Pr</i> (<i>Ta</i> = 10<sup>4</sup>, <i>Rs</i> = 0)', title: 'Disposition of the stationary and oscillatory curves, Ta 1e4, Rs 0', note: 'At the critical <i>Pr</i> = 0.51186 the oscillatory and stationary minima coincide; for smaller <i>Pr</i> the onset is oscillatory.' }); },
-    f10: function (r) { prSweep(r, { Ta: 1e4, Rs: 1e4, prs: [0.1, 0.2, 0.4, 0.8, 1.6, 3.2], xr: [0, 13], heading: 'Onset curves for a range of <i>Pr</i> (<i>Ta</i> = 10<sup>4</sup>, <i>Rs</i> = 10<sup>4</sup>)', title: 'Disposition of the stationary and oscillatory curves, Ta 1e4, Rs 1e4', note: 'Ta and Rs as stated; the stationary curve is clipped by the vertical axis so that every oscillatory curve stays in frame.' }); },
+    f9: function (r) { prSweep(r, { legacy: true, Ta: 1e4, Rs: 0, Pc: 0.51186, xr: [0, 10], heading: 'Onset curves for a range of <i>Pr</i> (<i>Ta</i> = 10<sup>4</sup>, <i>Rs</i> = 0)', title: 'Disposition of the stationary and oscillatory curves, Ta 1e4, Rs 0', note: 'At the critical <i>Pr</i> = 0.51186 the oscillatory and stationary minima coincide; for smaller <i>Pr</i> the onset is oscillatory.' }); },
+    f10: function (r) { prSweep(r, { Ta: 1e4, Rs: 1e4, prs: [0.1, 0.4, 0.7, 1.3, 4], xr: [0, 13], heading: 'Onset curves for a range of <i>Pr</i> (<i>Ta</i> = 10<sup>4</sup>, <i>Rs</i> = 10<sup>4</sup>)', title: 'Disposition of the stationary and oscillatory curves, Ta 1e4, Rs 1e4', note: 'Ta and Rs as stated; the stationary curve is clipped by the vertical axis so that every oscillatory curve stays in frame.' }); },
     f11: function (r) { prSweep(r, { Ta: 1e13, Rs: 1e4, Pc: 0.67659, xr: [80, 200], heading: 'Onset curves for a range of <i>Pr</i> (<i>Ta</i> = 10<sup>13</sup>, <i>Rs</i> = 10<sup>4</sup>)', title: 'Disposition of the stationary and oscillatory curves, Ta 1e13, Rs 1e4', note: 'Same construction as Figures 9 and 10; here the critical value is <i>Pr</i> = 0.67659.' }); },
     salt: salt,
     saltrot: saltrot
