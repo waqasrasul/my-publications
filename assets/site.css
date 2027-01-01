@@ -368,3 +368,24 @@ mjx-container.mw-wrapped .mw-label{grid-column:2;display:block;width:auto;align-
   .eqt.eqt-coef .e{grid-column:2}
   .eqt.eqt-coef .n{grid-column:3}
 }
+
+/* Shared alignment of right-hand-side continuation rows. The whole block is centred. */
+.al-hidden{display:none!important}
+mjx-math.al-measure{display:block!important;position:absolute!important;visibility:hidden!important;left:0;top:0;width:max-content!important;max-width:none!important;white-space:nowrap!important;pointer-events:none}
+article mjx-container.al-layout,#content mjx-container.al-layout{display:block!important;width:100%!important;max-width:100%;min-width:0!important;box-sizing:border-box;text-align:left!important;white-space:normal;line-height:0;overflow:visible!important}
+article mjx-container.al-layout>mjx-math,#content mjx-container.al-layout>mjx-math{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;white-space:normal;line-height:0;text-align:left!important}
+article mjx-container.al-layout .al-block,#content mjx-container.al-layout .al-block{display:block;width:100%;max-width:100%;min-width:0;white-space:nowrap;line-height:0;text-align:left!important}
+article mjx-container.al-layout .al-line,#content mjx-container.al-layout .al-line{display:block;width:100%;max-width:100%;min-width:0;white-space:nowrap;line-height:normal;text-align:left!important;margin:0;padding:.18em 0;box-sizing:border-box}
+mjx-container.al-layout .al-content,mjx-math.al-measure>.al-content{display:inline-block;position:relative;white-space:nowrap;line-height:0;text-align:left;vertical-align:baseline}
+article mjx-container.al-layout.al-labelled>mjx-math,#content mjx-container.al-layout.al-labelled>mjx-math{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:.3em;align-items:center}
+mjx-container.al-layout .mw-label{display:block;line-height:1;text-align:right;white-space:nowrap}
+
+.eqt.eqt-coef .e[data-eq-layout]{text-align:center;white-space:normal}
+.eqt.eqt-coef{width:100%;margin-left:0;margin-right:0}
+.eqt.eqt-coef .e:not(:has(.al-layout)){text-align:center}
+@media(min-width:641px){
+ .eqt.eqt-coef{grid-template-columns:3em minmax(0,1fr) 3em;column-gap:0}
+ .eqt.eqt-coef .e{grid-column:2}
+ .eqt.eqt-coef .n{grid-column:3}
+ .eqrow.al-combined .eqb{grid-column:2;grid-row:1;width:100%}
+}

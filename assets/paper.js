@@ -417,7 +417,7 @@
     if (individual) {
       hUpdates.length = 0;
       document.querySelectorAll('article mjx-container[display="true"]').forEach(function (c) {
-        if (c.classList.contains('mw-wrapped') || c.closest('.eq-aligned,.eqt,.eq-line-2,.eq-line-3,.eq-split-54 .eq-line-1')) return;
+        if (c.classList.contains('al-layout') || c.classList.contains('mw-wrapped') || c.closest('.eq-aligned,.eqt,.eq-line-2,.eq-line-3,.eq-split-54 .eq-line-1')) return;
         var math = child(c, 'MJX-MATH');
         if (!math) return;
         var mt = child(math, 'MJX-MTABLE');
@@ -484,13 +484,611 @@
       }
     });
   }
+  /* Align right-hand-side continuations across every publication.
+     Only rendered layout changes; the original MathJax nodes are restored on resize. */
+  var alignedStates = [];
+  var alRelations = ['=', '<', '>', '\u2264', '\u2265', '\u2248', '\u2261', '\u2260', '\u2192', '\u21d2', '\u27f9', '\u223c', '\u221d'];
+  var alContinuations = ['+', '\u2212', '-', '\u00d7', '\u00b1', '\u2213', '\u00f7'];
+  function alOp(t) { return t && t.tagName === 'MJX-MO' ? glyph(t).trim() : ''; }
+  function alIsRel(t) { return alRelations.indexOf(alOp(t)) >= 0; }
+  function alIsCont(t) { return alContinuations.indexOf(alOp(t)) >= 0; }
+  function alVisible(t) {
+    if (!t || t.nodeType !== 1) return false;
+    if (/^(MJX-MSPACE|MJX-TSTRUT|MJX-ASSISTIVE-MML|MJX-MPHANTOM)$/.test(t.tagName)) return false;
+    if (t.tagName === 'MJX-TEXATOM' && !t.children.length) return false;
+    if (t.tagName === 'MJX-MI' && !t.children.length && !t.textContent) return false;
+    var b = visualBounds([t]);
+    if (b.ok) return true;
+    return !!(t.textContent && t.textContent.trim()) || !/^(MJX-MSTYLE|MJX-MROW|MJX-TEXATOM)$/.test(t.tagName);
+  }
+  function alMake(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+  function resetAlignedMath() {
+    alignedStates.forEach(function (st) {
+      st.containers.forEach(function (x) {
+        var c = x.c;
+        while (c.firstChild) c.removeChild(c.firstChild);
+        x.nodes.forEach(function (n) { c.appendChild(n); });
+        c.className = x.className;
+        if (x.style === null) c.removeAttribute('style'); else c.setAttribute('style', x.style);
+        c.removeAttribute('data-aligned');
+        c.removeAttribute('data-align-indent');
+      });
+      st.hidden.forEach(function (e) { e.classList.remove('al-hidden'); });
+      if (st.wrapper) st.wrapper.classList.remove('al-combined');
+      if (st.label) {
+        if (st.label.style === null) st.label.el.removeAttribute('style');
+        else st.label.el.setAttribute('style', st.label.style);
+      }
+    });
+    alignedStates = [];
+  }
+
+  function alExtract(c) {
+    var source = c.__mobileMath ? c.__mobileMath.nodes : Array.prototype.slice.call(c.childNodes);
+    var holder = document.createElement('div');
+    source.forEach(function (n) { holder.appendChild(n.cloneNode(true)); });
+    var math = child(holder, 'MJX-MATH');
+    if (!math) return null;
+    var lines = [], line = null;
+    function start() { line = {tokens: [], label: null}; lines.push(line); }
+    start();
+    function flat(n, out) {
+      if (n.tagName === 'MJX-TSTRUT' || n.tagName === 'MJX-ASSISTIVE-MML') return;
+      if (n.tagName === 'MJX-MROW' || n.tagName === 'MJX-MSTYLE') {
+        kids(n).forEach(function (x) { flat(x, out); });
+      } else out.push(n);
+    }
+    function tableRows(t) {
+      var it = child(t, 'MJX-TABLE');
+      var inner = it && child(it, 'MJX-ITABLE');
+      var rows = [];
+      if (inner) kids(inner).forEach(function (r) { if (r.tagName === 'MJX-MTR' || r.tagName === 'MJX-MLABELEDTR') rows.push(r); });
+      return rows;
+    }
+    var unsupported = false;
+    function expand(t) {
+      var rows = tableRows(t);
+      if (!rows.length) { line.tokens.push(t); return; }
+      var labels = child(t, 'MJX-LABELS');
+      var lr = labels ? Array.prototype.slice.call(labels.querySelectorAll('mjx-mtr,mjx-mlabeledtr')) : [];
+      rows.forEach(function (r, ri) {
+        if (line.tokens.length || line.label || ri > 0) start();
+        kids(r).forEach(function (cell, ci) {
+          if (cell.tagName !== 'MJX-MTD') return;
+          kids(cell).forEach(function (x) {
+            if (x.tagName === 'MJX-MTABLE') {
+              if (line.tokens.length) start();
+              expand(x);
+            } else flat(x, line.tokens);
+          });
+        });
+        if (lr.length === rows.length && lr[ri]) {
+          var lab = lr[ri].querySelector('mjx-mtext');
+          if (lab) {
+            var l = lab.cloneNode(true);
+            var p = lab.parentElement;
+            if (p && p.id && p.tagName === 'MJX-MTD') l.__alignId = p.id;
+            line.label = l;
+          }
+        } else if (labels && ri === rows.length - 1) {
+          var all = labels.querySelectorAll('mjx-mtext');
+          if (all.length === 1) line.label = all[0].cloneNode(true);
+          else unsupported = true;
+        }
+      });
+    }
+    var top = kids(math).filter(function (n) { return n.tagName !== 'MJX-TSTRUT'; });
+    top.forEach(function (n) {
+      if (n.tagName === 'MJX-MTABLE') expand(n);
+      else flat(n, line.tokens);
+    });
+    lines = lines.filter(function (l) { return l.tokens.length || l.label; });
+    lines.forEach(function (l, i) {
+      if (i === 0) return;
+      while (l.tokens.length) {
+        var t = l.tokens[0];
+        if (t.tagName === 'MJX-MPHANTOM' ||
+            (t.tagName === 'MJX-TEXATOM' && t.children.length === 1 && t.firstElementChild.tagName === 'MJX-MPHANTOM') || t.tagName === 'MJX-MSPACE' ||
+            ((t.tagName === 'MJX-TEXATOM' || t.tagName === 'MJX-MI') && !t.children.length && !t.textContent)) {
+          l.tokens.shift();
+        } else break;
+      }
+    });
+    return {math: math, lines: lines, holder: holder, unsupported: unsupported};
+  }
+
+  function alFirstVisible(tokens, from) {
+    for (var i = from || 0; i < tokens.length; i++) if (alVisible(tokens[i])) return i;
+    return -1;
+  }
+
+  function alDelimiter(t) {
+    if (!t) return '';
+    if (t.tagName === 'MJX-MO' || t.tagName === 'MJX-TEXATOM' || t.tagName === 'MJX-MSUP' || t.tagName === 'MJX-MSUB' || t.tagName === 'MJX-MSUBSUP') {
+      var base = t;
+      if (t.tagName === 'MJX-MSUP' || t.tagName === 'MJX-MSUB' || t.tagName === 'MJX-MSUBSUP') base = t.firstElementChild;
+      if (!base) return '';
+      var g = glyph(base);
+      if (g.length === 1 && '()[]{}\u27e8\u27e9\u230a\u230b\u2308\u2309'.indexOf(g) >= 0) return g;
+    }
+    return '';
+  }
+
+  function alDepths(tokens) {
+    var depth = 0;
+    return tokens.map(function (t) {
+      var s = alDelimiter(t);
+      if (s.length === 1 && ')]}\u27e9\u230b\u2309'.indexOf(s) >= 0) depth = Math.max(0, depth - 1);
+      var d = depth;
+      if (s.length === 1 && '([{\u27e8\u230a\u2308'.indexOf(s) >= 0) depth++;
+      return d;
+    });
+  }
+
+  function alignContinuations() {
+    var units = [], handled = new Set();
+
+    function collect(containers, mode, wrapper) {
+      containers = containers.filter(Boolean);
+      if (!containers.length) return;
+      containers.forEach(function (c) { handled.add(c); });
+      units.push({containers: containers, mode: mode || '', wrapper: wrapper || null});
+    }
+
+    document.querySelectorAll('.eqt-coef').forEach(function (t) {
+      var groups = [], g = null;
+      Array.prototype.forEach.call(t.children, function (c) {
+        if (c.classList.contains('l') && c.classList.contains('f')) {
+          g = {e: [], label: null}; groups.push(g);
+        }
+        if (!g) return;
+        if (c.classList.contains('e')) g.e.push(c);
+        if (c.classList.contains('n')) g.label = c;
+      });
+      groups.forEach(function (g) {
+        var first = g.e[0];
+        if (!first) return;
+        var mode = first.getAttribute('data-eq-layout');
+        if (!mode && g.e.length < 2) return;
+        var cs = [];
+        g.e.forEach(function (e) { var c = e.querySelector('mjx-container'); if (c) cs.push(c); });
+        if (cs.length !== g.e.length) return;
+        collect(cs, mode || 'pack', null);
+        units[units.length - 1].group = g;
+      });
+    });
+
+    document.querySelectorAll('.eqrow[data-eq-layout]').forEach(function (r) {
+      collect(Array.prototype.slice.call(r.querySelectorAll('.eqb mjx-container')), r.getAttribute('data-eq-layout'), r);
+    });
+
+    document.querySelectorAll('.eq-41-centred mjx-container').forEach(function (c) {
+      collect([c], 'centred', null);
+    });
+
+    document.querySelectorAll('article mjx-container[display="true"],#content mjx-container[display="true"]').forEach(function (c) {
+      if (handled.has(c)) return;
+      if (c.closest('.eq-split,.eqt,.def-table,.eq-preserve')) return;
+      collect([c], '', null);
+    });
+
+    units.forEach(function (u) {
+      var c = u.containers[0];
+      if (!c.getBoundingClientRect().width && !c.parentElement.getBoundingClientRect().width) return;
+      if (c.querySelector('mjx-merror,[data-mjx-error]')) return;
+      var extracted = u.containers.map(alExtract);
+      if (extracted.some(function (x) { return !x || x.unsupported; })) return;
+      var lines = [];
+      extracted.forEach(function (x) { lines = lines.concat(x.lines); });
+      if (!lines.length) return;
+
+      /* Preserve independent reading: old equations 195–201 (now 195–198)
+         remain separate expressions and are centred when they fit. */
+      var segments = [], pending = [];
+      lines.forEach(function (l) {
+        pending.push(l);
+        if (l.label) { segments.push({lines: pending, label: l.label}); pending = []; }
+      });
+      if (pending.length) segments.push({lines: pending, label: null});
+
+      var parent = c.parentElement;
+      var coefficient = c.closest('.eqt-coef');
+      var avail;
+      if (coefficient) {
+        var table = coefficient;
+        var lab = u.group && u.group.label;
+        var fs = parseFloat(getComputedStyle(table).fontSize) || 16;
+        var tr = table.getBoundingClientRect();
+        if (window.innerWidth > 640) avail = tr.width - 6 * fs;
+        else avail = tr.width - (lab ? lab.getBoundingClientRect().width : 0) - 0.3 * fs - 4;
+      } else if (u.wrapper && u.wrapper.classList.contains('eq-split')) {
+        var wr = u.wrapper.getBoundingClientRect();
+        var number = u.wrapper.querySelector(':scope > .eqn');
+        var f = parseFloat(getComputedStyle(u.wrapper).fontSize) || 16;
+        avail = window.innerWidth > 640 ? wr.width - 6 * f : wr.width - (number ? number.getBoundingClientRect().width : 0) - .25 * f;
+      } else {
+        var ps = getComputedStyle(parent);
+        avail = parent.getBoundingClientRect().width - (parseFloat(ps.paddingLeft) || 0) - (parseFloat(ps.paddingRight) || 0);
+        avail = Math.min(avail, availableParent(c));
+      }
+      var cstyle = getComputedStyle(c);
+      avail -= (parseFloat(cstyle.paddingLeft) || 0) + (parseFloat(cstyle.paddingRight) || 0);
+      var labelNodes = segments.filter(function (sg) { return sg.label; });
+      if (labelNodes.length) {
+        var lw = 0;
+        c.querySelectorAll('mjx-labels mjx-mtext,.mw-label').forEach(function (l) { lw = Math.max(lw, l.getBoundingClientRect().width); });
+        avail -= lw + .4 * (parseFloat(cstyle.fontSize) || 16);
+      }
+      avail -= 2;
+      if (avail < 40) return;
+
+      /* Measure every token once in a continuous copy of the expression. */
+      var measure = alMake('mjx-math', extracted[0].math.className);
+      measure.classList.add('al-measure');
+      segments.forEach(function (sg) {
+        sg.tokens = [];
+        sg.boundaries = [];
+        sg.lines.forEach(function (l, li) {
+          if (li > 0) sg.boundaries.push(sg.tokens.length);
+          sg.tokens = sg.tokens.concat(l.tokens);
+        });
+        sg.content = alMake('mjx-mrow', 'al-content');
+        sg.tokens.forEach(function (t) { sg.content.appendChild(t); });
+        measure.appendChild(sg.content);
+      });
+      c.appendChild(measure);
+
+      /* Inline coefficient mathematics inherit nothing special; give the
+         measuring area the same typography by leaving it inside this container. */
+      var should = u.mode === 'centred' || u.mode === 'fixed' || u.mode === 'fixed-192' || u.containers.length > 1;
+      segments.forEach(function (sg) {
+        var ts = sg.tokens;
+        sg.depth = alDepths(ts);
+        sg.metrics = ts.map(function (t) {
+          var b = visualBounds([t]);
+          return b.ok ? {l: b.l, r: b.r} : null;
+        });
+        sg.rel = -1;
+        for (var i = 0; i < ts.length; i++) {
+          if (alIsRel(ts[i]) && sg.depth[i] === 0) { sg.rel = i; break; }
+        }
+        if (sg.rel < 0) {
+          for (var j = 0; j < ts.length; j++) {
+            if (alOp(ts[j]) === '=') { sg.rel = j; break; }
+          }
+        }
+        sg.rhs = sg.rel >= 0 ? alFirstVisible(ts, sg.rel + 1) : -1;
+        sg.explicit = sg.lines.slice(1).some(function (l) {
+          var k = alFirstVisible(l.tokens, 0);
+          return k >= 0 && alIsCont(l.tokens[k]);
+        });
+        sg.whole = alWidth(sg, 0, ts.length);
+        if (sg.rel >= 0 && sg.rhs >= 0) {
+          if (sg.explicit && sg.boundaries.some(function (b) { return b > sg.rel; })) should = true;
+          /* Keep separate, explicitly authored equations as separate centred rows. */
+          if ((u.mode || sg.lines.length === 1 || sg.explicit) &&
+              sg.whole > avail + 1 && (u.mode === 'pack' || coefficient || c.__mobileMath || needsWrapForAlign(c, avail))) should = true;
+        }
+      });
+
+      if (!should) { measure.remove(); return; }
+
+      function alWidth(sg, a, b) {
+        var l = Infinity, r = -Infinity;
+        for (var i = a; i < b; i++) {
+          var m = sg.metrics[i];
+          if (m) { l = Math.min(l, m.l); r = Math.max(r, m.r); }
+        }
+        return isFinite(l) ? r - l : 0;
+      }
+      function needsWrapForAlign(container, width) {
+        var b = visualBounds([container]);
+        return b.ok && b.r - b.l > width + 1;
+      }
+
+      segments.forEach(function (sg) {
+        var ts = sg.tokens;
+        var eligible = sg.rel >= 0 && sg.rhs >= 0 &&
+          (u.mode || sg.explicit || (sg.lines.length === 1 && sg.whole > avail + 1));
+
+        if (!eligible) {
+          sg.rows = sg.lines.map(function (l) {
+            var a = ts.indexOf(l.tokens[0]);
+            return {a: a, b: a + l.tokens.length, independent: true};
+          });
+          return;
+        }
+
+        function canBreak(i, level) {
+          if (i <= 0 || i >= ts.length) return false;
+          var t = ts[i], p = ts[i - 1], s = alOp(t), prev = alOp(p);
+          if (!alMetricVisible(t) || !alMetricVisible(p)) return false;
+          var sd = s || alDelimiter(t), pd = prev || alDelimiter(p);
+          if (sd && ',.;:!?)]}\u230b\u2309\u27e9'.indexOf(sd) >= 0) return false;
+          if (pd && '[({{\u230a\u2308\u27e8'.indexOf(pd) >= 0) return false;
+          if (prev && (alIsCont(p) || alIsRel(p))) {
+            /* A relation may end a row only when the complete expression cannot
+               keep them together; even then prefer breaking before the relation. */
+            return false;
+          }
+          if (sg.rel >= 0 && i === sg.rhs) return false;
+          var operator = alIsCont(t) || alIsRel(t);
+          if (level === 1) return sg.depth[i] === 0 && operator;
+          if (level === 2) return operator;
+          if (level === 3) {
+            if (s && '([{\u230a\u2308\u27e8'.indexOf(s) >= 0) return true;
+            if (t.tagName === 'MJX-TEXATOM' && '[({'.indexOf(glyph(t)) >= 0 && glyph(t).length === 1) return true;
+            if (prev === ',' || prev === ';') return true;
+          }
+          if (level === 4) return true;
+          return false;
+        }
+        function alMetricVisible(t) {
+          var i = ts.indexOf(t);
+          return i >= 0 && !!sg.metrics[i];
+        }
+
+        var firstVisible = alFirstVisible(ts, 0);
+        var indent = 0;
+        if (sg.rhs >= 0 && firstVisible >= 0) {
+          var rm = sg.metrics[sg.rhs], fm = sg.metrics[firstVisible];
+          if (rm && fm) indent = Math.max(0, rm.l - fm.l);
+        }
+        sg.indent = indent;
+
+        function packRange(a, b, level, ind, out) {
+          var st = a;
+          while (st < b) {
+            var continuation = st > 0 && st > sg.rel;
+            var room = avail - (continuation ? ind : (st > 0 ? Math.min(ind, 16) : 0));
+            if (alWidth(sg, st, b) <= room + .5) {
+              out.push({a: st, b: b});
+              return;
+            }
+            var candidates = [-1, -1, -1, -1, -1];
+            for (var i = st + 1; i < b; i++) {
+              if (alWidth(sg, st, i) > room + .5) break;
+              for (var lv = 1; lv <= 4; lv++) if (canBreak(i, lv)) candidates[lv] = i;
+            }
+            var best = candidates[1];
+            /* Prefer breaks between outer terms, but use inner operators when
+               that fills the line more completely. */
+            if (candidates[2] > st) {
+              if (best < 0 || (u.mode === 'pack' &&
+                  alWidth(sg, st, candidates[2]) - alWidth(sg, st, best) > room * .18)) best = candidates[2];
+            }
+            if (best < 0) best = candidates[3];
+            if (best < 0) best = candidates[4];
+            if (best < 0) {
+              for (var k = st + 1; k < b; k++) if (canBreak(k, 4)) { best = k; break; }
+              if (best < 0) best = b;
+            }
+            out.push({a: st, b: best});
+            st = best;
+          }
+        }
+
+        function build(level, ind) {
+          var out = [];
+          if (u.mode === 'fixed' || u.mode === 'centred' || (!u.mode && sg.explicit)) {
+            var cuts = [0].concat(sg.boundaries).concat([ts.length]);
+            for (var j = 0; j < cuts.length - 1; j++) if (cuts[j] < cuts[j + 1]) packRange(cuts[j], cuts[j + 1], level, ind, out);
+          } else packRange(0, ts.length, level, ind, out);
+          return out;
+        }
+        function fits(rows, ind) {
+          return rows.every(function (r) {
+            var off = r.a === 0 ? 0 : (r.a > sg.rel ? ind : Math.min(ind, 16));
+            return alWidth(sg, r.a, r.b) + off <= avail + 1;
+          });
+        }
+
+        var rows = build(1, indent);
+        if (!fits(rows, indent)) rows = build(2, indent);
+
+        /* If the continuation anchor leaves too little room on a narrow screen,
+           use additional natural breaks before reducing the indentation. */
+        if (!fits(rows, indent)) {
+          var deeper = build(4, indent);
+          if (fits(deeper, indent)) rows = deeper;
+        }
+        var useIndent = indent;
+        if (!fits(rows, indent) || (indent > avail * .62 && rows.length > 1)) {
+          var options = [.75, .5, .25, 0];
+          for (var oi = 0; oi < options.length; oi++) {
+            useIndent = indent * options[oi];
+            var trial = build(2, useIndent);
+            if (!fits(trial, useIndent)) trial = build(4, useIndent);
+            rows = trial;
+            if (fits(rows, useIndent) && (useIndent <= avail * .62 || useIndent === 0)) break;
+          }
+        }
+        sg.useIndent = useIndent;
+        sg.rows = rows;
+      });
+
+      measure.remove();
+
+      var st = {containers: [], hidden: [], wrapper: null};
+      u.containers.forEach(function (x) {
+        st.containers.push({c: x, nodes: Array.prototype.slice.call(x.childNodes), className: x.className, style: x.getAttribute('style')});
+      });
+      alignedStates.push(st);
+
+      /* Detach old content without losing the nodes saved above. */
+      st.containers[0].nodes.forEach(function (n) { c.removeChild(n); });
+      c.classList.remove('mw-wrapped');
+      c.classList.add('al-layout');
+      c.setAttribute('data-aligned', '1');
+
+      var math = extracted[0].math.cloneNode(false);
+      math.removeAttribute('style');
+      c.appendChild(math);
+      var gridRow = 1;
+
+      segments.forEach(function (sg) {
+        var block = alMake('mjx-mrow', 'mw-row al-block');
+        sg.block = block;
+        sg.rows.forEach(function (r) {
+          var row = alMake('mjx-mrow', 'al-line');
+          var content = alMake('mjx-mrow', 'al-content');
+          for (var i = r.a; i < r.b; i++) content.appendChild(sg.tokens[i]);
+          row.appendChild(content);
+          block.appendChild(row);
+          r.el = row; r.content = content;
+        });
+        math.appendChild(block);
+        if (labelNodes.length) {
+          block.style.gridRow = String(gridRow);
+          block.style.gridColumn = '1';
+          if (sg.label) {
+            var label = alMake('mjx-mrow', 'mw-label');
+            if (sg.label.__alignId) label.id = sg.label.__alignId;
+            label.appendChild(sg.label);
+            label.style.gridRow = String(gridRow);
+            label.style.gridColumn = '2';
+            math.appendChild(label);
+          }
+          gridRow++;
+        }
+      });
+      if (labelNodes.length) c.classList.add('mw-wrapped', 'al-labelled');
+
+      extracted.forEach(function (x, xi) {
+        Array.prototype.forEach.call(x.holder.querySelectorAll('mjx-assistive-mml'), function (m) { c.appendChild(m); });
+        if (xi > 0) {
+          var other = u.containers[xi];
+          var hidden = other.closest('.eqt .e,.eq-line') || other;
+          hidden.classList.add('al-hidden');
+          st.hidden.push(hidden);
+        }
+      });
+      if (u.group && u.group.label && u.containers.length > 1) {
+        var labelCell = u.group.label;
+        st.label = {el: labelCell, style: labelCell.getAttribute('style')};
+        labelCell.style.gridRow = 'span 1';
+      }
+      if (u.wrapper && u.wrapper.classList.contains('eq-split')) {
+        u.wrapper.classList.add('al-combined');
+        st.wrapper = u.wrapper;
+      }
+
+      segments.forEach(function (sg) {
+        var rows = sg.rows.filter(function (r) { return r.content; });
+        if (!rows.length) return;
+        var positions = [];
+        var anchorLine = -1;
+        for (var ri = 0; ri < rows.length; ri++) {
+          if (sg.rel >= rows[ri].a && sg.rel < rows[ri].b) { anchorLine = ri; break; }
+        }
+
+        rows.forEach(function (r, ri) {
+          r.bounds = visualBounds([r.content]);
+          r.cr = r.content.getBoundingClientRect();
+          r.lr = r.el.getBoundingClientRect();
+          positions[ri] = 0;
+        });
+
+        var desired = null;
+        if (anchorLine >= 0 && sg.rhs >= 0) {
+          var ar = rows[anchorLine];
+          if (sg.rhs < ar.b) {
+            var rb = visualBounds([sg.tokens[sg.rhs]]);
+            if (rb.ok && ar.bounds.ok) desired = rb.l - ar.bounds.l;
+          }
+        }
+        var reduced = sg.useIndent !== undefined && sg.indent !== undefined && Math.abs(sg.useIndent - sg.indent) > .5;
+
+        rows.forEach(function (r, ri) {
+          if (!r.bounds.ok) return;
+          if (ri === 0 || r.independent) {
+            positions[ri] = 0;
+          } else if (anchorLine >= 0 && ri > anchorLine && desired !== null) {
+            if (reduced) positions[ri] = sg.useIndent;
+            else {
+              positions[ri] = positions[anchorLine] + desired;
+              r.el.setAttribute('data-continuation', 'aligned');
+            }
+          } else {
+            positions[ri] = Math.min(16, sg.useIndent || 16);
+          }
+          if (reduced && ri > 0) r.el.setAttribute('data-continuation', 'reduced');
+        });
+
+        /* Correct against the actual rendered line widths after positioning. */
+        if (anchorLine > 0) {
+          positions[anchorLine] = 0;
+          rows.forEach(function (r, ri) {
+            if (ri > anchorLine) positions[ri] = reduced ? sg.useIndent : (desired || 0);
+          });
+        }
+
+        var min = Infinity, max = -Infinity;
+        rows.forEach(function (r, ri) {
+          if (!r.bounds.ok) return;
+          min = Math.min(min, positions[ri]);
+          max = Math.max(max, positions[ri] + r.bounds.r - r.bounds.l);
+        });
+        if (!isFinite(min)) return;
+        var blockRect = sg.block.getBoundingClientRect();
+        var centreLeft = blockRect.left, centreRight = blockRect.right;
+        if (labelNodes.length) {
+          var fullRect = c.getBoundingClientRect();
+          var leftShift = (fullRect.left + fullRect.right - blockRect.left - blockRect.right) / 2;
+          centreLeft += leftShift;
+          centreRight += leftShift;
+          /* Keep the whole block within the available space beside its number. */
+          var maxWidth = max - min;
+          if (u.mode !== 'centred' && !(segments.length > 1 && rows.every(function (r) { return r.independent; }))) {
+            var desiredLeft = centreLeft + (centreRight - centreLeft - maxWidth) / 2;
+            var safeLeft = Math.max(blockRect.left, Math.min(desiredLeft, blockRect.right - maxWidth));
+            centreLeft += safeLeft - desiredLeft;
+            centreRight += safeLeft - desiredLeft;
+          }
+        }
+        var base = centreLeft + (centreRight - centreLeft - (max - min)) / 2 - min;
+
+        rows.forEach(function (r, ri) {
+          if (!r.bounds.ok) return;
+          if (r.independent && segments.length > 1) {
+            var independentWidth = r.bounds.r - r.bounds.l;
+            var independentLeft = blockRect.left + (blockRect.width - independentWidth) / 2;
+            if (labelNodes.length) {
+              var full = c.getBoundingClientRect();
+              independentLeft = full.left + (full.width - independentWidth) / 2;
+              independentLeft = Math.max(blockRect.left, Math.min(independentLeft, blockRect.right - independentWidth));
+            }
+            r.content.style.left = (independentLeft - r.bounds.l).toFixed(2) + 'px';
+          } else {
+            var target = base + positions[ri];
+            if (u.mode === 'centred') {
+              var centredWidth = r.bounds.r - r.bounds.l;
+              target = blockRect.left + (blockRect.width - centredWidth) / 2;
+              if (labelNodes.length) {
+                var centredFull = c.getBoundingClientRect();
+                target = centredFull.left + (centredFull.width - centredWidth) / 2;
+                target = Math.max(blockRect.left, Math.min(target, blockRect.right - centredWidth));
+              }
+              r.el.removeAttribute('data-continuation');
+            }
+            r.content.style.left = (target - r.bounds.l).toFixed(2) + 'px';
+          }
+        });
+        sg.block.setAttribute('data-align-rows', String(rows.length));
+      });
+    });
+  }
+
   function fitMath() {
+    resetAlignedMath();
     /* Reset previous alignment transforms before measuring the layout. */
     document.querySelectorAll('[data-number-offset]').forEach(function (e) {
       e.style.transform = '';
       e.removeAttribute('data-number-offset');
     });
     fitMathContents();
+    alignContinuations();
     centreEquationNumbers();
   }
   var fitT = null; function fitSoon() { clearTimeout(fitT); fitT = setTimeout(fitMath, 120); }
