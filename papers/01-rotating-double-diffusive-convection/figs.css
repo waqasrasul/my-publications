@@ -71,3 +71,20 @@
 .p1.p1v .p1-read .rsw{display:inline-block;width:.9em;height:0;border-top:3px solid currentColor;vertical-align:middle;margin-right:.45em}
 .p1.p1v .p1-leg .brk{flex-basis:100%;height:0}
 .p1.p1v[data-p1=f10]{--pr5:var(--pr6)}
+
+/* Review batch: legend moved into the notes below the chart, parameter controls, stacked subplots */
+.p1 .p1-key{display:flex;flex-wrap:wrap;gap:.15rem .9rem;margin:0 0 .25rem;color:var(--ink);font:.82rem/1.35 var(--math)}
+.p1 .p1-key .ki{display:inline-flex;align-items:center;gap:.35rem;max-width:100%}
+.p1 .p1-key .ki.brk{flex-basis:100%;height:0;margin:0}
+.p1 .p1-key em{font-style:normal}
+.p1 .p1-key .sw{display:inline-block;flex:none;width:1.4rem;height:0;border-top:3px solid currentColor}
+.p1 .p1-key .sw.dash{border-top-style:dashed;border-top-width:2px}
+.p1 .p1-key .k{color:var(--c-k)}.p1 .p1-key .r{color:var(--c-r)}.p1 .p1-key .g{color:var(--c-g)}.p1 .p1-key .b{color:var(--c-b)}
+.p1 .p1-notetxt{display:block}
+.p1-params{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.35rem 0 .2rem;max-width:100%}
+.p1-param{display:grid;grid-template-columns:auto minmax(60px,1fr) 5.2em;align-items:center;gap:.4rem;flex:1 1 230px;min-width:0;max-width:100%;font-size:.85rem}
+.p1-param .p1-pl{font-family:var(--math);white-space:nowrap}
+.p1-param input[type=range]{width:100%;min-width:0;margin:0}
+.p1-param input[type=number]{width:5.2em;min-width:0;box-sizing:border-box;font:inherit;font-size:.82rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.p1 .p1-sub{font:600 .88rem var(--math);margin:.5rem 0 .1rem}
+@media (max-width:420px){.p1-param{flex-basis:100%;grid-template-columns:2.6em minmax(50px,1fr) 4.8em}.p1-param input[type=number]{width:4.8em}}
