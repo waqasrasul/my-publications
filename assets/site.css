@@ -389,3 +389,10 @@ mjx-container.al-layout .mw-label{display:block;line-height:1;text-align:right;w
  .eqt.eqt-coef .n{grid-column:3}
  .eqrow.al-combined .eqb{grid-column:2;grid-row:1;width:100%}
 }
+
+/* Packed Linear Stability equations and shared coefficient columns. */
+mjx-container.al-layout .al-tail{display:inline;white-space:nowrap}
+@media(max-width:640px){
+ body[data-slug="01-rotating-double-diffusive-convection"] .eqt.eqt-coef{column-gap:.15em}
+ body[data-slug="01-rotating-double-diffusive-convection"] .eqt.eqt-coef .n{padding-left:.1em}
+}

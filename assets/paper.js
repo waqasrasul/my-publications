@@ -503,8 +503,7 @@
   }
   function alMake(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
-  function resetAlignedMath() {
-    alignedStates.forEach(function (st) {
+  function resetAlignedState(st) {
       st.containers.forEach(function (x) {
         var c = x.c;
         while (c.firstChild) c.removeChild(c.firstChild);
@@ -520,7 +519,10 @@
         if (st.label.style === null) st.label.el.removeAttribute('style');
         else st.label.el.setAttribute('style', st.label.style);
       }
-    });
+  }
+
+  function resetAlignedMath() {
+    alignedStates.forEach(resetAlignedState);
     alignedStates = [];
   }
 
@@ -628,6 +630,8 @@
 
   function alignContinuations() {
     var units = [], handled = new Set();
+    var phoneReview = document.body.getAttribute('data-slug') === '01-rotating-double-diffusive-convection';
+    var phone = window.innerWidth <= 640;
 
     function collect(containers, mode, wrapper) {
       containers = containers.filter(Boolean);
@@ -650,17 +654,21 @@
         var first = g.e[0];
         if (!first) return;
         var mode = first.getAttribute('data-eq-layout');
-        if (!mode && g.e.length < 2) return;
+        if (!phoneReview && !mode && g.e.length < 2) return;
         var cs = [];
         g.e.forEach(function (e) { var c = e.querySelector('mjx-container'); if (c) cs.push(c); });
         if (cs.length !== g.e.length) return;
-        collect(cs, mode || 'pack', null);
+        collect(cs, phoneReview ? 'coef' : (mode || 'pack'), null);
         units[units.length - 1].group = g;
       });
     });
 
     document.querySelectorAll('.eqrow[data-eq-layout]').forEach(function (r) {
-      collect(Array.prototype.slice.call(r.querySelectorAll('.eqb mjx-container')), r.getAttribute('data-eq-layout'), r);
+      var cs = Array.prototype.slice.call(r.querySelectorAll('.eqb mjx-container'));
+      if (r.getAttribute('data-eq-layout') === 'poly') {
+        collect(cs.slice(1), 'poly', r);
+        cs.slice(0, 1).forEach(function (c) { handled.add(c); });
+      } else collect(cs, r.getAttribute('data-eq-layout'), r);
     });
 
     document.querySelectorAll('.eq-41-centred mjx-container').forEach(function (c) {
@@ -673,7 +681,7 @@
       collect([c], '', null);
     });
 
-    units.forEach(function (u) {
+    function layoutUnit(u) {
       var c = u.containers[0];
       if (!c.getBoundingClientRect().width && !c.parentElement.getBoundingClientRect().width) return;
       if (c.querySelector('mjx-merror,[data-mjx-error]')) return;
@@ -712,6 +720,30 @@
         avail = parent.getBoundingClientRect().width - (parseFloat(ps.paddingLeft) || 0) - (parseFloat(ps.paddingRight) || 0);
         avail = Math.min(avail, availableParent(c));
       }
+      var packed = phoneReview && ['coef','poly','fit','eq101','packed'].indexOf(u.mode) >= 0;
+      if (packed) {
+        /* Use the actual space available beside the equation number. */
+        var pc = getComputedStyle(parent), prc = parent.getBoundingClientRect();
+        avail = prc.width - (parseFloat(pc.paddingLeft) || 0) - (parseFloat(pc.paddingRight) || 0);
+        var numberCell = coefficient ? (u.group && u.group.label) :
+          (u.wrapper && u.wrapper.querySelector(':scope > .eqn'));
+        if (numberCell) {
+          var nr = visualBounds([numberCell]);
+          if (nr.ok) {
+            var rightLimit = Math.min(prc.right - (parseFloat(pc.paddingRight) || 0), nr.l - 4);
+            avail = Math.min(avail, rightLimit - prc.left - (parseFloat(pc.paddingLeft) || 0));
+          }
+        }
+        avail = Math.min(avail, availableParent(c));
+        if (phone && numberCell) {
+          var outerRow = coefficient || u.wrapper;
+          var outerRect = outerRow.getBoundingClientRect();
+          var outerStyle = getComputedStyle(outerRow);
+          u.fullWidth = outerRect.right - (parseFloat(outerStyle.paddingRight) || 0) - prc.left - (parseFloat(pc.paddingLeft) || 0) - 2;
+          u.numberCell = numberCell;
+        }
+        avail += 1; /* compensated by the one-pixel safety margin below */
+      }
       var cstyle = getComputedStyle(c);
       avail -= (parseFloat(cstyle.paddingLeft) || 0) + (parseFloat(cstyle.paddingRight) || 0);
       var labelNodes = segments.filter(function (sg) { return sg.label; });
@@ -741,7 +773,17 @@
 
       /* Inline coefficient mathematics inherit nothing special; give the
          measuring area the same typography by leaving it inside this container. */
-      var should = u.mode === 'centred' || u.mode === 'fixed' || u.mode === 'fixed-192' || u.containers.length > 1;
+      /* Equation 65 stays on one line when a modest reduction in size is enough. */
+      if (u.mode === 'fit' && segments.length === 1 && phone) {
+        var fitSg = segments[0];
+        var fb = visualBounds([fitSg.content]);
+        if (fb.ok && fb.r - fb.l > avail + .5) {
+          var ratio = (avail - 1) / (fb.r - fb.l);
+          if (ratio >= .82) fitSg.shrink = ratio;
+        }
+      }
+
+      var should = u.mode === 'coef' || u.mode === 'poly' || u.mode === 'centred' || u.mode === 'fixed' || u.mode === 'fixed-192' || u.containers.length > 1;
       segments.forEach(function (sg) {
         var ts = sg.tokens;
         sg.depth = alDepths(ts);
@@ -768,7 +810,7 @@
           if (sg.explicit && sg.boundaries.some(function (b) { return b > sg.rel; })) should = true;
           /* Keep separate, explicitly authored equations as separate centred rows. */
           if ((u.mode || sg.lines.length === 1 || sg.explicit) &&
-              sg.whole > avail + 1 && (u.mode === 'pack' || coefficient || c.__mobileMath || needsWrapForAlign(c, avail))) should = true;
+              sg.whole > avail + (u.mode === 'fit' ? .5 : 1) && (u.mode === 'pack' || coefficient || c.__mobileMath || needsWrapForAlign(c, avail))) should = true;
         }
       });
 
@@ -884,24 +926,204 @@
           });
         }
 
-        var rows = build(1, indent);
-        if (!fits(rows, indent)) rows = build(2, indent);
+        var rows, useIndent;
+        if (packed) {
+          var targetIndent = indent;
+          if (u.mode === 'poly') targetIndent = 0;
+          if (u.mode === 'eq101' && sg.rel >= 0 && sg.metrics[sg.rel] && firstVisible >= 0) {
+            targetIndent = Math.max(0, sg.metrics[sg.rel].l - sg.metrics[firstVisible].l);
+          }
 
-        /* If the continuation anchor leaves too little room on a narrow screen,
-           use additional natural breaks before reducing the indentation. */
-        if (!fits(rows, indent)) {
-          var deeper = build(4, indent);
-          if (fits(deeper, indent)) rows = deeper;
-        }
-        var useIndent = indent;
-        if (!fits(rows, indent) || (indent > avail * .62 && rows.length > 1)) {
-          var options = [.75, .5, .25, 0];
-          for (var oi = 0; oi < options.length; oi++) {
-            useIndent = indent * options[oi];
-            var trial = build(2, useIndent);
-            if (!fits(trial, useIndent)) trial = build(4, useIndent);
-            rows = trial;
-            if (fits(rows, useIndent) && (useIndent <= avail * .62 || useIndent === 0)) break;
+          function prevVisible(i) {
+            for (var k = i - 1; k >= 0; k--) if (sg.metrics[k]) return k;
+            return -1;
+          }
+          function validBreak(i) {
+            if (i <= 0 || i >= ts.length || !sg.metrics[i]) return false;
+            var pi = prevVisible(i);
+            if (pi < 0) return false;
+            var t = ts[i], prevToken = ts[pi];
+            var op = alOp(t), po = alOp(prevToken);
+            if (i === sg.rel || i === sg.rhs) return false;
+            if (sg.rel >= 0 && i <= sg.rel) return false;
+            var d = op || alDelimiter(t), pd = po || alDelimiter(prevToken);
+            if (d && ',.;:!?)]}\u27e9\u230b\u2309'.indexOf(d) >= 0) return false;
+            if (pd && '([{\u27e8\u230a\u2308'.indexOf(pd) >= 0) return false;
+            if (po && (alIsCont(prevToken) || alIsRel(prevToken))) return false;
+            return true;
+          }
+          function topBreak(i) {
+            if (i <= 0 || i >= ts.length || sg.depth[i] !== 0 || !validBreak(i)) return false;
+            var op = alOp(ts[i]);
+            if (op === '+' || op === '\u2212' || op === '-') return true;
+            return u.mode !== 'fit' && op === '\u00d7';
+          }
+
+          if (sg.shrink) {
+            rows = [{a: 0, b: ts.length}];
+            useIndent = 0;
+          } else {
+            var packMeasured = function (ind) {
+              var out = [], st = 0;
+              while (st < ts.length) {
+                var lineAvail = avail;
+                if (u.extended && u.extended[out.length] && u.fullWidth > avail) lineAvail = u.fullWidth;
+                var room = lineAvail - (st > 0 ? ind : 0);
+                if (alWidth(sg, st, ts.length) <= room + .5) {
+                  out.push({a: st, b: ts.length});
+                  break;
+                }
+                var lastTop = -1, inner = [];
+                for (var i = st + 1; i < ts.length; i++) {
+                  if (alWidth(sg, st, i) > room + .5) break;
+                  if (topBreak(i)) lastTop = i;
+                  else if (u.mode !== 'fit' && sg.depth[i] > 0 && alIsCont(ts[i]) && validBreak(i)) inner.push(i);
+                }
+                var best = lastTop;
+                var boundary = lastTop > st ? lastTop : st;
+                var termEnd = ts.length;
+                for (var j = boundary + 1; j < ts.length; j++) {
+                  if (topBreak(j)) { termEnd = j; break; }
+                }
+                var continuationRoom = avail - ind;
+                var oversized = alWidth(sg, boundary, termEnd) > (boundary === 0 ? avail : continuationRoom) + .5;
+                /* A term that is itself too wide must be split internally.
+                   Fill the current line before moving the remainder down. */
+                if (u.mode !== 'fit' && (lastTop < 0 || oversized)) {
+                  var later = inner.filter(function (k) { return k > lastTop; });
+                  if (later.length) {
+                    var furthest = later[later.length - 1];
+                    var chosen = furthest;
+                    /* Prefer a shallower break when it fills essentially the same width. */
+                    for (var q = later.length - 2; q >= 0; q--) {
+                      var z = later[q];
+                      if (alWidth(sg, z, furthest) > room * .08) break;
+                      if (sg.depth[z] < sg.depth[chosen]) chosen = z;
+                    }
+                    best = chosen;
+                  }
+                  /* Also consider a break between adjacent factors only when no
+                     suitable operator exists, or when an oversized term leaves a
+                     substantial unused part of the line. */
+                  var filled = best > st ? alWidth(sg, st, best) : 0;
+                  if (room - filled > room * .16) {
+                    var factor = -1;
+                    for (var fct = st + 1; fct < termEnd; fct++) {
+                      if (alWidth(sg, st, fct) > room + .5) break;
+                      if (!validBreak(fct) || sg.depth[fct] > 1) continue;
+                      var pv = prevVisible(fct);
+                      var before = alDelimiter(ts[pv]);
+                      var after = alDelimiter(ts[fct]);
+                      var closed = before && ')]}\u27e9\u230b\u2309'.indexOf(before) >= 0;
+                      var opened = after && '([{\u27e8\u230a\u2308'.indexOf(after) >= 0;
+                      if ((closed || opened) && !alIsCont(ts[fct]) && !alIsRel(ts[fct])) {
+                        /* Do not separate a function-like prefix from its opening bracket
+                           unless the preceding token closes another group. */
+                        if (closed) factor = fct;
+                      }
+                    }
+                    if (factor > st && (best < 0 || alWidth(sg, st, factor) > filled + room * .08)) best = factor;
+                  }
+                }
+                /* If the next complete term leaves much of this line unused,
+                   continue into it at an operator of the outer grouping. */
+                if (u.mode !== 'fit' && u.mode !== 'poly' && lastTop > st) {
+                  var topFill = alWidth(sg, st, lastTop);
+                  if (topFill < room * .88) {
+                    var fillChoices = inner.filter(function (k) {
+                      return k > lastTop && sg.depth[k] <= 2;
+                    });
+                    if (fillChoices.length) {
+                      var fillBest = best;
+                      fillChoices.forEach(function (k) {
+                        var penalty = sg.depth[k] <= 1 ? 0 : room * .045;
+                        var currentPenalty = fillBest > st && sg.depth[fillBest] > 1 ? room * .045 : 0;
+                        if (fillBest <= st || alWidth(sg, st, k) - penalty > alWidth(sg, st, fillBest) - currentPenalty) fillBest = k;
+                      });
+                      if (fillBest > st && alWidth(sg, st, fillBest) > topFill + room * .08) best = fillBest;
+                    }
+                  }
+                }
+                /* The polynomial in (39) starts with a long bracketed term.
+                   Fill its first continuation line inside that term, preferring
+                   a natural break that keeps the whole equation to three lines. */
+                if (u.mode === 'poly') {
+                  var polyChoices = inner.filter(function (k) { return k > lastTop; });
+                  for (var pcandidate = st + 1; pcandidate < ts.length; pcandidate++) {
+                    if (alWidth(sg, st, pcandidate) > room + .5) break;
+                    if (pcandidate <= lastTop || !validBreak(pcandidate)) continue;
+                    var preceding = ts[prevVisible(pcandidate)];
+                    var closing = alDelimiter(preceding);
+                    if (sg.depth[pcandidate] <= 1 && closing && ')]}'.indexOf(closing) >= 0 &&
+                        ts[pcandidate].tagName === 'MJX-MFRAC') polyChoices.push(pcandidate);
+                  }
+                  polyChoices.sort(function (x, y) { return x - y; });
+                  var polyBest = lastTop;
+                  var baseFill = lastTop > st ? alWidth(sg, st, lastTop) : 0;
+                  if (room - baseFill > room * .2) {
+                    polyChoices.forEach(function (k) {
+                      if (sg.depth[k] <= 1) polyBest = k;
+                    });
+                  }
+                  if (polyBest > st) best = polyBest;
+                }
+                if (best <= st) {
+                  for (var nx = st + 1; nx < ts.length; nx++) {
+                    if (topBreak(nx)) { best = nx; break; }
+                  }
+                  if (best <= st) best = ts.length;
+                }
+                out.push({a: st, b: best});
+                st = best;
+              }
+              return out;
+            };
+            var measuredFits = function (rr, ind) {
+              return rr.every(function (r, ri) {
+                var limit = u.extended && u.extended[ri] && u.fullWidth > avail ? u.fullWidth : avail;
+                return alWidth(sg, r.a, r.b) + (ri > 0 ? ind : 0) <= limit + 1;
+              });
+            };
+            rows = packMeasured(targetIndent);
+            useIndent = targetIndent;
+            if (rows.length > 1 && targetIndent > 0) {
+              var alignmentOptions = [];
+              if (sg.rel >= 0 && sg.metrics[sg.rel] && firstVisible >= 0 && u.mode !== 'eq101') {
+                var eqIndent = Math.max(0, sg.metrics[sg.rel].l - sg.metrics[firstVisible].l);
+                if (eqIndent < targetIndent) alignmentOptions.push(eqIndent);
+              }
+              alignmentOptions.push(0);
+              alignmentOptions.forEach(function (alternative) {
+                if (!phone && measuredFits(rows, useIndent)) return;
+                var trial = packMeasured(alternative);
+                if (!measuredFits(rows, useIndent) && measuredFits(trial, alternative) ||
+                    measuredFits(trial, alternative) && trial.length < rows.length) {
+                  rows = trial;
+                  useIndent = alternative;
+                }
+              });
+            }
+          }
+        } else {
+          var rows = build(1, indent);
+          if (!fits(rows, indent)) rows = build(2, indent);
+
+          /* If the continuation anchor leaves too little room on a narrow screen,
+             use additional natural breaks before reducing the indentation. */
+          if (!fits(rows, indent)) {
+            var deeper = build(4, indent);
+            if (fits(deeper, indent)) rows = deeper;
+          }
+          var useIndent = indent;
+          if (!fits(rows, indent) || (indent > avail * .62 && rows.length > 1)) {
+            var options = [.75, .5, .25, 0];
+            for (var oi = 0; oi < options.length; oi++) {
+              useIndent = indent * options[oi];
+              var trial = build(2, useIndent);
+              if (!fits(trial, useIndent)) trial = build(4, useIndent);
+              rows = trial;
+              if (fits(rows, useIndent) && (useIndent <= avail * .62 || useIndent === 0)) break;
+            }
           }
         }
         sg.useIndent = useIndent;
@@ -915,6 +1137,7 @@
         st.containers.push({c: x, nodes: Array.prototype.slice.call(x.childNodes), className: x.className, style: x.getAttribute('style')});
       });
       alignedStates.push(st);
+      u.state = st;
 
       /* Detach old content without losing the nodes saved above. */
       st.containers[0].nodes.forEach(function (n) { c.removeChild(n); });
@@ -969,7 +1192,7 @@
         st.label = {el: labelCell, style: labelCell.getAttribute('style')};
         labelCell.style.gridRow = 'span 1';
       }
-      if (u.wrapper && u.wrapper.classList.contains('eq-split')) {
+      if (u.wrapper && u.wrapper.classList.contains('eq-split') && u.mode !== 'poly') {
         u.wrapper.classList.add('al-combined');
         st.wrapper = u.wrapper;
       }
@@ -1076,6 +1299,184 @@
           }
         });
         sg.block.setAttribute('data-align-rows', String(rows.length));
+
+        if (packed && rows.length) {
+          c.classList.add('al-packed');
+          rows.forEach(function (r, ri) {
+            if (!r.bounds.ok) return;
+            var x = null;
+            var rr = sg.block.getBoundingClientRect();
+            if (u.mode === 'poly') {
+              x = rr.left;
+              r.el.removeAttribute('data-continuation');
+            } else {
+              var left0 = rr.left + Math.max(0, (rr.width - (max - min)) / 2);
+              if (u.extended) left0 = rr.left + Math.max(0, (u.fullWidth + 2 - (max - min)) / 2);
+              if (u.mode === 'eq101') {
+                x = left0 + (ri > 0 ? sg.useIndent : 0);
+                if (ri > 0) r.el.setAttribute('data-continuation', sg.useIndent === 0 ? 'reduced' : 'equals');
+              } else if (u.extended && u.mode !== 'coef') {
+                x = left0 + positions[ri];
+              }
+            }
+            if (x !== null) r.content.style.left = (x - r.bounds.l).toFixed(2) + 'px';
+          });
+          if (sg.shrink) {
+            var shrunk = rows[0];
+            var blockNow = sg.block.getBoundingClientRect();
+            shrunk.content.style.transformOrigin = 'left center';
+            shrunk.content.style.transform = 'scale(' + sg.shrink.toFixed(4) + ')';
+            var current = visualBounds([shrunk.content]);
+            var desiredLeft = blockNow.left + Math.max(0, (blockNow.width - (current.r - current.l)) / 2);
+            var oldLeft = parseFloat(shrunk.content.style.left) || 0;
+            shrunk.content.style.left = (oldLeft + desiredLeft - current.l).toFixed(2) + 'px';
+
+          }
+        }
+      });
+    }
+
+    units.forEach(layoutUnit);
+
+    /* On phones, use the space above or below a vertically centred number
+       when the glyphs of a line do not overlap that number. */
+    if (phoneReview && phone) {
+      units.forEach(function (u) {
+        var c = u.containers[0];
+        if (!u.state || !u.numberCell || !c.classList.contains('al-packed') || u.mode === 'fit') return;
+        var lines = Array.prototype.slice.call(c.querySelectorAll('.al-line'));
+        if (lines.length < 2) return;
+        var whole = visualBounds([c.querySelector('.al-block')]);
+        var label = visualBounds([u.numberCell]);
+        if (!whole.ok || !label.ok) return;
+        var lh = label.b - label.t;
+        var centre = (whole.t + whole.b) / 2;
+        var lt = centre - lh / 2, lb = centre + lh / 2;
+        var extended = lines.map(function (line) {
+          var b = visualBounds([line]);
+          if (!b.ok) return false;
+          if (b.b <= lt - 1 || b.t >= lb + 1) return true;
+          /* Tall fractions on the left need not prevent the right-hand end
+             of the same line from using space above or below the number. */
+          var rightGlyphs = Array.prototype.filter.call(line.querySelectorAll('mjx-c,mjx-line'), function (g) {
+            return !g.closest('mjx-assistive-mml,.mw-label') && g.getBoundingClientRect().left >= b.r - 45;
+          });
+          var right = visualBounds(rightGlyphs);
+          return right.ok && (right.b <= lt - 1 || right.t >= lb + 1);
+        });
+        if (!extended.some(Boolean)) return;
+
+        function restore() {
+          resetAlignedState(u.state);
+          alignedStates.splice(alignedStates.indexOf(u.state), 1);
+          u.state = null;
+        }
+        var originalFirst = visualBounds([lines[0].firstElementChild]);
+        var originalWidth = originalFirst.r - originalFirst.l;
+        var originalCount = lines.length;
+        restore();
+        u.extended = extended;
+        layoutUnit(u);
+
+        var newLines = Array.prototype.slice.call(c.querySelectorAll('.al-line'));
+        var valid = u.state && newLines.length > 0 && newLines.length <= originalCount;
+        if (valid && newLines.length > 1) {
+          var nb = visualBounds([c.querySelector('.al-block')]);
+          var nc = (nb.t + nb.b) / 2;
+          var top = nc - lh / 2, bottom = nc + lh / 2;
+          newLines.forEach(function (line) {
+            Array.prototype.forEach.call(line.querySelectorAll('mjx-c,mjx-line,mjx-stretchy-v'), function (g) {
+              if (g.closest('mjx-assistive-mml,.mw-label')) return;
+              var q = g.getBoundingClientRect();
+              if (!(q.width || q.height)) return;
+              if (q.right > label.l - 4 && q.bottom > top - 1 && q.top < bottom + 1) valid = false;
+              var outer = (c.closest('.eqt-coef,.eqrow') || c).getBoundingClientRect();
+              if (q.right > outer.right + .5) valid = false;
+            });
+          });
+          var newFirst = visualBounds([newLines[0].firstElementChild]);
+          if (newLines.length === originalCount && newFirst.r - newFirst.l < originalWidth - .5) valid = false;
+        } else valid = false;
+
+        if (!valid) {
+          if (u.state) restore();
+          u.extended = null;
+          layoutUnit(u);
+        }
+      });
+    }
+
+    if (phoneReview) alignCoefficientGroups(phone);
+  }
+
+  function alignCoefficientGroups(phone) {
+    document.querySelectorAll('.eqt-coef').forEach(function (table) {
+      var items = [];
+      Array.prototype.forEach.call(table.querySelectorAll('.e > mjx-container.al-packed'), function (c) {
+        if (!c.getClientRects().length) return;
+        var block = c.querySelector('.al-block');
+        if (!block) return;
+        var lines = Array.prototype.slice.call(block.children);
+        if (!lines.length) return;
+        var first = lines[0].firstElementChild;
+        var eq = Array.prototype.slice.call(first.children).filter(function (t) { return alOp(t) === '='; })[0];
+        if (!eq && first.querySelector('.al-tail')) eq = Array.prototype.slice.call(first.querySelector('.al-tail').children).filter(function(t){return alOp(t)==='=';})[0];
+        if (!eq) return;
+        items.push({c: c, block: block, lines: lines, eq: eq});
+      });
+      if (!items.length) return;
+
+      var maxEq = 0;
+      items.forEach(function (it) {
+        var b = visualBounds([it.lines[0].firstElementChild]), e = visualBounds([it.eq]);
+        it.left = b.l;
+        it.eqOffset = e.l - b.l;
+        maxEq = Math.max(maxEq, it.eqOffset);
+      });
+
+      /* Keep both the left-hand coefficients and their equals signs in columns. */
+      items.forEach(function (it) {
+        var delta = maxEq - it.eqOffset;
+        if (delta > .15) {
+          var first = it.lines[0].firstElementChild;
+          var tail = first.querySelector(':scope > .al-tail');
+          if (!tail) {
+            tail = alMake('mjx-mrow', 'al-tail');
+            first.insertBefore(tail, it.eq);
+            var n = it.eq;
+            while (n) {
+              var next = n.nextSibling;
+              tail.appendChild(n);
+              n = next;
+            }
+          }
+          tail.style.marginLeft = delta.toFixed(2) + 'px';
+        }
+      });
+
+      var groupWidth = 0;
+      items.forEach(function (it) {
+        it.positions = it.lines.map(function (line, li) {
+          var b = visualBounds([line.firstElementChild]);
+          var offset = li === 0 ? 0 : Math.max(0, b.l - it.left);
+          return {content: line.firstElementChild, bounds: b, offset: offset};
+        });
+        it.positions.forEach(function (p) {
+          if (p.bounds.ok) groupWidth = Math.max(groupWidth, p.offset + p.bounds.r - p.bounds.l);
+        });
+      });
+
+      var firstRect = items[0].block.getBoundingClientRect();
+      var available = Infinity;
+      items.forEach(function (it) { available = Math.min(available, it.block.getBoundingClientRect().width); });
+      var start = firstRect.left + (phone ? 0 : Math.max(0, (available - groupWidth) / 2));
+      table.setAttribute('data-coef-aligned', '1');
+      items.forEach(function (it) {
+        it.positions.forEach(function (p) {
+          if (!p.bounds.ok) return;
+          var currentLeft = parseFloat(p.content.style.left) || 0;
+          p.content.style.left = (currentLeft + start + p.offset - p.bounds.l).toFixed(2) + 'px';
+        });
       });
     });
   }
