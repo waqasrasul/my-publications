@@ -1092,6 +1092,92 @@
             };
             rows = packMeasured(targetIndent);
             useIndent = targetIndent;
+            if (u.mode !== 'fit' && u.mode !== 'poly' && rows.length > 1) {
+              /* Merge the final line whenever it fits on the preceding line. */
+              while (rows.length > 1) {
+                var last = rows[rows.length - 1], beforeLast = rows[rows.length - 2];
+                var merged = rows.slice(0, -2).concat([{a: beforeLast.a, b: last.b}]);
+                if (!measuredFits(merged, targetIndent)) break;
+                /* Use a strict fit for merging, without the tolerance above. */
+                var mi = merged.length - 1;
+                var ml = u.extended && u.extended[mi] && u.fullWidth > avail ? u.fullWidth : avail;
+                ml -= mi > 0 ? targetIndent : (u.firstShift || 0);
+                if (alWidth(sg, beforeLast.a, last.b) > ml + .5) break;
+                rows = merged;
+              }
+
+              /* Search complete layouts to fill the lines and, where possible,
+                 avoid an additional line containing only a short remainder. */
+              var cutsSet = {};
+              cutsSet[0] = true; cutsSet[ts.length] = true;
+              rows.forEach(function (r) { cutsSet[r.a] = true; cutsSet[r.b] = true; });
+              for (var ci = sg.rhs + 1; ci < ts.length; ci++) {
+                if (!validBreak(ci)) continue;
+                var previous = ts[prevVisible(ci)];
+                var close = alDelimiter(previous);
+                if (alIsCont(ts[ci]) || (close && ')]}\u27e9\u230b\u2309'.indexOf(close) >= 0)) cutsSet[ci] = true;
+              }
+              var cutsList = Object.keys(cutsSet).map(Number).sort(function (x, y) { return x - y; });
+
+              function lineRoom(li) {
+                var limit = u.extended && u.extended[li] && u.fullWidth > avail ? u.fullWidth : avail;
+                return limit - (li > 0 ? targetIndent : (u.firstShift || 0));
+              }
+              function breakPenalty(end) {
+                if (end === ts.length) return 0;
+                if (topBreak(end)) return 0;
+                if (alIsCont(ts[end])) return sg.depth[end] <= 1 ? .12 : .25 + .08 * sg.depth[end];
+                return 1.1;
+              }
+              var layer = {};
+              layer[0] = {cost: 0, path: []};
+              var optimized = null;
+              for (var lineNo = 0; lineNo < rows.length; lineNo++) {
+                var nextLayer = {}, capacity = lineRoom(lineNo);
+                Object.keys(layer).forEach(function (key) {
+                  var start = Number(key), state = layer[key];
+                  var at = cutsList.indexOf(start);
+                  for (var zc = at + 1; zc < cutsList.length; zc++) {
+                    var end = cutsList[zc];
+                    var widthNow = alWidth(sg, start, end);
+                    if (widthNow > capacity + .5) break;
+                    var unused = Math.max(0, capacity - widthNow) / Math.max(1, capacity);
+                    var cost = state.cost + breakPenalty(end);
+                    if (end < ts.length) cost += unused * unused * (12 / (1 + lineNo * .15));
+                    else if (lineNo > 0 && unused > .7) cost += 2;
+                    if (!nextLayer[end] || cost < nextLayer[end].cost) {
+                      nextLayer[end] = {cost: cost, path: state.path.concat([{a: start, b: end}])};
+                    }
+                  }
+                });
+                layer = nextLayer;
+                if (layer[ts.length]) { optimized = layer[ts.length].path; break; }
+                if (!Object.keys(layer).length) break;
+              }
+              if (optimized && optimized.length && optimized.length < rows.length) rows = optimized;
+
+              /* Move more content onto an underfilled line only at a + or −
+                 (or multiplication) operator, never inside an adjacent product. */
+              if (phone) {
+                for (var ei = 0; ei < rows.length - 1; ei++) {
+                  var current = rows[ei], following = rows[ei + 1];
+                  var availableNow = lineRoom(ei), chosenEnd = current.b;
+                  for (var ek = current.b + 1; ek < following.b; ek++) {
+                    if (alWidth(sg, current.a, ek) > availableNow + .5) break;
+                    if (validBreak(ek) && alIsCont(ts[ek])) chosenEnd = ek;
+                  }
+                  if (chosenEnd > current.b &&
+                      alWidth(sg, current.a, chosenEnd) - alWidth(sg, current.a, current.b) >= 12) {
+                    /* Do not turn the following line into a very short remainder. */
+                    if (ei + 1 < rows.length - 1 ||
+                        alWidth(sg, chosenEnd, following.b) >= lineRoom(ei + 1) * .3) {
+                      rows[ei] = {a: current.a, b: chosenEnd};
+                      rows[ei + 1] = {a: chosenEnd, b: following.b};
+                    }
+                  }
+                }
+              }
+            }
           }
         } else {
           var rows = build(1, indent);
