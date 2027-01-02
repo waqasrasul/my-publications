@@ -111,7 +111,7 @@ $$p,\,u \in C^{\infty}\!\left(\mathbb{R}^n \times [0,\infty)\right). \tag{11}$$
 ## Begin Proof
 1.  Begin by noting ${\widehat{u}}^{0}\left( \overline{x},0 \right) = {\widehat{u}}_{0}$ can be any divergent-free vector field. Taking for example $\alpha = 1$, then the partial derivative of ${\widehat{u}}_{0} = \frac{\sqrt{x^{2} + y^{2} + z^{2}}}{\alpha} = \frac{\left| \overline{x} \right|}{\alpha}$ with respect to $\overline{x}$ will satisfy Equation (4) of Conjecture A.
 
-    - **a)** ${\widehat{u}}_{0} = \frac{\left| \overline{x} \right|}{\alpha}$ $\leq C_{\alpha K}\ \left( 1 + \left| \overline{x} \right| \right)^{- K}\ $can be re-written $\frac{\left| \overline{x} \right|}{\alpha}\left( 1 + \left| \overline{x} \right| \right)^{K} \leq C_{\alpha K}\  \Longrightarrow \ {\widehat{u}}_{0}\left( 1 + {\widehat{u}}_{0}\alpha \right)^{K} \leq C_{\alpha K}\ $.
+    - **a)** ${\widehat{u}}_{0} = \frac{\left| \overline{x} \right|}{\alpha}$ $\leq C_{\alpha K}\ \left( 1 + \left| \overline{x} \right| \right)^{- K}\ $can be re-written \(\frac{\left| \overline{x} \right|}{\alpha}\left( 1 + \left| \overline{x} \right| \right)^{K} \leq C_{\alpha K}\  \Longrightarrow \ {\widehat{u}}_{0}\left( 1 + {\widehat{u}}_{0}\alpha \right)^{K} \leq C_{\alpha K}\).
 
     - **b)** $\left| {\widehat{u}}_{0} \right| = \sqrt{u_{0}^{2} + v_{0}^{2} + w_{0}^{2}} = \sqrt{3}{\widehat{u}}_{0} = \sqrt{3}\frac{\left| \overline{x} \right|}{\alpha}$ and then combining with the above point
 
@@ -181,13 +181,13 @@ $$p,\,u \in C^{\infty}\!\left(\mathbb{R}^n \times [0,\infty)\right). \tag{11}$$
 
 17. Both the above can only be true if $\widehat{u}\left( \overline{x},t \right)$ is a function with roots and $\widehat{p}\left( \overline{x},t \right)$ is not a function of $\overline{x} \in \mathbb{R}^{3}$. And so, taking an infinite linear combination of the **functions only with roots** will give one function in $\mathbb{R}^{3}\ \forall\ \text{time}$. Taking the hats off and dropping the extra dimensions in $p$ you get;
 
-    - **a)** <span id="_Ref160198083" class="anchor"></span>$u\left( \overline{x},t \right) = \frac{n\sqrt{3}}{t + \alpha}(1,1,1)$ – where$\text{ }n\mathbb{\in Z}$, thus satisfying incompressibility.
+    - **a)** <span id="_Ref160198083" class="anchor"></span>$u\left( \overline{x},t \right) = \frac{n\sqrt{3}}{t + \alpha}(1,1,1)$ – where$\text{ }n \in \mathbb{Z}$, thus satisfying incompressibility.
 
     - **b)** $p(t) = \text{constant}$. Furthermore, looking at equation (6) in C.L.Fefferman;
 
     - **c)** $p(t) \in C^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)\ \text{but since }p\text{ is a constant}\ p(t) \in C^{\infty}\lbrack 0,\infty) \Rightarrow p(t) \in \lbrack 0,\infty)$.
 
-18. For $u$, C.L.Fefferman also notes in his paper that ${u^{0} = u}_{0}$ is a $C^{\infty}$ divergent vector field on $\mathbb{R}^{n}$. We know that $n = 3,$ so $u\left( \overline{x},t \right)$ must be a $C^{\infty}$ divergent vector field. It follows that ${ {u^{0}(\overline{x}) \in C}^{\infty}\left( \mathbb{R}^{n} \right) \Longrightarrow u\left( \overline{x},t \right) \in C}^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)$.
+18. For $u$, C.L.Fefferman also notes in his paper that ${u^{0} = u}_{0}$ is a $C^{\infty}$ divergent vector field on $\mathbb{R}^{n}$. We know that $n = 3,$ so $u\left( \overline{x},t \right)$ must be a $C^{\infty}$ divergent vector field. It follows that $u^{0}(\overline{x}) \in C^{\infty}\left( \mathbb{R}^{n} \right) \Longrightarrow u\left( \overline{x},t \right) \in C^{\infty}\left( \mathbb{R}^{n} \times \lbrack 0,\infty) \right)$.
 
 19. $\therefore$ Conjecture A is false based on points **17.a)-17.c)** of this proof, as $\exists$ only one smooth function $u$ on $\mathbb{R}^{3} \times \lbrack 0,\infty)$<span id="_Ref159594542" class="anchor"></span> and one function $p \in \lbrack 0,\infty)$. Conjecture A will only be logically true IFF $p \in \mathbb{R}^{3} \times \lbrack 0,\infty)$.
 
@@ -239,7 +239,7 @@ where $(c_{1},c_{2},c_{3})$ and $(l_{1},l_{2},l_{3})$ are constants. Taking $c_{
 
 8.  <span id="_Ref160198046" class="anchor"></span>$u(x,y,z,t) = \frac{\widehat{m}}{t + \alpha} = u(\widehat{m},t)$
 
-where $\widehat{m} = m(1,1,1)\ \text{and}\ m\mathbb{\in Z}$, $t \geq 0\ $and $\alpha$ is a small positive perturbation. So, velocity in the $x,\ y,\ z$ directions follow the same profile. At $t = 0,$ this will be very large if $\alpha \ll m$ and at $m = 0$ the velocity vanishes. Additionally, the Von-Neuman boundary condition also vanishes since the expression in **8** is an integer. Note that the general solution captures the same profile in **17.a)** when $m = \sqrt{3}$ and $n = 1$.
+where $\widehat{m} = m(1,1,1)\ \text{and}\ m \in \mathbb{Z}$, $t \geq 0\ $and $\alpha$ is a small positive perturbation. So, velocity in the $x,\ y,\ z$ directions follow the same profile. At $t = 0,$ this will be very large if $\alpha \ll m$ and at $m = 0$ the velocity vanishes. Additionally, the Von-Neuman boundary condition also vanishes since the expression in **8** is an integer. Note that the general solution captures the same profile in **17.a)** when $m = \sqrt{3}$ and $n = 1$.
 
 For any $c_{i}$ and $l_{i}$, $(x,y,z) = \left( \frac{c_{1}}{l_{1}},\frac{c_{2}}{l_{2}},\frac{c_{3}}{l_{3}} \right) = \frac{c_{i}}{l_{i}} = \widehat{c}$, the general solution is
 
@@ -267,7 +267,7 @@ Thus, one can see that the complex part gives $a = b = c = - \frac{1}{2}$ and $(
 
 $u,v,w = \frac{\sqrt{3/2}\text{exp}(in\pi/4)}{t + \alpha} = \frac{\sqrt{3/2}}{t + \alpha}\left\lbrack \cos\frac{n\pi}{4} + i\sin\frac{n\pi}{4} \right\rbrack$,
 
-where $n\mathbb{\in Z}$. Again, the solutions for $u$ describe the motion for horizontal and vertical velocities. One can convince themselves of this result since, in the absence of no external forces i.e. no gravity, horizontal and vertical velocities on $\mathbb{R}^{3}$ follow the same behaviour. Thus, the solutions below are an extremely small fraction of all the potential solutions.
+where $n \in \mathbb{Z}$. Again, the solutions for $u$ describe the motion for horizontal and vertical velocities. One can convince themselves of this result since, in the absence of no external forces i.e. no gravity, horizontal and vertical velocities on $\mathbb{R}^{3}$ follow the same behaviour. Thus, the solutions below are an extremely small fraction of all the potential solutions.
 
 **Potential solutions**
 
