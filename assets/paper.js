@@ -742,6 +742,14 @@
           u.fullWidth = outerRect.right - (parseFloat(outerStyle.paddingRight) || 0) - prc.left - (parseFloat(pc.paddingLeft) || 0) - 2;
           u.numberCell = numberCell;
         }
+        if (phone && numberCell && u.mode === 'fit') {
+          /* Leave a clear gap between the single-line momentum equation and its number. */
+          var fitLabel = visualBounds([numberCell]);
+          if (fitLabel.ok) {
+            var fitLeft = prc.left + (parseFloat(pc.paddingLeft) || 0);
+            avail = Math.min(avail, fitLabel.l - 10 - fitLeft);
+          }
+        }
         avail += 1; /* compensated by the one-pixel safety margin below */
       }
       var cstyle = getComputedStyle(c);
@@ -783,7 +791,7 @@
         }
       }
 
-      var should = u.mode === 'coef' || u.mode === 'poly' || u.mode === 'centred' || u.mode === 'fixed' || u.mode === 'fixed-192' || u.containers.length > 1;
+      var should = (phoneReview && phone && u.mode === 'fit') || u.mode === 'coef' || u.mode === 'poly' || u.mode === 'centred' || u.mode === 'fixed' || u.mode === 'fixed-192' || u.containers.length > 1;
       segments.forEach(function (sg) {
         var ts = sg.tokens;
         sg.depth = alDepths(ts);
@@ -928,11 +936,9 @@
 
         var rows, useIndent;
         if (packed) {
+          /* Continuation lines start under the first term after the relation. */
           var targetIndent = indent;
-          if (u.mode === 'poly') targetIndent = 0;
-          if (u.mode === 'eq101' && sg.rel >= 0 && sg.metrics[sg.rel] && firstVisible >= 0) {
-            targetIndent = Math.max(0, sg.metrics[sg.rel].l - sg.metrics[firstVisible].l);
-          }
+          if (u.mode === 'coef' && u.sharedIndent !== undefined) targetIndent = u.sharedIndent;
 
           function prevVisible(i) {
             for (var k = i - 1; k >= 0; k--) if (sg.metrics[k]) return k;
@@ -968,7 +974,7 @@
               while (st < ts.length) {
                 var lineAvail = avail;
                 if (u.extended && u.extended[out.length] && u.fullWidth > avail) lineAvail = u.fullWidth;
-                var room = lineAvail - (st > 0 ? ind : 0);
+                var room = lineAvail - (st > 0 ? ind : (u.firstShift || 0));
                 if (alWidth(sg, st, ts.length) <= room + .5) {
                   out.push({a: st, b: ts.length});
                   break;
@@ -986,7 +992,7 @@
                   if (topBreak(j)) { termEnd = j; break; }
                 }
                 var continuationRoom = avail - ind;
-                var oversized = alWidth(sg, boundary, termEnd) > (boundary === 0 ? avail : continuationRoom) + .5;
+                var oversized = alWidth(sg, boundary, termEnd) > (boundary === 0 ? avail - (u.firstShift || 0) : continuationRoom) + .5;
                 /* A term that is itself too wide must be split internally.
                    Fill the current line before moving the remainder down. */
                 if (u.mode !== 'fit' && (lastTop < 0 || oversized)) {
@@ -997,7 +1003,7 @@
                     /* Prefer a shallower break when it fills essentially the same width. */
                     for (var q = later.length - 2; q >= 0; q--) {
                       var z = later[q];
-                      if (alWidth(sg, z, furthest) > room * .08) break;
+                      if (alWidth(sg, z, furthest) > room * (phone && u.mode === 'coef' ? .03 : .08)) break;
                       if (sg.depth[z] < sg.depth[chosen]) chosen = z;
                     }
                     best = chosen;
@@ -1081,28 +1087,11 @@
             var measuredFits = function (rr, ind) {
               return rr.every(function (r, ri) {
                 var limit = u.extended && u.extended[ri] && u.fullWidth > avail ? u.fullWidth : avail;
-                return alWidth(sg, r.a, r.b) + (ri > 0 ? ind : 0) <= limit + 1;
+                return alWidth(sg, r.a, r.b) + (ri > 0 ? ind : (u.firstShift || 0)) <= limit + 1;
               });
             };
             rows = packMeasured(targetIndent);
             useIndent = targetIndent;
-            if (rows.length > 1 && targetIndent > 0) {
-              var alignmentOptions = [];
-              if (sg.rel >= 0 && sg.metrics[sg.rel] && firstVisible >= 0 && u.mode !== 'eq101') {
-                var eqIndent = Math.max(0, sg.metrics[sg.rel].l - sg.metrics[firstVisible].l);
-                if (eqIndent < targetIndent) alignmentOptions.push(eqIndent);
-              }
-              alignmentOptions.push(0);
-              alignmentOptions.forEach(function (alternative) {
-                if (!phone && measuredFits(rows, useIndent)) return;
-                var trial = packMeasured(alternative);
-                if (!measuredFits(rows, useIndent) && measuredFits(trial, alternative) ||
-                    measuredFits(trial, alternative) && trial.length < rows.length) {
-                  rows = trial;
-                  useIndent = alternative;
-                }
-              });
-            }
           }
         } else {
           var rows = build(1, indent);
@@ -1299,6 +1288,7 @@
           }
         });
         sg.block.setAttribute('data-align-rows', String(rows.length));
+        u.packedIndent = sg.useIndent;
 
         if (packed && rows.length) {
           c.classList.add('al-packed');
@@ -1307,8 +1297,9 @@
             var x = null;
             var rr = sg.block.getBoundingClientRect();
             if (u.mode === 'poly') {
-              x = rr.left;
-              r.el.removeAttribute('data-continuation');
+              x = rr.left + (ri > 0 ? (sg.useIndent || 0) : 0);
+              if (ri > 0) r.el.setAttribute('data-continuation', 'aligned');
+              else r.el.removeAttribute('data-continuation');
             } else {
               var left0 = rr.left + Math.max(0, (rr.width - (max - min)) / 2);
               if (u.extended) left0 = rr.left + Math.max(0, (u.fullWidth + 2 - (max - min)) / 2);
@@ -1337,6 +1328,39 @@
     }
 
     units.forEach(layoutUnit);
+
+    /* Reflow coefficient equations using one shared continuation column per
+       group, including the small shifts needed to align their equals signs. */
+    if (phoneReview) {
+      document.querySelectorAll('.eqt-coef').forEach(function (table) {
+        var members = [];
+        units.forEach(function (u) {
+          var c = u.containers[0];
+          if (u.mode !== 'coef' || !u.state || c.closest('.eqt-coef') !== table || !c.getClientRects().length) return;
+          var info = coefficientColumns(c);
+          if (info) { info.u = u; members.push(info); }
+        });
+        if (!members.length) return;
+        var maxEq = Math.max.apply(null, members.map(function (m) { return m.eq - m.left; }));
+        var candidates = members.map(function (m) {
+          var d = maxEq - (m.eq - m.left);
+          m.shift = d > .15 ? d : 0;
+          return m.rhs - m.left + m.shift;
+        });
+        var shared = Math.max.apply(null, candidates);
+        members.forEach(function (m) {
+          var u = m.u;
+          u.sharedIndent = shared;
+          u.firstShift = m.shift;
+          if (Math.abs((u.packedIndent || 0) - shared) > .01 || m.shift > .15) {
+            resetAlignedState(u.state);
+            alignedStates.splice(alignedStates.indexOf(u.state), 1);
+            u.state = null;
+            layoutUnit(u);
+          }
+        });
+      });
+    }
 
     /* On phones, use the space above or below a vertically centred number
        when the glyphs of a line do not overlap that number. */
@@ -1409,6 +1433,23 @@
     if (phoneReview) alignCoefficientGroups(phone);
   }
 
+  function coefficientColumns(c) {
+    var block = c.querySelector('.al-block');
+    if (!block || !block.children.length) return null;
+    var first = block.children[0].firstElementChild;
+    if (!first) return null;
+    var eq = Array.prototype.slice.call(first.querySelectorAll('mjx-mo')).filter(function (t) {
+      return alOp(t) === '=';
+    })[0];
+    if (!eq) return null;
+    var n = eq.nextElementSibling;
+    while (n && !visualBounds([n]).ok) n = n.nextElementSibling;
+    if (!n) return null;
+    var left = visualBounds([first]), e = visualBounds([eq]), rhs = visualBounds([n]);
+    if (!left.ok || !e.ok || !rhs.ok) return null;
+    return {left: left.l, eq: e.l, rhs: rhs.l};
+  }
+
   function alignCoefficientGroups(phone) {
     document.querySelectorAll('.eqt-coef').forEach(function (table) {
       var items = [];
@@ -1454,11 +1495,20 @@
         }
       });
 
+      var continuation = -Infinity;
+      items.forEach(function (it) {
+        var info = coefficientColumns(it.c);
+        if (info) continuation = Math.max(continuation, info.rhs - info.left);
+      });
       var groupWidth = 0;
       items.forEach(function (it) {
         it.positions = it.lines.map(function (line, li) {
           var b = visualBounds([line.firstElementChild]);
-          var offset = li === 0 ? 0 : Math.max(0, b.l - it.left);
+          var offset = 0;
+          if (li > 0) {
+            offset = isFinite(continuation) ? continuation : Math.max(0, b.l - it.left);
+            line.setAttribute('data-continuation', 'aligned');
+          }
           return {content: line.firstElementChild, bounds: b, offset: offset};
         });
         it.positions.forEach(function (p) {
